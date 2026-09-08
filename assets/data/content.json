@@ -149,6 +149,12 @@
       "role": "Business Owner",
       "avatar": "https://api.dicebear.com/7.x/notionists/svg?seed=david-kim",
       "quote": "One of the best developers we've hired. Great attention to detail and excellent communication."
+    },
+    {
+      "name": "Alexander Smith",
+      "role": "Operations Manager",
+      "quote": "Professional, responsive, and detail oriented. Jom delivered exactly what we needed and exceeded our expectations.",
+      "avatar": "https://api.dicebear.com/7.x/notionists/svg?seed=alexander-smith"
     }
   ],
   "settings": {
