@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 
 <link rel="icon" href="/assets/images/favicon/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/svg+xml" href="/assets/images/favicon/mark.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
 
 <script>
@@ -21,7 +21,7 @@
   try{
     var saved = localStorage.getItem('jdw-theme');
     var dark = saved ? saved === 'dark'
-                     : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (dark) r.classList.add('dark');
   }catch(e){}
 })();
@@ -44,7 +44,9 @@
 <!-- ====================== LOGIN ====================== -->
 <div class="auth" id="loginScreen" hidden>
     <div class="auth__card">
-        <div class="auth__mark" aria-hidden="true">J</div>
+        <div class="auth__mark" aria-hidden="true">
+            <img src="/assets/images/favicon/favicon.svg" alt="Icon" class="auth__mark-img">
+        </div>
         <h1 id="loginHeading">Content dashboard</h1>
         <p id="loginSub">Checking for published settings…</p>
 
