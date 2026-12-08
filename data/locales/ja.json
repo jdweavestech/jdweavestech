@@ -5,8 +5,8 @@
         "wordmark": "jom dalisaymo",
         "role": "Web開発者",
         "url": "https://jdweavestech.is-pinoy.dev",
-        "title": "Jom Dalisaymo、Web開発者：あなたの課題を聞かせてください",
-        "description": "Jom Dalisaymo（Jommel Dalisaymo）は、React、Next.js、WordPress、WooCommerce、Shopify、Webflow、Wixで4年以上の経験を持つリモートのWeb開発者です。クライアントやチームが何を作る価値があるかを見極め、AIを道具として使いながら、それをしっかり形にします。",
+        "title": "Jom Dalisaymo、Web開発者：あなたのWebサイトの課題を聞かせてください",
+        "description": "Jom（Jommel）Dalisaymo、リモートのWeb開発者。React、Next.js、WordPress、Shopify、Webflow。Webサイトの課題を聞かせてください。作るものを一緒に決めます。",
         "email": "jdalisaymo.10@gmail.com",
         "resume": {
             "href": "/resume/jom-dalisaymo-resume.pdf",
@@ -81,7 +81,7 @@
         "portrait": {
             "src": "/images/jom-dalisaymo-portrait.webp",
             "alt": "デスクで微笑むJom Dalisaymo。後ろのモニターにはコードが映っている",
-            "width": 1254,
+            "width": 1003,
             "height": 1254
         }
     },

@@ -12,6 +12,25 @@
     --cursor-color: var(--blue);
 }
 
+/*
+ * The layer is also a manual popover (so it can sit above modal dialogs in the top layer).
+ * Undo the browser's popover box styles so it stays a full-screen, see-through layer.
+ */
+.layer[popover] {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+}
+
+.layer[popover]:not(:popover-open) {
+    display: block;
+}
+
 :global(html.has-cursor.cursor-visible) .layer {
     opacity: 1;
 }

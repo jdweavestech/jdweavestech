@@ -6,7 +6,7 @@
         "role": "Développeur web",
         "url": "https://jdweavestech.is-pinoy.dev",
         "title": "Jom Dalisaymo, développeur web : confiez-moi un problème",
-        "description": "Jom Dalisaymo (Jommel Dalisaymo) est un développeur web à distance avec plus de 4 ans d’expérience en React, Next.js, WordPress, WooCommerce, Shopify, Webflow et Wix. J’aide les clients et les équipes à décider ce qui vaut la peine d’être construit, puis je le construis bien, avec l’IA comme outil.",
+        "description": "Jom (Jommel) Dalisaymo, développeur web à distance : React, Next.js, WordPress, Shopify, Webflow. Confiez-moi un problème, on décide quoi construire.",
         "email": "jdalisaymo.10@gmail.com",
         "resume": {
             "href": "/resume/jom-dalisaymo-resume.pdf",
@@ -81,7 +81,7 @@
         "portrait": {
             "src": "/images/jom-dalisaymo-portrait.webp",
             "alt": "Jom Dalisaymo souriant à son bureau, avec du code sur un écran derrière lui",
-            "width": 1254,
+            "width": 1003,
             "height": 1254
         }
     },

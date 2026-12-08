@@ -20,6 +20,7 @@ const REST = 26;
  * and never in the content editor.
  */
 export function Cursor() {
+    const layerRef = useRef<HTMLDivElement>(null);
     const dotRef = useRef<HTMLDivElement>(null);
     const frameRef = useRef<HTMLDivElement>(null);
 
@@ -28,14 +29,40 @@ export function Cursor() {
         const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
         if (!fine.matches || calm.matches || location.pathname.startsWith("/admin")) return;
 
+        const layerEl = layerRef.current;
         const dot = dotRef.current;
         const frameEl = frameRef.current;
-        if (!dot || !frameEl) return;
-        // A non-null name, so the functions below don't lose the check.
+        if (!layerEl || !dot || !frameEl) return;
+        // Non-null names, so the functions below don't lose the check.
+        const layer: HTMLDivElement = layerEl;
         const frame: HTMLDivElement = frameEl;
 
         const root = document.documentElement;
         root.classList.add("has-cursor");
+
+        // A modal <dialog> (showModal) sits in the browser's top layer, above any z-index, so
+        // the cursor would end up hidden behind it. As a manual popover the cursor layer joins
+        // the top layer too, and it is raised again each time a modal opens so it stays on top.
+        // Without popover support, the system pointer comes back while a modal is open.
+        const canPop = typeof layer.showPopover === "function";
+        function raise() {
+            if (!canPop) return;
+            if (layer.matches(":popover-open")) layer.hidePopover();
+            layer.showPopover();
+        }
+        function syncModal() {
+            const modalOpen = document.querySelector("dialog:modal") !== null;
+            if (canPop) {
+                if (modalOpen) raise();
+            } else {
+                root.classList.toggle("has-cursor", !modalOpen);
+            }
+        }
+        raise();
+        const watcher = new MutationObserver((records) => {
+            if (records.some((r) => r.target instanceof HTMLDialogElement)) syncModal();
+        });
+        watcher.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
 
         const dotX = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
         const dotY = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3.out" });
@@ -122,6 +149,8 @@ export function Cursor() {
         document.addEventListener("pointerup", release);
 
         return () => {
+            watcher.disconnect();
+            if (canPop && layer.matches(":popover-open")) layer.hidePopover();
             cancelAnimationFrame(raf);
             document.removeEventListener("pointermove", onMove);
             document.documentElement.removeEventListener("pointerleave", onLeave);
@@ -132,7 +161,7 @@ export function Cursor() {
     }, []);
 
     return (
-        <div className={styles.layer} aria-hidden="true">
+        <div ref={layerRef} className={styles.layer} popover="manual" aria-hidden="true">
             <div ref={frameRef} className={styles.frame} data-state="rest">
                 <span className={styles.corner} data-corner="tl" />
                 <span className={styles.corner} data-corner="tr" />

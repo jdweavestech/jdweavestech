@@ -5,8 +5,8 @@
         "wordmark": "jom dalisaymo",
         "role": "Webentwickler",
         "url": "https://jdweavestech.is-pinoy.dev",
-        "title": "Jom Dalisaymo, Webentwickler: Bring mir ein Problem",
-        "description": "Jom Dalisaymo (Jommel Dalisaymo) ist ein Remote-Webentwickler mit über 4 Jahren Erfahrung in React, Next.js, WordPress, WooCommerce, Shopify, Webflow und Wix. Ich helfe Kunden und Teams zu entscheiden, was sich zu bauen lohnt, und baue es dann gut, mit KI als Werkzeug.",
+        "title": "Jom Dalisaymo, Webentwickler: Bring mir dein Website-Problem",
+        "description": "Jom (Jommel) Dalisaymo, Remote-Webentwickler: React, Next.js, WordPress, Shopify, Webflow. Bring mir ein Website-Problem; ich kläre, was sich lohnt.",
         "email": "jdalisaymo.10@gmail.com",
         "resume": {
             "href": "/resume/jom-dalisaymo-resume.pdf",
@@ -81,7 +81,7 @@
         "portrait": {
             "src": "/images/jom-dalisaymo-portrait.webp",
             "alt": "Jom Dalisaymo lächelt an seinem Schreibtisch, hinter ihm Code auf einem Monitor",
-            "width": 1254,
+            "width": 1003,
             "height": 1254
         }
     },
