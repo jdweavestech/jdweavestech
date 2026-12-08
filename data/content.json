@@ -402,26 +402,84 @@
         "emptyText": "More projects are on the way.",
         "items": [
             {
-                "id": "sushi-guy",
-                "title": "Sushi Guy",
-                "kind": "Front-end concept",
+                "id": "fan-day-nation",
+                "title": "Fan Day Nation",
+                "kind": "Shopify store",
                 "year": "",
-                "description": "Sushi Guy is a frontend website concept for a private chef and catering service. It features a clean, user-friendly booking experience where customers can explore culinary services, choose an experience, provide their event details, and proceed through a prepayment flow. The project focuses on the website’s design, layout, responsiveness, and overall user experience.",
+                "description": "Customized and implemented a Shopify e-commerce website for Fan Day Nation, creating a responsive and engaging online store that aligns with the brand’s sports-focused identity. I handled the Shopify theme customization, page structure, and overall user experience to effectively showcase the brand and its products.",
                 "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Theme Customization",
+                    "Responsive Design"
+                ],
+                "image": {
+                    "src": "/images/projects/fan-day-nation.webp",
+                    "alt": "Screenshot of the Fan Day Nation website",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://fandaynation.com/"
+                    }
+                ]
+            },
+            {
+                "id": "niko-stones",
+                "title": "Niko Stones",
+                "kind": "Shopify store",
+                "year": "",
+                "description": "Customized and implemented an e-commerce website for Niko Stones Jewelry, creating a polished and responsive online store for its collection of necklaces, earrings, bracelets, and rings. I handled the website customization and development, focusing on product presentation, collection organization, and a smooth shopping experience.",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "E-commerce",
+                    "Theme Customization",
+                    "Responsive Design",
                     "HTML",
                     "CSS",
                     "JavaScript"
                 ],
                 "image": {
-                    "src": "/images/projects/sushi-guy.webp",
-                    "alt": "Screenshot of the Sushi Guy website",
+                    "src": "/images/projects/niko-stones.webp",
+                    "alt": "Screenshot of the Niko Stones website",
                     "width": 1400,
-                    "height": 645
+                    "height": 729
                 },
                 "links": [
                     {
                         "label": "Visit site",
-                        "href": "https://sushi-guy.vercel.app/"
+                        "href": "https://nikostones.com/"
+                    }
+                ]
+            },
+            {
+                "id": "evans-performance-advisors-epa",
+                "title": "Evans Performance Advisors (EPA)",
+                "kind": "Wix website",
+                "year": "",
+                "description": "Developed a professional website for EPA using Wix, implementing the brand’s vision and content into a polished, engaging, and responsive online presence. I focused on structuring the site to clearly communicate the organization’s mission and help showcase its athlete-focused approach to visibility, confidence, and identity.",
+                "stack": [
+                    "Wix",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/evans-performance-advisors-epa.webp",
+                    "alt": "Screenshot of the Evans Performance Advisors (EPA) website",
+                    "width": 1400,
+                    "height": 729
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://www.epastandout.com/"
                     }
                 ]
             },
@@ -453,6 +511,83 @@
                 ]
             },
             {
+                "id": "walker-company",
+                "title": "Walker Company",
+                "kind": "Website redesign concept",
+                "year": "",
+                "description": "A redesign concept for the Walker Company website, designed in Figma and built with HTML, CSS and JavaScript.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma"
+                ],
+                "image": {
+                    "src": "/images/projects/walker-company.webp",
+                    "alt": "Screenshot of the Walker Company website",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://walker-company.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "once-yours",
+                "title": "Once & Yours",
+                "kind": "Front-end concept",
+                "year": "",
+                "description": "Once & Yours is a vintage and preloved handbag e-commerce website that combines timeless fashion with a modern, premium shopping experience. I worked on creating a visually appealing, responsive storefront with intuitive product browsing, organized collections, and a clean editorial-inspired design that highlights each handbag’s unique character while making it easy for customers to discover their next favorite piece.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/once-yours.webp",
+                    "alt": "Screenshot of the Once & Yours website",
+                    "width": 1400,
+                    "height": 710
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://once-and-yours.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "high-desert-development",
+                "title": "High Desert Development",
+                "kind": "Front-end concept",
+                "year": "",
+                "description": "High Desert Development is a residential construction website showcasing custom home building, home renovations, bathroom remodeling, and general construction services. I worked on creating a professional, responsive website with a modern architectural aesthetic, intuitive navigation, and dedicated sections for services, featured projects, client testimonials, and contact inquiries. The goal was to establish a strong online presence for the business, highlight its craftsmanship, and make it easier for homeowners to explore services and start their construction projects.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/high-desert-development.webp",
+                    "alt": "Screenshot of the High Desert Development website",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://high-desert-development.netlify.app/"
+                    }
+                ]
+            },
+            {
                 "id": "bomb-taco",
                 "title": "Bomb Taco",
                 "kind": "WordPress website, design and build",
@@ -477,6 +612,30 @@
                     {
                         "label": "Visit site",
                         "href": "https://bombasstaco.com/"
+                    }
+                ]
+            },
+            {
+                "id": "sushi-guy",
+                "title": "Sushi Guy",
+                "kind": "Front-end concept",
+                "year": "",
+                "description": "Sushi Guy is a frontend website concept for a private chef and catering service. It features a clean, user-friendly booking experience where customers can explore culinary services, choose an experience, provide their event details, and proceed through a prepayment flow. The project focuses on the website’s design, layout, responsiveness, and overall user experience.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/sushi-guy.webp",
+                    "alt": "Screenshot of the Sushi Guy website",
+                    "width": 1400,
+                    "height": 645
+                },
+                "links": [
+                    {
+                        "label": "Visit site",
+                        "href": "https://sushi-guy.vercel.app/"
                     }
                 ]
             },
@@ -633,88 +792,6 @@
                     {
                         "label": "Visit site",
                         "href": "https://www.duronranch.com/"
-                    }
-                ]
-            },
-            {
-                "id": "evans-performance-advisors-epa",
-                "title": "Evans Performance Advisors (EPA)",
-                "kind": "Wix website",
-                "year": "",
-                "description": "Developed a professional website for EPA using Wix, implementing the brand’s vision and content into a polished, engaging, and responsive online presence. I focused on structuring the site to clearly communicate the organization’s mission and help showcase its athlete-focused approach to visibility, confidence, and identity.",
-                "stack": [
-                    "Wix",
-                    "HTML",
-                    "CSS",
-                    "JavaScript"
-                ],
-                "image": {
-                    "src": "/images/projects/evans-performance-advisors-epa.webp",
-                    "alt": "Screenshot of the Evans Performance Advisors (EPA) website",
-                    "width": 1400,
-                    "height": 729
-                },
-                "links": [
-                    {
-                        "label": "Visit site",
-                        "href": "https://www.epastandout.com/"
-                    }
-                ]
-            },
-            {
-                "id": "fan-day-nation",
-                "title": "Fan Day Nation",
-                "kind": "Shopify store",
-                "year": "",
-                "description": "Customized and implemented a Shopify e-commerce website for Fan Day Nation, creating a responsive and engaging online store that aligns with the brand’s sports-focused identity. I handled the Shopify theme customization, page structure, and overall user experience to effectively showcase the brand and its products.",
-                "stack": [
-                    "Shopify",
-                    "Liquid",
-                    "HTML",
-                    "CSS",
-                    "JavaScript",
-                    "Theme Customization",
-                    "Responsive Design"
-                ],
-                "image": {
-                    "src": "/images/projects/fan-day-nation.webp",
-                    "alt": "Screenshot of the Fan Day Nation website",
-                    "width": 1400,
-                    "height": 728
-                },
-                "links": [
-                    {
-                        "label": "Visit site",
-                        "href": "https://fandaynation.com/"
-                    }
-                ]
-            },
-            {
-                "id": "niko-stones",
-                "title": "Niko Stones",
-                "kind": "Shopify store",
-                "year": "",
-                "description": "Customized and implemented an e-commerce website for Niko Stones Jewelry, creating a polished and responsive online store for its collection of necklaces, earrings, bracelets, and rings. I handled the website customization and development, focusing on product presentation, collection organization, and a smooth shopping experience.",
-                "stack": [
-                    "Shopify",
-                    "Liquid",
-                    "E-commerce",
-                    "Theme Customization",
-                    "Responsive Design",
-                    "HTML",
-                    "CSS",
-                    "JavaScript"
-                ],
-                "image": {
-                    "src": "/images/projects/niko-stones.webp",
-                    "alt": "Screenshot of the Niko Stones website",
-                    "width": 1400,
-                    "height": 729
-                },
-                "links": [
-                    {
-                        "label": "Visit site",
-                        "href": "https://nikostones.com/"
                     }
                 ]
             },
