@@ -167,7 +167,7 @@ export function Contact({ c }: { c: Content }) {
                     ) : null}
 
                     <div className={styles.direct} data-reveal>
-                        <h3 className={styles.directHeading}>{contact.directHeading}</h3>
+                        <p className={styles.directHeading}>{contact.directHeading}</p>
                         <ul className={styles.directList}>
                             <li>
                                 <a href={`mailto:${site.email}`} className={styles.directLink}>

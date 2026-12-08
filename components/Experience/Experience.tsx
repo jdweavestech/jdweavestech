@@ -48,7 +48,7 @@ export function Experience({ c }: { c: Content }) {
                     <div className={styles.skillGrid}>
                         {experience.skills.map((group) => (
                             <div key={group.title} className={styles.skillGroup} data-reveal>
-                                <h4 className={styles.skillTitle}>{group.title}</h4>
+                                <p className={styles.skillTitle}>{group.title}</p>
                                 <ul className={styles.skillList}>
                                     {group.items.map((item) => (
                                         <li key={item}>{item}</li>

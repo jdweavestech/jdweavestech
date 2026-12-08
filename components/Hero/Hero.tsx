@@ -89,6 +89,11 @@ export function Hero({ c }: { c: Content }) {
             <Backdrop variant="dots" />
             <div className={`container ${styles.inner}`}>
                 <h1 id="hero-heading" className={`heading-display ${styles.headline}`}>
+                    <span className={`${styles.kicker} ${styles.fade}`} style={{ "--d": "0ms" } as CSSProperties}>
+                        {site.name} · {site.role}
+                    </span>
+                    {/* A space, so the H1 reads "…developer AI can…" to crawlers and screen readers. */}
+                    {" "}
                     {words.map((word, i) => (
                         <Fragment key={`${word.text}-${i}`}>
                             <span

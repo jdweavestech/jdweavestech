@@ -108,7 +108,7 @@ export function Workflow({ c }: { c: Content }) {
                     </p>
                     {workflow.tools.length ? (
                         <div className={styles.tools} data-head>
-                            <h3 className={styles.toolsHeading}>{workflow.toolsHeading}</h3>
+                            <p className={styles.toolsHeading}>{workflow.toolsHeading}</p>
                             <dl className={styles.toolList}>
                                 {workflow.tools.map((tool) => (
                                     <div key={tool.name} className={styles.tool}>
@@ -133,7 +133,7 @@ export function Workflow({ c }: { c: Content }) {
                                     <span className={styles.mark} data-step-mark aria-hidden="true" />
                                     <div className={styles.stepMain}>
                                         <div className={styles.stepLine}>
-                                            <h3 className={styles.stepName}>{step.name}</h3>
+                                            <p className={styles.stepName}>{step.name}</p>
                                             <span className={styles.leader} aria-hidden="true" />
                                             <span className={styles.lead}>
                                                 <span className="visually-hidden">{workflow.leadLabel}: </span>

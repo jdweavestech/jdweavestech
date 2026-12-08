@@ -21,6 +21,19 @@
     text-wrap: balance;
 }
 
+/* Name and role, set small above the headline but part of the H1. */
+.kicker {
+    display: block;
+    margin-bottom: 20px;
+    font-family: var(--font-text);
+    font-size: var(--size-small);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
 /* Words are never masked or clipped: they rise a short way into place. */
 .word {
     display: inline-block;
