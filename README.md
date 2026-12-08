@@ -238,8 +238,10 @@ The site deploys from this repository on Vercel, and the domain
 `jdweavestech.is-pinoy.dev` is attached to that Vercel project, so pushing to the main branch
 updates the live site.
 
-- In Vercel, **Settings → Build and Deployment → Framework Preset** must be **Next.js**.
-  Install and build commands can stay on their defaults.
+- `vercel.json` tells Vercel this is a Next.js app, and it overrides the dashboard settings.
+  Without it, a project first set up for a plain HTML site serves only the `public` folder,
+  and every page returns 404. Keep **Settings → Build and Deployment → Framework Preset** on
+  **Next.js** as well.
 - No environment variables are needed: the Formspree address is public and lives in the
   content.
 - `site.url` in the content must stay `https://jdweavestech.is-pinoy.dev`. It is used for the
