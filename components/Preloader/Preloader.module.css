@@ -1,0 +1,235 @@
+/*
+ * The intro adapts to the visitor's connection (see PRE_PAINT_SCRIPT in app/layout.tsx):
+ *
+ *   Intro, always the same (ms):
+ *      60 - 560   problems rise in, one every 110
+ *     330 - 900   each problem is struck through in blue and dims
+ *     760 - 1140  "Bring me a problem." rises in
+ *
+ *   Exit, starts when <html> gets `preloader-exit`:
+ *     at the page's load event, but never before 1150 ms (so the intro can finish)
+ *     and never after 2600 ms (so a slow connection never waits long).
+ *     Fast connection: about 1.8 s in total. Slow: up to about 3.2 s.
+ *     Save-Data or 2G connections skip the preloader entirely.
+ *
+ * Without JavaScript the preloader never shows (it only appears under `has-preloader`).
+ */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    pointer-events: none;
+}
+
+:global(.has-preloader) .preloader {
+    display: block;
+}
+
+/* Exit: the words fade, the shutters open, then the layer is hidden. */
+:global(.preloader-exit) .preloader {
+    animation: preloader-done 0s linear 720ms forwards;
+}
+
+/* ---------- Shutters ---------- */
+
+.shutter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: calc(50% + 1px);
+    background-color: var(--black-soft);
+}
+
+.shutterTop {
+    top: 0;
+}
+
+.shutterBottom {
+    bottom: 0;
+}
+
+:global(.preloader-exit) .shutterTop {
+    animation: shutter-up 620ms cubic-bezier(0.76, 0, 0.24, 1) 90ms forwards;
+}
+
+:global(.preloader-exit) .shutterBottom {
+    animation: shutter-down 620ms cubic-bezier(0.76, 0, 0.24, 1) 90ms forwards;
+}
+
+/* ---------- Words ---------- */
+
+.content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 20px 40px;
+    color: var(--white-dirty);
+}
+
+:global(.preloader-exit) .content {
+    animation: words-out 160ms ease-in forwards;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    opacity: 0;
+    animation: fade-in 360ms ease-out 60ms forwards;
+}
+
+.stack {
+    display: grid;
+    gap: 8px;
+}
+
+.problems {
+    display: grid;
+    gap: 2px;
+}
+
+.problem {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: rise 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(60ms + var(--i, 0) * 110ms);
+}
+
+/* Only transform and opacity animate here, so the GPU does the work (fast on phones). */
+.problem {
+    position: relative;
+    justify-self: start;
+}
+
+.problemText {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.08;
+    animation: dim 240ms ease-out forwards;
+    animation-delay: calc(560ms + var(--i, 0) * 130ms);
+}
+
+/* The blue strike draws left to right across each problem. */
+.strike {
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 52%;
+    height: 6px;
+    background-color: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: strike 260ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: calc(330ms + var(--i, 0) * 130ms);
+}
+
+.line {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.04;
+    color: var(--blue-light);
+    opacity: 0;
+    transform: translateY(32px);
+    animation: rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards;
+}
+
+@media (min-width: 768px) {
+    .content {
+        padding: 32px 40px 56px;
+    }
+
+    .problemText,
+    .line {
+        font-size: 80px;
+    }
+
+    .strike {
+        height: 8px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .content {
+        padding: 32px 56px 64px;
+    }
+
+    .problemText,
+    .line {
+        font-size: 112px;
+    }
+
+    .strike {
+        height: 10px;
+    }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fade-in {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes rise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes strike {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes dim {
+    to {
+        opacity: 0.42;
+    }
+}
+
+@keyframes words-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes shutter-up {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes shutter-down {
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes preloader-done {
+    to {
+        visibility: hidden;
+    }
+}
+
+:global(.no-preloader) .preloader {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader {
+        display: none;
+    }
+}

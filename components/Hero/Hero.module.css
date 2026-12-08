@@ -1,0 +1,189 @@
+.hero {
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 24px;
+    overflow: hidden;
+}
+
+/* Phone: headline, copy, portrait in one column. Larger screens: copy and portrait share a row. */
+.inner {
+    display: grid;
+    grid-template-areas:
+        "headline"
+        "copy"
+        "portrait";
+    gap: 32px;
+}
+
+.headline {
+    grid-area: headline;
+    max-width: 1320px;
+    text-wrap: balance;
+}
+
+/* Words are never masked or clipped: they rise a short way into place. */
+.word {
+    display: inline-block;
+}
+
+/*
+ * Hero text intro, in CSS so it starts at first paint instead of waiting for JavaScript.
+ * Transform only, so the text counts as painted straight away (good for LCP).
+ * --intro-delay is set on <html> while the preloader is showing.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .word {
+        animation: word-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(var(--intro-delay, 0ms) + var(--i, 0) * 40ms + 60ms);
+    }
+
+    .fade {
+        animation: fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+    }
+}
+
+/* Hold the intro on its first frame until the preloader starts to leave. */
+:global(.has-preloader:not(.preloader-exit)) .word,
+:global(.has-preloader:not(.preloader-exit)) .fade {
+    animation-play-state: paused;
+}
+
+@keyframes word-rise {
+    from {
+        transform: translateY(48px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.copy {
+    grid-area: copy;
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    max-width: 640px;
+}
+
+.role {
+    max-width: 40ch;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--soft);
+}
+
+.status svg {
+    flex: none;
+    color: var(--accent-text);
+}
+
+/* Both buttons share one fixed height (see Button.module.css) and stretch to the same row. */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.portrait {
+    grid-area: portrait;
+    width: 64%;
+    max-width: 300px;
+    justify-self: end;
+    overflow: hidden;
+    background-color: var(--step);
+}
+
+.portraitImg {
+    margin-block: -6%;
+}
+
+.portraitImg img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 28%;
+}
+
+.wordmarkWrap {
+    margin-top: 32px;
+}
+
+.wordmarkInner {
+    transform-origin: left bottom;
+}
+
+.wordmark {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.wordmark text {
+    font-family: var(--font-display);
+    font-size: 176px;
+    font-weight: 800;
+    fill: var(--accent);
+}
+
+@media (max-width: 767px) {
+    .buttons > * {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 768px) {
+    .hero {
+        padding-top: 56px;
+    }
+
+    .inner {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        grid-template-areas:
+            "headline headline"
+            "copy portrait";
+        column-gap: 48px;
+        row-gap: 48px;
+    }
+
+    .portrait {
+        width: 100%;
+        align-self: start;
+    }
+}
+
+@media (min-width: 1200px) {
+    .hero {
+        padding-top: 72px;
+    }
+
+    .inner {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        column-gap: 64px;
+        row-gap: 56px;
+    }
+
+    .wordmarkWrap {
+        margin-top: 24px;
+    }
+}

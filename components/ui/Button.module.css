@@ -1,0 +1,121 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--control-height);
+    padding: 0 22px;
+    border: 0;
+    border-radius: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        transform var(--dur-fast) ease;
+}
+
+.primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.secondary {
+    background-color: var(--step);
+    color: var(--ink);
+}
+
+.secondary:hover {
+    background-color: var(--ink);
+    color: var(--bg);
+}
+
+/*
+ * Icon hover: the icon sits in a 20px window. On hover it leaves in the direction it points
+ * and an identical copy slides in from the opposite side, so a down arrow moves down,
+ * a right arrow moves right and a diagonal arrow moves diagonally.
+ */
+.icon {
+    position: relative;
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.iconOut,
+.iconIn {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    transition: transform 380ms var(--ease-out);
+}
+
+.icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.icon[data-dir="right"] .iconIn {
+    transform: translateX(-100%);
+}
+
+.icon[data-dir="down"] .iconIn {
+    transform: translateY(-100%);
+}
+
+.icon[data-dir="up-right"] .iconIn {
+    transform: translate(-100%, 100%);
+}
+
+.button:hover .icon[data-dir="right"] .iconOut,
+.button:focus-visible .icon[data-dir="right"] .iconOut {
+    transform: translateX(100%);
+}
+
+.button:hover .icon[data-dir="down"] .iconOut,
+.button:focus-visible .icon[data-dir="down"] .iconOut {
+    transform: translateY(100%);
+}
+
+.button:hover .icon[data-dir="up-right"] .iconOut,
+.button:focus-visible .icon[data-dir="up-right"] .iconOut {
+    transform: translate(100%, -100%);
+}
+
+.button:hover .iconIn,
+.button:focus-visible .iconIn {
+    transform: translate(0, 0);
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .iconOut,
+    .iconIn {
+        transition: none;
+    }
+
+    .iconIn {
+        display: none;
+    }
+
+    .button:hover .icon[data-dir] .iconOut,
+    .button:focus-visible .icon[data-dir] .iconOut {
+        transform: none;
+    }
+
+    .button:active {
+        transform: none;
+    }
+}

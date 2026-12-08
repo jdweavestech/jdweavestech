@@ -1,0 +1,159 @@
+.section {
+    position: relative;
+    padding-top: calc(var(--nav-height) + 48px);
+    padding-bottom: var(--section-space);
+}
+
+.head {
+    display: grid;
+    gap: 20px;
+    max-width: 880px;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+}
+
+.back svg {
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+.back:hover svg {
+    transform: translateX(-4px);
+}
+
+.intro {
+    max-width: 640px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 56px;
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px var(--gap);
+        margin-top: 72px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    background-color: var(--white-paper);
+}
+
+.image {
+    /* One shape for every card, so rows line up even when screenshots differ slightly. */
+    aspect-ratio: 1400 / 728;
+    overflow: hidden;
+    background-color: var(--step);
+}
+
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.body {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 20px 20px 24px;
+}
+
+.kind {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    color: var(--soft);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: 0;
+}
+
+.description {
+    text-wrap: pretty;
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.stack li {
+    padding: 2px 8px;
+    background-color: var(--step);
+    font-size: var(--size-small);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 4px;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+}
+
+.link svg {
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+.link:hover svg {
+    transform: translate(3px, -3px);
+}
+
+.empty {
+    margin-top: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back svg,
+    .link svg {
+        transition: none;
+    }
+
+    .back:hover svg,
+    .link:hover svg {
+        transform: none;
+    }
+}

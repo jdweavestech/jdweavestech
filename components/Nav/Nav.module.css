@@ -1,0 +1,336 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 60;
+    padding: 12px 16px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+.skip:focus {
+    top: 12px;
+}
+
+.bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--nav-height);
+    background-color: var(--bg);
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.desktop {
+    display: none;
+}
+
+.links {
+    display: flex;
+    gap: 28px;
+}
+
+.link {
+    display: inline-flex;
+    padding-block: 10px;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+/*
+ * Text roll: two stacked copies of the label inside a one-line window. On hover the stack
+ * slides up, so the ink label leaves through the top and a blue copy arrives from below.
+ * The window is 26px tall for a 16px label, so no letter is ever clipped at rest.
+ */
+.roll {
+    display: inline-block;
+    height: 26px;
+    overflow: hidden;
+    line-height: 26px;
+    vertical-align: top;
+}
+
+.rollInner {
+    display: flex;
+    flex-direction: column;
+    transition: transform 420ms var(--ease-out);
+}
+
+.rollInner > span:last-child {
+    color: var(--accent-text);
+}
+
+.link:hover .rollInner,
+.link:focus-visible .rollInner,
+.resume:hover .rollInner,
+.resume:focus-visible .rollInner {
+    transform: translateY(-26px);
+}
+
+/* On the blue button the second copy stays white. */
+.cta .rollInner > span:last-child {
+    color: var(--on-accent);
+}
+
+.cta:hover .rollInner,
+.cta:focus-visible .rollInner {
+    transform: translateY(-26px);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.cta {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) ease;
+}
+
+.cta:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Menu button: two bars that turn into a cross. */
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    background-color: var(--ink);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.burger {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 12px;
+}
+
+.burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transition:
+        transform 380ms var(--ease-out),
+        top 380ms var(--ease-out);
+}
+
+.burger span:first-child {
+    top: 0;
+}
+
+.burger span:last-child {
+    top: 10px;
+}
+
+.header[data-open="true"] .burger span:first-child {
+    top: 5px;
+    transform: rotate(45deg);
+}
+
+.header[data-open="true"] .burger span:last-child {
+    top: 5px;
+    transform: rotate(-45deg);
+}
+
+/* ---------- Full-screen mobile menu ---------- */
+
+.panel {
+    position: fixed;
+    inset: var(--nav-height) 0 0 0;
+    z-index: 1;
+    overflow-y: auto;
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.panelInner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 100%;
+    padding-block: 24px 32px;
+}
+
+.panelLinks {
+    display: grid;
+}
+
+.panelItem {
+    border-bottom: 2px solid var(--step);
+}
+
+.panelLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+}
+
+/* The arrow slides in along the direction it points. */
+.panelArrow {
+    flex: none;
+    color: var(--accent-text);
+    opacity: 0;
+    transform: translate(-12px, 12px);
+    transition:
+        opacity var(--dur-base) ease,
+        transform var(--dur-base) var(--ease-out);
+}
+
+.panelLink:hover,
+.panelLink:focus-visible {
+    color: var(--accent-text);
+}
+
+.panelLink:hover .panelArrow,
+.panelLink:focus-visible .panelArrow {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.panelFoot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    color: var(--soft);
+}
+
+.panelFoot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+}
+
+.panelFoot a:hover {
+    color: var(--ink);
+}
+
+/* Small phones: the menu button becomes icon-only; its label stays for screen readers. */
+@media (max-width: 420px) {
+    .brand {
+        font-size: 22px;
+    }
+
+    .resume {
+        padding: 0 8px;
+    }
+
+    .toggle {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .toggleLabel {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .panelLink {
+        font-size: 40px;
+    }
+}
+
+@media (min-width: 768px) {
+    .panelLink {
+        font-size: 64px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .desktop {
+        display: block;
+    }
+
+    .cta {
+        display: inline-flex;
+    }
+
+    .toggle,
+    .panel {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rollInner,
+    .burger span,
+    .panelArrow,
+    .panelLink {
+        transition: none;
+    }
+
+    .link:hover .rollInner,
+    .link:focus-visible .rollInner,
+    .resume:hover .rollInner,
+    .resume:focus-visible .rollInner,
+    .cta:hover .rollInner,
+    .cta:focus-visible .rollInner {
+        transform: none;
+    }
+}

@@ -1,0 +1,122 @@
+/*
+ * Line colours come from the section's colour field (--grid-line, --grid-mark in globals.css),
+ * so the same backdrop works on dirty white and on near black.
+ */
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.frame {
+    position: relative;
+    height: 100%;
+}
+
+/* ---------- Column lines: the page grid, drawn in ---------- */
+
+.columns {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--margin);
+    right: var(--margin);
+    display: flex;
+    justify-content: space-between;
+}
+
+.columns span {
+    width: 1px;
+    height: 100%;
+    background-color: var(--grid-line);
+}
+
+/* Phones show every other line: three columns instead of six. */
+@media (max-width: 767px) {
+    .columns span:nth-child(even) {
+        display: none;
+    }
+}
+
+/* ---------- Dot matrix ---------- */
+
+.dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--grid-dot) 1.5px, transparent 1.6px);
+    background-size: 28px 28px;
+    background-position: 14px 14px;
+}
+
+/* ---------- Graph-paper squares ---------- */
+
+.squares {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+}
+
+/* ---------- Ruled lines, like a ledger ---------- */
+
+.rules {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 44px;
+}
+
+/* ---------- Registration marks ---------- */
+
+.mark {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+}
+
+.mark::before,
+.mark::after {
+    content: "";
+    position: absolute;
+    background-color: var(--grid-mark);
+}
+
+.mark::before {
+    left: 8px;
+    top: 0;
+    width: 1px;
+    height: 17px;
+}
+
+.mark::after {
+    top: 8px;
+    left: 0;
+    width: 17px;
+    height: 1px;
+}
+
+.topLeft {
+    top: 24px;
+    left: calc(var(--margin) - 8px);
+}
+
+.topRight {
+    top: 24px;
+    right: calc(var(--margin) - 8px);
+}
+
+.bottomLeft {
+    bottom: 24px;
+    left: calc(var(--margin) - 8px);
+}
+
+.bottomRight {
+    bottom: 24px;
+    right: calc(var(--margin) - 8px);
+}

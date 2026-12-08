@@ -1,0 +1,105 @@
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, IBM_Plex_Sans } from "next/font/google";
+import { site } from "@/data/content";
+import { Preloader } from "@/components/Preloader/Preloader";
+import "./globals.css";
+
+const PRE_PAINT_SCRIPT = `(function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    try {
+        var c = navigator.connection || {};
+        var slowOrSaving = c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+        // Only a plain visit to the home page gets the intro. Other pages (projects, the editor)
+        // and links to a section such as /#work skip it.
+        var notHome = location.pathname !== "/" || location.hash !== "";
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || slowOrSaving || notHome) {
+            d.classList.add("no-preloader");
+            return;
+        }
+        d.classList.add("has-preloader");
+        var start = performance.now();
+        var MIN = 1150;
+        var MAX = 2600;
+        var done = false;
+        function exit() {
+            if (done) return;
+            done = true;
+            d.classList.add("preloader-exit");
+            document.dispatchEvent(new Event("preloader:exit"));
+        }
+        function onLoad() {
+            setTimeout(exit, Math.max(0, MIN - (performance.now() - start)));
+        }
+        if (document.readyState === "complete") onLoad();
+        else window.addEventListener("load", onLoad);
+        setTimeout(exit, MAX);
+    } catch (e) {
+        d.classList.add("no-preloader");
+    }
+})();`;
+
+// Display: Big Shoulders, a condensed industrial grotesque. One static weight keeps the file small.
+const bigShoulders = Big_Shoulders({
+    subsets: ["latin"],
+    weight: ["800"],
+    variable: "--font-big-shoulders",
+    display: "swap",
+    // Google has no metric overrides for this face; fall back to a narrow system font instead.
+    adjustFontFallback: false,
+    fallback: ["Arial Narrow", "Arial", "sans-serif"],
+});
+
+// Text: IBM Plex Sans, a technical but warm text face. Two static weights.
+const plex = IBM_Plex_Sans({
+    subsets: ["latin"],
+    weight: ["400", "600"],
+    variable: "--font-plex",
+    display: "swap",
+});
+
+export const metadata: Metadata = {
+    metadataBase: new URL(site.url),
+    title: site.title,
+    description: site.description,
+    alternates: { canonical: "/" },
+    openGraph: {
+        type: "website",
+        url: "/",
+        title: site.title,
+        description: site.description,
+        siteName: site.name,
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: site.title,
+        description: site.description,
+    },
+    robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#e9e8e3",
+    width: "device-width",
+    initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="en" className={`${bigShoulders.variable} ${plex.variable}`} suppressHydrationWarning>
+            <head>
+                {/*
+                 * Runs before first paint: marks that JavaScript runs, and decides whether the
+                 * preloader shows and when it leaves: it waits for the page to load (at least 1.15 s,
+                 * at most 2.6 s), so fast connections get a short intro. Skipped for reduced motion,
+                 * Save-Data and 2G.
+                 */}
+                <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
+            </head>
+            <body>
+                <Preloader />
+                {children}
+            </body>
+        </html>
+    );
+}

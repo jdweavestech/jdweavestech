@@ -1,272 +1,246 @@
-# Jommel Dalisaymo — Portfolio
+# jdweavestech: "Bring me a problem"
 
-Personal portfolio and a small content dashboard that publishes to it. No framework, no build step, no server.
+The portfolio of Jom Dalisaymo, a remote web developer: front-end focused, full-stack capable.
 
-**Live:** [jdweavestech.is-pinoy.dev](https://jdweavestech.is-pinoy.dev/)
+**Live site:** [jdweavestech.is-pinoy.dev](https://jdweavestech.is-pinoy.dev)
 
-![Static site](https://img.shields.io/badge/static-no%20build%20step-B8442A)
-![Vanilla JS](https://img.shields.io/badge/JavaScript-vanilla-191714)
-![GSAP](https://img.shields.io/badge/GSAP-3.12.5-88CE02)
-
----
-
-## Overview
-
-Two pages that share one design system.
-
-`index.html` is the public portfolio: hero, about, process, stack, selected work, testimonials, contact.
-
-`admin.html` is a password-gated dashboard for editing the work and testimonials without touching code. Because the site is static, "publishing" means committing `assets/data/content.json` back to this repository through the GitHub contents API — the host then redeploys on its own. Manual JSON export covers any host where that isn't wanted.
-
-The whole thing is deliberately dependency-light: three CDN libraries, three webfonts, and about 5,200 lines of hand-written CSS and JavaScript. Everything ships as-is; there is nothing to compile.
+Built with Next.js (App Router), React, TypeScript and CSS Modules, animated with GSAP and
+ScrollTrigger, and hosted on Vercel. Every piece of text, every link and every image path lives
+in **`data/content.json`**, and it is edited in a local editor at **`/admin`**.
 
 ---
 
-## Preview
+## What's on the site
 
-| Public site | Dark theme |
-|---|---|
-| ![Hero section](docs/screenshots/home-hero.jpg) | ![Selected work in dark theme](docs/screenshots/home-work-dark.jpg) |
+**Home page (`/`)**, in order:
 
-| Dashboard — projects | Dashboard — table view |
-|---|---|
-| ![Dashboard project grid](docs/screenshots/dashboard-projects.jpg) | ![Dashboard table view](docs/screenshots/dashboard-table.jpg) |
+1. **Hero**: headline, portrait and the giant name wordmark, after a short preloader.
+2. **At a glance**: role, experience, stack, availability and a resume download.
+3. **What I bring to a project**: Speed, Craft and Independence, with animated covers.
+4. **Pick your problem**: visitors choose a problem and get a matching "work ticket".
+5. **Selected work**: the custom van builder, the peptide online store and the flight school.
+   All three are under NDA, so they show the work without client names. On desktop the
+   preview on the right follows the scroll; each row opens a case study with screenshots.
+   A **View all projects** link leads to the Projects page.
+6. **How I work with AI**: a pinned section that prints the workflow step by step.
+7. **Ways to work together**.
+8. **Experience**: intern, junior developer, then independent, plus grouped skills.
+9. **Contact**: a form that adapts to clients, companies and recruiters.
 
-<details>
-<summary>More screenshots</summary>
+**Projects page (`/projects`)**: every project as a card grid (one, two or three columns),
+with the kind of work, tags and a link to the live site.
 
-**Publish panel** — GitHub connection, payload size against the API's ~1 MB ceiling, and manual export.
-
-![Publish panel](docs/screenshots/dashboard-publish.jpg)
-
-**Mobile**
-
-<img src="docs/screenshots/mobile-hero.jpg" width="320" alt="Portfolio hero on mobile">
-
-</details>
-
----
-
-## Features
-
-### Public site
-
-- Editorial layout on a shared type and spacing scale — fluid `clamp()` sizing from 320px up.
-- Light and dark themes, following the system by default and remembered per visitor in `localStorage`.
-- Work and testimonials rendered at runtime from `assets/data/content.json`, paginated with *Load more*.
-- Project detail dialog with focus trapping, `Escape` to close, and focus returned to the card that opened it.
-- NDA handling: flagged projects show a badge, hide the live link, and carry an explanatory note.
-- Contact form posting to Formspree, with inline validation, a honeypot field, and results announced in an `aria-live` region.
-- Skeleton placeholders sized to the real cards, so loading content shifts nothing.
-- Graceful degradation: if a CDN is blocked or JavaScript fails, content still renders and the page still works.
-
-### Dashboard
-
-- Client-side password gate; only a SHA-256 hash is stored, and it travels inside the same `content.json` so one password works across devices once published.
-- Full CRUD for projects and testimonials, with reordering by drag handle or arrow buttons.
-- Live search across titles, descriptions and tags.
-- Grid and table views for projects, with the choice remembered.
-- Image handling with no image host: files are resized on a canvas and embedded as WebP (JPEG fallback) data URIs, with the resulting weight reported.
-- Autosaving drafts — every edit lands in `localStorage` immediately, and a status pill shows whether anything is unpublished.
-- One-click publish to GitHub, including a retry when the file SHA changes underneath the request.
-- Payload meter tracking `content.json` against GitHub's ~1 MB API limit, with counts of embedded images.
-- Manual `content.json` export for any other host.
-- Password change and a *discard local draft* action.
-- Empty, loading and error states throughout, including a guard against publishing an empty file over live content after a failed load.
+**Resume:** `public/resume/jom-dalisaymo-resume.pdf`, linked from the nav, At a glance and
+Contact.
 
 ---
 
-## Tech stack
+## Run it locally
 
-| | |
-|---|---|
-| Markup | HTML5, semantic landmarks, JSON-LD |
-| Styling | CSS custom properties, Grid, Flexbox, `color-mix()`, container-free fluid type |
-| Behaviour | Vanilla ES2017+ (async/await, `IntersectionObserver`, Web Crypto) |
-| Animation | [GSAP 3.12.5](https://gsap.com/) + ScrollTrigger, [Lenis 1.1.13](https://github.com/darkroomengineering/lenis) |
-| Dialogs | [SweetAlert2 11](https://sweetalert2.github.io/) |
-| Forms | [Formspree](https://formspree.io/) |
-| Publishing | GitHub REST API — contents endpoint |
-| Type | Bricolage Grotesque, Instrument Sans, JetBrains Mono (Google Fonts) |
-| Placeholder avatars | [DiceBear](https://www.dicebear.com/) |
+You need Node.js 22.18 or newer (Next.js itself needs 20.9; the tests use Node's built-in
+TypeScript support).
 
-No package manager, no bundler, no CSS preprocessor.
+```bash
+npm install
+npm run dev        # http://localhost:3000, with hot reload
+```
 
----
+Other commands:
 
-## Animation and interaction
-
-Motion is used where it explains something, and skipped where it would only decorate.
-
-- **Hero** — headline lines rise from a clipped mask on load; supporting content fades in behind them. Nothing is hidden behind a preloader, so the largest text paints immediately.
-- **Scroll reveals** — ScrollTrigger fades sections in once, at 88% of the viewport. Elements only start hidden when JavaScript is present to bring them back (`html.js .reveal`).
-- **Smooth scrolling** — Lenis, driven off the GSAP ticker so ScrollTrigger stays in sync. Native scrolling is the fallback.
-- **Cursor companion** — a ring trails the pointer and names the action on elements carrying `data-cursor`. The native cursor is never hidden, and the whole thing is skipped on coarse pointers.
-- **Magnetic buttons** — a subtle pull toward the pointer, with an elastic release.
-- **Counters** — hero statistics count up once on entry, then settle on the exact value.
-- **Marquee** — the group is cloned to twice the viewport width so the loop is seamless at any size, with masked edges.
-- **Micro-interactions** — card lift and image scale on hover, a rust rule sliding into process rows, an arrow that rotates out of its box, hamburger morphing to a close icon.
-
-`prefers-reduced-motion: reduce` disables smooth scrolling, the cursor, the marquee and every entrance animation, and reveals all content immediately.
+```bash
+npm run build      # production build
+npm run start      # serves the production build on http://localhost:3000
+npm run typecheck  # TypeScript only
+npm test           # tests for the editor's save checks
+```
 
 ---
 
-## SEO
+## Edit the content
 
-- Unique title and meta description; canonical URL.
-- Open Graph and Twitter/X card metadata with a purpose-built 1200×630 share image.
-- JSON-LD: `Person`, `WebSite` and `ProfilePage` in the document head; `ItemList` of projects and `Review` entries injected once `content.json` has loaded, so the client-rendered sections are described too — all of it generated from real content.
-- `sitemap.xml` with image annotations, and a `robots.txt` that **allows** `assets/data/content.json`. That matters: the Work and Testimonials sections are fetched at runtime, so blocking the file would leave crawlers rendering empty sections.
-- One `<h1>` per page and a heading outline that never skips a level.
-- Semantic landmarks — `header`, `nav`, `main`, `section[aria-labelledby]`, `aside`, `footer`.
-- `admin.html` is `noindex, nofollow, noarchive` and disallowed in `robots.txt`.
+1. Run `npm run dev` and open **http://localhost:3000/admin**.
+2. Pick a section, change the text, add, remove or reorder list items, or upload images.
+3. Press **Save** (or Ctrl+S / Cmd+S). Open the site in another tab to see the change.
+4. Commit and push. Vercel rebuilds the site, and the new `data/content.json` and any files in
+   `public/uploads/` go live.
+
+How it works:
+
+- **Local only.** The editor and its API (`/api/admin/*`) only exist under `npm run dev`. On the
+  live site they return 404, so there is no login to manage and nothing to attack. Vercel's
+  file system is read-only anyway, which is why you edit locally and push.
+- **Content** lives in `data/content.json`. `data/content.ts` holds the TypeScript types and
+  passes each section to the components. You can also edit the JSON by hand.
+- **Safe saves.** Before saving, the editor checks that the structure still matches (no missing
+  fields, no text where a list should be). If something is wrong, nothing is written and you
+  see what to fix. Every save first copies the previous version to `data/.backups/` (the last
+  20 are kept; the folder is not committed).
+- **Images** you upload go to `public/uploads/` (JPG, PNG, WebP, AVIF or SVG, up to 8 MB), and
+  their width and height are filled in for you. Write alt text for each one. Files you stop
+  using are not deleted automatically.
+
+### Common edits
+
+| To change | Editor section | In `content.json` |
+| --- | --- | --- |
+| Name, email, social links, site URL | Site and SEO | `site` |
+| Resume file | Site and SEO | `site.resume.href` (or replace the PDF, same name) |
+| Selected work on the home page | Case studies | `caseStudies.items` |
+| Mark a project as under NDA | Case studies | `caseStudies.items[].nda` |
+| Projects page cards | Projects page | `projects.items` |
+| Experience and skills | Experience and skills | `experience.timeline`, `experience.skills` |
+| Contact form text and email service | Contact form | `contact` |
+
+### Recommended image sizes
+
+| Slot | Ratio | Size |
+| --- | --- | --- |
+| Portrait (hero) | 4:5 | 960 x 1200 |
+| What I bring covers | 1:1 | 1000 x 1000 |
+| Case study screenshots | 16:10 | 1600 x 1000 |
+| Projects page cards | about 1.9:1 | 1400 x 728 |
+
+Photos are resized and converted to AVIF or WebP automatically by `next/image`. SVGs are
+served as they are.
 
 ---
 
-## Accessibility
+## Contact form
 
-- Skip link to the main content.
-- A single visible focus ring on every interactive element, never suppressed.
-- Focus trapping in the project dialog, both editor sheets, and the mobile drawer, with focus restored on close.
-- `Escape` closes any open dialog, drawer or sheet.
-- Dashboard navigation is a proper `tablist` with arrow, `Home` and `End` key support.
-- Project cards are a single tab stop: an `<article>` with real headings and a full-cover button, rather than interactive content nested inside a button.
-- Form errors are tied to inputs with `aria-describedby` and `aria-invalid`; submission results are announced through `role="status"`.
-- Decorative images carry empty `alt`; icons are `aria-hidden`; the star rating exposes its value as text.
-- Body and heading colours meet WCAG AA against both themes.
-- Full `prefers-reduced-motion` support.
+Messages are sent with **Formspree** to the form at `https://formspree.io/f/xpqvjapp`, the same
+form the previous site used. The address is `contact.formEndpoint` in the *Contact form*
+section.
 
----
+- The form checks every field on the page before sending, then posts the message as form data
+  and waits for Formspree's reply.
+- The email you receive is labelled by question ("What do you need", "When do you need it"),
+  and its subject names the visitor type and their name, such as "Client enquiry from Ana".
+- A hidden `_gotcha` field catches spam bots.
+- While sending, the button shows "Sending...". If the send fails, the visitor sees an error
+  with your email address so they can write directly.
+- If `formEndpoint` is left empty, the form falls back to opening the visitor's email app with
+  the message filled in.
 
-## Performance
-
-- No preloader. Content paints on first render instead of waiting on a fake progress bar.
-- All scripts `defer`red; no render-blocking JavaScript.
-- SweetAlert2 is fetched on the public page only after a message sends successfully — never on the critical path.
-- The portrait ships as responsive WebP with JPEG fallbacks at 640/960/1160px, down from a single 2.4 MB PNG to about 18 KB at the size actually rendered.
-- `content.json` is fetched with normal HTTP caching on the public page, so repeat visits reuse it; the dashboard uses `no-store`, where freshness matters.
-- Explicit `width`/`height` and `aspect-ratio` on every image container, plus skeletons that match the real cards — layout shift stays near zero.
-- Below-the-fold images are `loading="lazy" decoding="async"`.
-- Fonts are limited to the weights in use, with `display=swap` and preconnects.
-- Animation is confined to `transform` and `opacity`.
-
----
-
-## Responsive support
-
-Breakpoints at 1080, 960, 900, 720, 620 and 480px.
-
-The public navigation collapses into a full-screen drawer below 900px; the dashboard sidebar becomes an off-canvas drawer below 960px, and editor sheets dock to the bottom of the screen below 620px. Project and table layouts reflow to single column, and the table scrolls horizontally inside its own container rather than the page.
+Formspree may only accept messages from your live domain, so a test from localhost can fail
+even when the live form works.
 
 ---
 
 ## Project structure
 
-```text
-.
-├── index.html                  Public portfolio
-├── admin.html                  Content dashboard
-├── robots.txt
-├── sitemap.xml
-├── site.webmanifest
-├── ADMIN-SETUP.md              Dashboard setup and publishing guide
-├── assets/
-│   ├── css/
-│   │   ├── style.css           Design tokens, primitives, public site
-│   │   └── admin.css           Dashboard shell, layered on the same tokens
-│   ├── js/
-│   │   ├── script.js           Theme, motion, nav, content rendering, dialog, form
-│   │   └── admin.js            Auth, CRUD, drafts, image handling, publishing
-│   ├── data/
-│   │   └── content.json        Projects, testimonials, settings, password hash
-│   └── images/
-│       ├── jom_pic.png         Source portrait
-│       ├── jom_pic-{640,960,1160}.{webp,jpg}
-│       ├── og-image.jpg        1200×630 share card
-│       └── favicon/
-└── docs/screenshots/           README images only
-```text
-
-`style.css` is the single source of truth for colour, type, spacing, radii, shadow and motion tokens. `admin.css` sets no colours of its own — it consumes the same variables, which is why both pages change theme together.
-
----
-
-## Running it locally
-
-There are no dependencies to install and nothing to build. Serve the folder over HTTP — not `file://`, because the pages `fetch()` `content.json`:
-
-```bash
-git clone https://github.com/jdweavestech/jdweavestech.git
-cd jdweavestech
-
-python3 -m http.server 8000
-# or
-npx serve .
-```text
-
-Then open <http://localhost:8000>. The dashboard is at <http://localhost:8000/admin.html>.
-
-### npm scripts
-
-None. There is no `package.json`; the source in this repository is exactly what is served.
-
-### Environment variables
-
-None. The one credential involved — a GitHub personal access token — is entered in the dashboard's Publish panel and kept in that browser's `localStorage`. It is never written into `content.json`, never committed, and is only ever sent to `api.github.com`. It has to be pasted in again on each device you publish from.
+```
+app/
+    layout.tsx              Fonts, SEO metadata, preloader script, the html shell
+    page.tsx                Home page section order and JSON-LD for search engines
+    projects/page.tsx       The Projects page
+    admin/                  Local content editor (dev only)
+    api/admin/              Save and upload routes for the editor (dev only)
+    globals.css             Design tokens, colour fields, type scale, base styles
+    opengraph-image.tsx     Social preview image, generated from the content
+    icon.svg, favicon.ico,  Browser and home screen icons (made by scripts/make-favicon.py)
+    apple-icon.png
+    robots.ts, sitemap.ts   SEO files (the editor is kept out of search)
+components/
+    Preloader/              Intro on the home page only
+    Nav/                    Sticky bar, resume link, mobile menu (links back to / on other pages)
+    Hero/  Glance/  Contribute/  ProblemPicker/  Workflow/  Together/  Experience/
+    CaseStudies/            Selected work list, scroll-following preview, case study modal
+    Projects/               Card grid for the Projects page
+    Contact/                Adaptive, validated form that sends through Formspree
+    Footer/
+    ui/                     Button, Media (next/image), Reveal, Backdrop, highlights
+data/
+    content.json            ALL text, links and file paths
+    content.ts              Types; passes each section to the components
+lib/
+    gsap.ts                 Registers GSAP plugins once, shared media queries
+    events.ts               Lets any button open the contact form with the right audience
+    admin/validate.ts       Save checks and upload file names for the editor (+ tests)
+public/
+    images/                 Section images, NDA covers and projects/ screenshots
+    uploads/                Images uploaded through the editor
+    resume/                 The resume PDF
+scripts/
+    make-favicon.py         Draws the JD_ icon set
+    make-bring-covers.py    Draws the animated What I bring covers
+    make-placeholders.mjs   Recreates the placeholder SVGs if they are deleted
+```
 
 ---
 
-## Build and deployment
+## Design system
 
-The build is the repository. Push, and the host serves it.
+All tokens are in `app/globals.css`.
 
-The site is deployed from this repo to a static host at [jdweavestech.is-pinoy.dev](https://jdweavestech.is-pinoy.dev/). Any static host works — GitHub Pages, Netlify, Vercel, Cloudflare Pages — provided it serves from the repository root so the absolute asset paths (`/assets/...`) resolve.
+| Role | Value |
+| --- | --- |
+| Dirty white (light ground) | `#E9E8E3` |
+| Near black (dark ground) | `#171717` |
+| Paper (slips and sheets) | `#F7F7F4` |
+| Blue (highlights only) | `#1E50FF` (light blue on dark: `#5585FF`) |
+| Display face | Big Shoulders 800 |
+| Text face | IBM Plex Sans 400 and 600 |
 
-### Publishing content changes
+The icon is "JD" in off-white on near black, with a blue cursor bar under the J.
 
-1. Create a fine-grained personal access token scoped to this repository with **Contents: read and write**.
-2. In the dashboard, open **Publish**, fill in owner, repository, branch and file path, paste the token, and save the connection.
-3. Edit projects and testimonials. Every change autosaves as a local draft.
-4. Press **Publish live**. The dashboard commits `assets/data/content.json`, the host redeploys, and the change is live in about a minute.
+Each section sets one of three colour fields with a class: `field-light`, `field-dark` or
+`field-paper`. Components only read meaning-based names such as `var(--bg)`, `var(--ink)`,
+`var(--soft)` and `var(--accent)`, so a section can change field, or the whole palette can
+change in `app/globals.css`, without touching any component.
 
-Owner, repository, branch and path publish along with the content, so they arrive pre-filled on other devices. The token does not.
-
-Full walkthrough, including the manual-export route: [ADMIN-SETUP.md](ADMIN-SETUP.md).
-
----
-
-## Customisation and maintenance
-
-**Colour and type.** Every visual decision is a custom property in the `:root` and `html.dark` blocks at the top of `assets/css/style.css`. Changing `--accent` restyles buttons, links, focus rings, badges and the dashboard together. `--rail`, `--gutter` and the `--s-*` scale control layout width and rhythm.
-
-**Copy.** Hero, about, process and stack are written directly into `index.html` — they change rarely enough that a CMS would be overhead. Work and testimonials belong in the dashboard.
-
-**Adding a section.** Give it an `id`, an `aria-labelledby` heading, and a nav entry; the scroll-spy picks it up automatically from the nav links.
-
-**Watch the payload.** Uploaded images are embedded in `content.json`, and GitHub's contents API rejects files much over 1 MB. The Publish panel meters this. If it turns amber, move the largest previews to external image URLs.
-
-**A note on the password gate.** It runs entirely in the browser and the hash lives in a public file. It keeps casual visitors out of the editing tool; it is not authentication. Don't reuse a password from anywhere else, and don't put anything behind it that would matter if it leaked.
+House rules followed throughout: px units only (no rem, em, vw, vh or clamp), 4-space
+indentation, square corners, no gradients, no shadows on resting elements, no skill bars or
+emojis. Icons come from one set only: Phosphor.
 
 ---
 
-## Credits
+## Motion
 
-Type by [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono). Animation by [GSAP](https://gsap.com/) and [Lenis](https://github.com/darkroomengineering/lenis). Dialogs by [SweetAlert2](https://sweetalert2.github.io/). Form delivery by [Formspree](https://formspree.io/). Placeholder avatars by [DiceBear](https://www.dicebear.com/).
+- **Preloader:** three everyday problems are struck through in blue, "Bring me a problem."
+  lands, then the screen splits open. It only plays on the home page, and not when the visitor
+  arrives at a section link such as `/#contact`. It leaves when the page has loaded, never
+  before 1.15 s and never after 2.6 s. Save-Data, 2G connections and reduced motion skip it.
+  The timing lives in `PRE_PAINT_SCRIPT` in `app/layout.tsx`.
+- **Highlights:** wrap words in `==double equals signs==` anywhere in the content. In headings
+  they turn blue; in body text a blue marker stroke draws in under them on scroll.
+- **Background graphics:** each section has a faint drafting-table backdrop
+  (`components/ui/Backdrop.tsx`). Change a section's pattern with its `variant` prop.
+- **What I bring covers:** each cover is an SVG with its own six-second loop. With reduced
+  motion they show their final frame.
+- **Selected work:** on desktop the preview switches as each row passes the middle of the
+  screen, in both scroll directions; hovering still works too.
+- **How I work with AI:** on screens at least 1024px wide and 800px tall the section pins
+  while the workflow prints step by step. Smaller screens get a simple reveal.
 
-Project screenshots are of client work; some of it sits under NDA and is generalised accordingly.
+Every animation goes through `gsap.matchMedia()` and `useGSAP`, so it is cleaned up when a
+component unmounts. With `prefers-reduced-motion: reduce` there is no travel or pinning, and
+all content is shown immediately.
 
 ---
 
-## License
+## Accessibility
 
-No licence file is currently included, so the default applies: all rights reserved. The code is public to read and to hire from, not to redistribute. If you want it to be reusable, add a `LICENSE` file and say so here.
+- Skip link, visible focus rings, semantic landmarks and one `h1` per page.
+- Tabs with arrow-key, Home and End support. Problem picker and audience switch use native
+  radio buttons.
+- The case study modal uses the native `<dialog>`: focus moves in, stays inside, Esc closes it,
+  and focus returns to the row that opened it.
+- Form fields have labels, inline errors linked with `aria-describedby`, and an error summary
+  that receives focus. Send errors are announced.
+- Colour contrast meets WCAG AA for all text.
+- Layout checked at 375px, 768px and 1440px with no horizontal overflow.
 
 ---
 
-## Contact
+## Deploy
 
-**Jommel Dalisaymo** — freelance web developer, Zambales, Philippines. Remote worldwide.
+The site deploys from this repository on Vercel, and the domain
+`jdweavestech.is-pinoy.dev` is attached to that Vercel project, so pushing to the main branch
+updates the live site.
 
-- [jdalisaymo.10@gmail.com](mailto:jdalisaymo.10@gmail.com)
-- [github.com/jdweavestech](https://github.com/jdweavestech)
-- [LinkedIn](https://www.linkedin.com/in/jommel-dalisaymo-94b21414b/)
+- In Vercel, **Settings → Build and Deployment → Framework Preset** must be **Next.js**.
+  Install and build commands can stay on their defaults.
+- No environment variables are needed: the Formspree address is public and lives in the
+  content.
+- `site.url` in the content must stay `https://jdweavestech.is-pinoy.dev`. It is used for the
+  sitemap, robots file, canonical links and social previews.

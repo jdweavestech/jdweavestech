@@ -1,0 +1,268 @@
+.section {
+    position: relative;
+}
+
+.grid {
+    display: grid;
+    gap: 48px;
+}
+
+.picker {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+}
+
+/* Business / team switch: a visible question, then two filled segments. */
+.switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-self: start;
+    gap: 4px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.switchLegend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.switchOption {
+    position: relative;
+    display: inline-flex;
+}
+
+.switchInput {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.switchOption span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 20px;
+    background-color: var(--step);
+    font-weight: 600;
+    transition:
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.switchOption:hover span {
+    background-color: var(--hover);
+}
+
+.switchInput:checked + span {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.switchInput:focus-visible + span {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+}
+
+.groupIntro {
+    margin-top: -8px;
+}
+
+.list {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.option {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease;
+}
+
+.option:hover {
+    background-color: var(--step);
+}
+
+.optionInput {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.optionMark {
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    background-color: var(--step);
+    box-shadow: inset 0 0 0 2px var(--soft);
+    transition:
+        background-color var(--dur-fast) ease,
+        box-shadow var(--dur-fast) ease;
+}
+
+.optionText {
+    font-size: var(--size-lead);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.optionInput:checked ~ .optionMark {
+    background-color: var(--accent);
+    box-shadow: inset 0 0 0 4px var(--step), 0 0 0 2px var(--accent);
+}
+
+.option:has(.optionInput:checked) {
+    background-color: var(--step);
+}
+
+.optionInput:focus-visible ~ .optionText {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 6px;
+}
+
+/* ---------- The work ticket ---------- */
+
+.ticketWrap {
+    align-self: start;
+}
+
+.ticket {
+    display: grid;
+    gap: 16px;
+    padding: 24px 20px 56px;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 14px),
+        96% 100%,
+        92% calc(100% - 14px),
+        88% 100%,
+        84% calc(100% - 14px),
+        80% 100%,
+        76% calc(100% - 14px),
+        72% 100%,
+        68% calc(100% - 14px),
+        64% 100%,
+        60% calc(100% - 14px),
+        56% 100%,
+        52% calc(100% - 14px),
+        48% 100%,
+        44% calc(100% - 14px),
+        40% 100%,
+        36% calc(100% - 14px),
+        32% 100%,
+        28% calc(100% - 14px),
+        24% 100%,
+        20% calc(100% - 14px),
+        16% 100%,
+        12% calc(100% - 14px),
+        8% 100%,
+        4% calc(100% - 14px),
+        0 calc(100% - 14px)
+    );
+}
+
+.ticketHead {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 3px dotted var(--soft);
+    color: var(--soft);
+    font-size: var(--size-small);
+    font-weight: 600;
+}
+
+.ticketTitle {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.ticketBody {
+    display: grid;
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.ticketRow {
+    display: grid;
+    gap: 4px;
+}
+
+.ticketRow dt {
+    color: var(--soft);
+    font-size: var(--size-small);
+    font-weight: 600;
+}
+
+.measure {
+    padding: 12px 16px;
+    background-color: var(--step);
+    font-weight: 600;
+}
+
+.ticketAction {
+    padding-top: 12px;
+}
+
+@media (min-width: 768px) {
+    .ticket {
+        padding: 40px 40px 72px;
+    }
+
+    .ticketTitle {
+        font-size: 52px;
+    }
+
+    .ticketRow {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ticketRow dt {
+        font-size: var(--size-body);
+    }
+}
+
+@media (min-width: 1200px) {
+    .grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 80px;
+    }
+
+    .ticketWrap {
+        position: sticky;
+        top: 104px;
+    }
+
+    .ticket {
+        padding: 48px 56px 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switchOption span,
+    .option,
+    .optionMark {
+        transition: none;
+    }
+}

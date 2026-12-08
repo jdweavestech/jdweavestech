@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200">
+    <rect width="100%" height="100%" fill="#242423"/>
+    <rect x="69" y="69" width="822" height="1062" fill="none" stroke="#A8A7A1" stroke-width="2" stroke-dasharray="12 10"/>
+    <text x="50%" y="48%" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="69" fill="#E9E8E3">Portrait</text>
+    <text x="50%" y="673" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#A8A7A1">960 x 1200, 4:5</text>
+</svg>

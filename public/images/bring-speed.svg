@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+    <style>
+        .a { transform-box: fill-box; animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes before { 0%, 4% { transform: scaleX(0); opacity: 1; } 70%, 88% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+        .before { animation-name: before; transform-origin: left center; animation-timing-function: linear; }
+        @keyframes after { 0%, 4% { transform: scaleX(0); opacity: 1; } 14%, 88% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+        .after { animation-name: after; transform-origin: left center;  }
+        @keyframes arrow { 0%, 16% { stroke-dashoffset: 260; opacity: 1; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+        .arrow { animation-name: arrow; stroke-dasharray: 260; }
+        @media (prefers-reduced-motion: reduce) {
+            .a { animation: none !important; }
+        }
+    </style>
+    <rect width="100%" height="100%" fill="#171717"/>
+    <g stroke="#242423" stroke-width="2"><path d="M125 0V1000M250 0V1000M375 0V1000M500 0V1000M625 0V1000M750 0V1000M875 0V1000"/></g>
+    <rect x="60" y="60" width="880" height="880" fill="none" stroke="#4B4B48" stroke-width="2"/>
+    <rect x="100" y="100" width="161" height="56" fill="#1E50FF"/>
+    <text x="128" y="139" font-family="Arial Narrow, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#F7F7F4">SPEED</text>
+    <text x="100" y="330" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#A8A7A1">Before</text>
+    <rect x="100" y="360" width="800" height="72" fill="none" stroke="#4B4B48" stroke-width="2" stroke-dasharray="10 8"/>
+    <rect class="a before" x="100" y="360" width="800" height="72" fill="#313130"/>
+    <text x="100" y="560" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#E9E8E3">After</text>
+    <rect class="a after" x="100" y="590" width="220" height="72" fill="#1E50FF"/>
+    <path class="a arrow" d="M360 626H560M540 606L564 626L540 646" fill="none" stroke="#E9E8E3" stroke-width="4"/>
+    <text x="100" y="860" font-family="Arial Narrow, Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#E9E8E3">Faster pages</text>
+</svg>

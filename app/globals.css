@@ -1,0 +1,349 @@
+/*
+ * Design tokens and base styles.
+ * Units: px only.
+ *
+ * Colour fields: .field-light (dirty white), .field-dark (near black) and .field-paper
+ * (whiter paper for slips and sheets) each set the local palette. Components only read
+ * the semantic names (--bg, --ink, --soft, --accent ...), never raw colours, so changing
+ * the palette here changes the whole site.
+ */
+
+:root {
+    /* Raw palette */
+    --white-dirty: #e9e8e3;
+    --white-paper: #f7f7f4;
+    --black-soft: #171717;
+    --blue: #1e50ff;
+    --blue-deep: #1640d9;
+    --blue-light: #5585ff;
+
+    --font-display: var(--font-big-shoulders), "Arial Narrow", Arial, sans-serif;
+    --font-text: var(--font-plex), Arial, Helvetica, sans-serif;
+
+    /* Five type sizes for the whole page (phone values; larger screens below) */
+    --size-display: 54px;
+    --size-h2: 42px;
+    --size-lead: 20px;
+    --size-body: 17px;
+    --size-small: 14px;
+
+    --margin: 20px;
+    --gap: 16px;
+    --section-space: 96px;
+    --nav-height: 64px;
+    --control-height: 56px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 160ms;
+    --dur-base: 260ms;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --size-display: 76px;
+        --size-h2: 56px;
+        --size-lead: 22px;
+        --size-body: 18px;
+        --size-small: 15px;
+        --margin: 40px;
+        --gap: 24px;
+        --section-space: 128px;
+        --nav-height: 72px;
+    }
+}
+
+@media (min-width: 1200px) {
+    :root {
+        --size-display: 104px;
+        --size-h2: 72px;
+        --size-lead: 24px;
+        --margin: 56px;
+        --gap: 32px;
+        --section-space: 160px;
+    }
+}
+
+/* While the preloader shows, the hero intro is paused (see Hero.module.css); once the
+   preloader starts to leave, it plays after this short delay. */
+.has-preloader {
+    --intro-delay: 260ms;
+}
+
+/* ---------- Colour fields ---------- */
+
+.field-light,
+.field-paper {
+    --bg: var(--white-dirty);
+    --step: #dddcd6;
+    --hover: #d1d0ca;
+    --ink: var(--black-soft);
+    --soft: #4b4b48;
+    --line: #6b6b67;
+    --accent: var(--blue);
+    --accent-hover: var(--blue-deep);
+    --on-accent: var(--white-paper);
+    --accent-text: var(--blue);
+    --error: #a3001b;
+    --error-bg: #f6dadd;
+    --input-bg: var(--white-paper);
+    --grid-line: rgba(23, 23, 23, 0.09);
+    --grid-dot: rgba(23, 23, 23, 0.22);
+    --grid-mark: rgba(23, 23, 23, 0.5);
+    --hl-bg: rgba(30, 80, 255, 0.2);
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+.field-paper {
+    --bg: var(--white-paper);
+    --step: #ebeae5;
+    --hover: #dfded8;
+    --input-bg: #ffffff;
+}
+
+.field-dark {
+    --bg: var(--black-soft);
+    --step: #242423;
+    --hover: #313130;
+    --ink: var(--white-dirty);
+    --soft: #a8a7a1;
+    --line: #8a8984;
+    --accent: var(--blue);
+    --accent-hover: var(--blue-deep);
+    --on-accent: var(--white-paper);
+    --accent-text: var(--blue-light);
+    --error: #ff9aa6;
+    --error-bg: #3a1d21;
+    --input-bg: #242423;
+    --grid-line: rgba(233, 232, 227, 0.08);
+    --grid-dot: rgba(233, 232, 227, 0.2);
+    --grid-mark: rgba(233, 232, 227, 0.4);
+    --hl-bg: rgba(85, 133, 255, 0.32);
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+/* A section with a Backdrop: its content sits above the graphics (dialogs keep their own layer). */
+section:has(> [data-backdrop]) {
+    position: relative;
+    isolation: isolate;
+}
+
+[data-backdrop] ~ :not(dialog) {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Reset and base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: var(--size-body);
+    line-height: 1.55;
+    letter-spacing: -0.1px;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--white-dirty);
+    color: var(--black-soft);
+}
+
+body.is-locked {
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background-color: var(--blue);
+    color: var(--white-paper);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-text, var(--blue));
+    outline-offset: 3px;
+}
+
+/* ---------- Shared helpers ---------- */
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+}
+
+.section {
+    padding-block: var(--section-space);
+}
+
+.heading-display {
+    font-family: var(--font-display);
+    font-size: var(--size-display);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: 0;
+}
+
+.heading-section {
+    font-family: var(--font-display);
+    font-size: var(--size-h2);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.lead {
+    font-size: var(--size-lead);
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    text-wrap: pretty;
+}
+
+.soft {
+    color: var(--soft);
+}
+
+.small {
+    font-size: var(--size-small);
+    line-height: 1.5;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Highlights (written as ==words== in content.ts, rendered by components/ui/Rich.tsx).
+ * Accent: the words turn blue, used in headings.
+ * Marker: a blue stroke under the words that draws in from the left when it scrolls into view.
+ */
+mark {
+    background: none;
+    color: inherit;
+}
+
+.hl-accent {
+    color: var(--accent-text);
+}
+
+.hl-marker {
+    font-weight: 600;
+    background-image: linear-gradient(var(--hl-bg), var(--hl-bg));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 40%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 2px;
+}
+
+.js:not(.hl-static) .hl-marker {
+    background-size: 0% 40%;
+    transition: background-size 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+
+.js:not(.hl-static) .hl-marker.is-in {
+    background-size: 100% 40%;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/*
+ * Hero intro: elements start hidden only when JS runs and motion is allowed.
+ * The keyframe is a safety net that reveals them if the script never starts.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-intro] {
+        visibility: hidden;
+        animation: intro-fallback 0s linear 3s forwards;
+    }
+}
+
+@keyframes intro-fallback {
+    to {
+        visibility: visible;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js:not(.hl-static) .hl-marker {
+        background-size: 100% 40%;
+        transition: none;
+    }
+}

@@ -1,0 +1,133 @@
+.glance {
+    position: relative;
+}
+
+.grid {
+    display: grid;
+    gap: 48px;
+}
+
+.intro {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    max-width: 520px;
+}
+
+.actions {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
+}
+
+.mail:hover {
+    color: var(--accent-text);
+}
+
+/* The spec sheet: navy paper on the bone field, with a zigzag tear at the bottom. */
+.sheet {
+    padding: 28px 20px 48px;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 12px),
+        95% 100%,
+        90% calc(100% - 12px),
+        85% 100%,
+        80% calc(100% - 12px),
+        75% 100%,
+        70% calc(100% - 12px),
+        65% 100%,
+        60% calc(100% - 12px),
+        55% 100%,
+        50% calc(100% - 12px),
+        45% 100%,
+        40% calc(100% - 12px),
+        35% 100%,
+        30% calc(100% - 12px),
+        25% 100%,
+        20% calc(100% - 12px),
+        15% 100%,
+        10% calc(100% - 12px),
+        5% 100%,
+        0 calc(100% - 12px)
+    );
+}
+
+.list {
+    display: grid;
+    gap: 20px;
+}
+
+.row {
+    display: grid;
+    gap: 2px;
+}
+
+.label {
+    color: var(--soft);
+    font-size: var(--size-small);
+}
+
+.value {
+    font-size: var(--size-body);
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .sheet {
+        padding: 40px 40px 64px;
+    }
+
+    /* Dotted leaders join label and value, like a printed spec sheet. */
+    .row {
+        grid-template-columns: auto minmax(40px, 1fr) minmax(0, 60%);
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .row::after {
+        content: "";
+        grid-column: 2;
+        grid-row: 1;
+        border-bottom: 3px dotted var(--soft);
+        transform: translateY(-5px);
+    }
+
+    .label {
+        grid-column: 1;
+        font-size: var(--size-body);
+    }
+
+    .value {
+        grid-column: 3;
+    }
+}
+
+@media (min-width: 1200px) {
+    .grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 96px;
+        align-items: start;
+    }
+
+    .sheet {
+        padding: 56px 56px 80px;
+    }
+
+    .list {
+        gap: 24px;
+    }
+}
