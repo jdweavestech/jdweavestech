@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react";
-import { nav, site } from "@/data/content";
+import type { Content } from "@/data/content";
+import { localePrefix, type Locale } from "@/data/locales";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { LanguagePicker } from "./LanguagePicker";
 import styles from "./Nav.module.css";
 
 /** A label that rolls up to a blue copy of itself on hover (desktop links). */
@@ -19,10 +21,16 @@ function RollText({ text }: { text: string }) {
 }
 
 /**
- * `base` is "" on the home page and "/" on other pages, so section links such as "#work"
- * become "/#work" and lead back to the home page.
+ * `page` says which page the bar is on. On the home page, section links such as "#work" stay
+ * in-page; on other pages they become "/#work" (or "/es/#work") and lead back home.
  */
-export function Nav({ base = "" }: { base?: string }) {
+type NavProps = { c: Content; locale: Locale; page: "home" | "projects" };
+
+export function Nav({ c, locale, page }: NavProps) {
+    const { nav, site } = c;
+    const home = localePrefix(locale) || "/";
+    const base = page === "home" ? "" : localePrefix(locale) + "/";
+    const path = page === "home" ? "/" : "/projects";
     const href = (h: string) => (h.startsWith("#") ? base + h : h);
     const [open, setOpen] = useState(false);
     const [visible, setVisible] = useState(false);
@@ -119,7 +127,7 @@ export function Nav({ base = "" }: { base?: string }) {
                 {nav.skipLabel}
             </a>
             <div className={`container ${styles.bar}`}>
-                <a className={styles.brand} href={base ? "/" : "#top"}>
+                <a className={styles.brand} href={page === "home" ? "#top" : home}>
                     {site.name}
                 </a>
 
@@ -136,6 +144,9 @@ export function Nav({ base = "" }: { base?: string }) {
                 </nav>
 
                 <div className={styles.actions}>
+                    <div className={styles.language}>
+                        <LanguagePicker locale={locale} path={path} label={nav.languageLabel} />
+                    </div>
                     <a className={styles.resume} href={site.resume.href} download>
                         <DownloadSimple size={18} weight="bold" aria-hidden="true" />
                         <RollText text={site.resume.label} />
@@ -172,6 +183,9 @@ export function Nav({ base = "" }: { base?: string }) {
                             </li>
                         ))}
                     </ul>
+                    <div className={styles.panelLanguage} data-menu-extra>
+                        <LanguagePicker locale={locale} path={path} label={nav.languageLabel} variant="row" />
+                    </div>
                     <div className={styles.panelFoot} data-menu-extra>
                         <a href={`mailto:${site.email}`}>{site.email}</a>
                         <a href={site.resume.href} download>
@@ -180,7 +194,7 @@ export function Nav({ base = "" }: { base?: string }) {
                         {site.socials.map((s) => (
                             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
                                 {s.label}
-                                <span className="visually-hidden"> (opens in a new tab)</span>
+                                <span className="visually-hidden"> {site.newTabLabel}</span>
                             </a>
                         ))}
                     </div>

@@ -1,0 +1,1308 @@
+{
+    "site": {
+        "name": "Jom Dalisaymo",
+        "fullName": "Jommel Dalisaymo",
+        "wordmark": "jom dalisaymo",
+        "role": "Desarrollador web",
+        "url": "https://jdweavestech.is-pinoy.dev",
+        "title": "Jom Dalisaymo, desarrollador web: tráeme un problema",
+        "description": "Jom Dalisaymo (Jommel Dalisaymo) es un desarrollador web remoto con más de 4 años de experiencia en React, Next.js, WordPress, WooCommerce, Shopify, Webflow y Wix. Ayudo a clientes y equipos a decidir qué vale la pena construir y luego lo construyo bien, con la IA como herramienta.",
+        "email": "jdalisaymo.10@gmail.com",
+        "resume": {
+            "href": "/resume/jom-dalisaymo-resume.pdf",
+            "label": "Currículum",
+            "downloadLabel": "Descargar currículum (PDF)",
+            "fileNote": "Una página, actualizado en diciembre de 2026."
+        },
+        "socials": [
+            {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/in/jommel-dalisaymo-94b21414b/"
+            },
+            {
+                "label": "GitHub",
+                "href": "https://github.com/jdweavestech"
+            }
+        ],
+        "newTabLabel": "(se abre en una pestaña nueva)"
+    },
+    "nav": {
+        "links": [
+            {
+                "label": "Perfil",
+                "href": "#glance"
+            },
+            {
+                "label": "Problemas",
+                "href": "#problems"
+            },
+            {
+                "label": "Trabajo",
+                "href": "#work"
+            },
+            {
+                "label": "Flujo con IA",
+                "href": "#workflow"
+            },
+            {
+                "label": "Contacto",
+                "href": "#contact"
+            }
+        ],
+        "action": {
+            "label": "Iniciar un proyecto",
+            "href": "#together"
+        },
+        "skipLabel": "Saltar al contenido",
+        "menuLabel": "Menú",
+        "closeLabel": "Cerrar menú",
+        "languageLabel": "Idioma"
+    },
+    "preloader": {
+        "problems": [
+            "Web lenta",
+            "Sin consultas",
+            "Lanzamientos con errores"
+        ],
+        "line": "Tráeme un problema."
+    },
+    "hero": {
+        "headline": "La IA puede escribir el código. Yo ayudo a decidir ==qué vale la pena construir.==",
+        "roleLine": "Soy Jom Dalisaymo, un ==desarrollador web remoto con más de 4 años== creando sitios web, tiendas online y aplicaciones web para clientes, startups y equipos de producto.",
+        "status": "Disponible desde enero de 2027 para trabajo remoto a tiempo completo, a tiempo parcial o por contrato.",
+        "primary": {
+            "label": "Ver mi perfil",
+            "href": "#glance"
+        },
+        "secondary": {
+            "label": "Iniciar un proyecto",
+            "href": "#together"
+        },
+        "portrait": {
+            "src": "/images/jom-dalisaymo-portrait.webp",
+            "alt": "Jom Dalisaymo sonriendo en su escritorio, con código en un monitor detrás de él",
+            "width": 1254,
+            "height": 1254
+        }
+    },
+    "glance": {
+        "heading": "De un vistazo",
+        "intro": "La versión corta para quien contrata: qué hago, qué uso y ==cuándo puedo empezar.==",
+        "rows": [
+            {
+                "label": "Puesto",
+                "value": "Web developer, front-end focused, full-stack capable"
+            },
+            {
+                "label": "Experiencia",
+                "value": "4+ years, since 2022"
+            },
+            {
+                "label": "Stack principal",
+                "value": "TypeScript, React, Next.js, Node.js, PostgreSQL"
+            },
+            {
+                "label": "CMS y comercio electrónico",
+                "value": "WordPress, WooCommerce, Shopify, Webflow, Wix, headless CMS, custom themes and plugins"
+            },
+            {
+                "label": "También uso",
+                "value": "PHP, Laravel, MySQL, GraphQL, GSAP, GitHub Actions, Vercel"
+            },
+            {
+                "label": "Herramientas de IA",
+                "value": "Claude Code, OpenAI Codex, ChatGPT, Claude, Gemini"
+            },
+            {
+                "label": "Disponibilidad",
+                "value": "From January 2027, full-time, part-time or contract"
+            },
+            {
+                "label": "Modalidad",
+                "value": "Remote only, with flexible hours for US, EU and APAC teams"
+            },
+            {
+                "label": "Idiomas",
+                "value": "English (fluent)"
+            }
+        ],
+        "contactLabel": "Escríbeme"
+    },
+    "contribute": {
+        "heading": "Lo que ==aporto== a un proyecto",
+        "intro": "El código es la parte que todos ven. Estas son las partes que deciden si valía la pena ==escribirlo.==",
+        "items": [
+            {
+                "id": "speed",
+                "tab": "Velocidad",
+                "title": "Hago que los sitios lentos sean ==rápidos==, sin empezar de cero",
+                "body": "Un sitio lento pierde visitantes antes de que lean una palabra. Encuentro lo que realmente lo frena y lo corrijo, ya sean imágenes, scripts, un tema pesado o toda la arquitectura.",
+                "exampleLabel": "En la práctica",
+                "example": "Una tienda online de péptidos perdía ventas por páginas lentas. Llevé su tienda a un front end headless con Next.js y mantuve WordPress como back end, así los clientes tuvieron páginas rápidas y el equipo conservó el panel que ya conocía. Las páginas se volvieron mucho más rápidas y más visitantes se convirtieron en clientes.",
+                "image": {
+                    "src": "/images/bring-speed.svg",
+                    "alt": "Diagrama: una barra de carga larga antes, y una barra azul mucho más corta después",
+                    "width": 1000,
+                    "height": 1000
+                }
+            },
+            {
+                "id": "craft",
+                "tab": "Oficio",
+                "title": "Construyo interfaces que ==encajan con la marca==",
+                "body": "Las plantillas hacen que todos los sitios se parezcan. Diseño y construyo temas a medida, para que el sitio se sienta como el negocio que hay detrás y funcione bien en cualquier pantalla.",
+                "exampleLabel": "En la práctica",
+                "example": "El sitio de un fabricante de furgonetas camperizadas no reflejaba la calidad de sus furgonetas. Diseñé la interfaz y construí un tema a medida en torno a sus proyectos, con la velocidad como requisito desde la primera plantilla.",
+                "image": {
+                    "src": "/images/bring-craft.svg",
+                    "alt": "Diagrama: un diseño de página a medida con un titular, una imagen destacada y una fila de tarjetas",
+                    "width": 1000,
+                    "height": 1000
+                }
+            },
+            {
+                "id": "independence",
+                "tab": "Autonomía",
+                "title": "Dejo a mis clientes capaces de ==gestionar su propio sitio==",
+                "body": "Un sitio que necesita un desarrollador para cada cambio se queda desactualizado. Configuro la estructura de contenidos, el CMS y los campos personalizados para que tu equipo pueda actualizarlo sin mí.",
+                "exampleLabel": "En la práctica",
+                "example": "La información de una escuela de aviación se quedaba siempre desactualizada. Reconstruí el sitio en Webflow con un CMS pensado para su contenido, y ahora el personal lo actualiza por su cuenta.",
+                "image": {
+                    "src": "/images/bring-independence.svg",
+                    "alt": "Diagrama: un formulario de CMS con algunos campos y un botón azul de Publicar",
+                    "width": 1000,
+                    "height": 1000
+                }
+            }
+        ]
+    },
+    "problems": {
+        "heading": "Elige ==tu problema==",
+        "intro": "Elige el que más se parezca al tuyo. Verás ==cómo lo abordaría==, qué haría primero y cómo sabríamos que funcionó.",
+        "groupLabel": "¿Qué tipo de problema tienes?",
+        "listLabel": "Problemas",
+        "ticketTitle": "Ticket de trabajo",
+        "ticketFor": "Problema",
+        "approachLabel": "Mi enfoque",
+        "firstStepLabel": "Primer paso",
+        "measureLabel": "Cómo sabremos que funcionó",
+        "action": "Tráeme este problema",
+        "groups": [
+            {
+                "id": "business",
+                "label": "Negocio o sitio web",
+                "intro": "Para fundadores, dueños de negocios y responsables de marketing cuyo sitio web o producto no está cumpliendo su función.",
+                "problems": [
+                    {
+                        "id": "no-enquiries",
+                        "title": "La gente visita el sitio, pero pocos se ponen en contacto",
+                        "approach": "Encontrar dónde abandonan los visitantes antes de cambiar el diseño. Casi siempre es un paso confuso o una respuesta que falta, no todo el sitio.",
+                        "firstStep": "Una revisión de 60 minutos de tu analítica, cinco grabaciones de sesiones y tu ruta de contacto, que termina en una lista corta de mejoras ordenadas por esfuerzo.",
+                        "measure": "Tu tasa de consultas se duplica aproximadamente en las 8 semanas posteriores a publicar los cambios, por ejemplo del 1% al 2%."
+                    },
+                    {
+                        "id": "slow-site",
+                        "title": "Nuestro sitio es lento y difícil de actualizar",
+                        "approach": "Arreglar la velocidad y la edición a la vez. Un sitio rápido que tu equipo no puede actualizar se queda obsoleto; uno fácil que carga lento pierde visitantes.",
+                        "firstStep": "Una auditoría de rendimiento de tus cinco páginas más visitadas, más una sesión observando cómo tu equipo publica un cambio hoy.",
+                        "measure": "Las páginas cargan en menos de 2,5 segundos en un móvil de gama media, y tu equipo publica sin un desarrollador."
+                    },
+                    {
+                        "id": "tight-mvp",
+                        "title": "Necesitamos una primera versión, pero el presupuesto es ajustado",
+                        "approach": "Reducirlo a la única tarea que los usuarios deben poder hacer. Todo lo demás va a una lista de «más adelante» que acordamos por escrito.",
+                        "firstStep": "Un alcance de una página: la tarea principal, qué entra, qué queda para después y un presupuesto cerrado para la primera versión.",
+                        "measure": "Diez usuarios reales completan la tarea principal en las seis semanas siguientes al arranque."
+                    },
+                    {
+                        "id": "manual-work",
+                        "title": "Funcionamos con hojas de cálculo y trabajo manual",
+                        "approach": "Automatizar el paso que más duele, no todo el proceso. Las herramientas pequeñas que la gente usa de verdad ganan a los grandes sistemas que evita.",
+                        "firstStep": "Acompañar durante una sesión a la persona que hace el trabajo y anotar cada copia, pegado y comprobación que realiza.",
+                        "measure": "Las horas dedicadas a la tarea se reducen al menos a la mitad en el primer mes."
+                    }
+                ]
+            },
+            {
+                "id": "team",
+                "label": "Equipo de desarrollo",
+                "intro": "Para responsables de ingeniería y líderes técnicos cuyo equipo necesita entregar más rápido o con menos errores.",
+                "problems": [
+                    {
+                        "id": "slow-shipping",
+                        "title": "Las funcionalidades tardan demasiado en salir",
+                        "approach": "Mirar dónde espera el trabajo, no dónde se teclea. Los equipos lentos suelen perder días en tickets poco claros, revisiones y lanzamientos, no en programar.",
+                        "firstStep": "Seguir tres funcionalidades recientes desde el ticket hasta producción y marcar cada espera de más de un día.",
+                        "measure": "El tiempo medio de «listo» a «publicado» se reduce en cada sprint durante un trimestre."
+                    },
+                    {
+                        "id": "fragile-frontend",
+                        "title": "Los pequeños cambios de front end siguen rompiendo cosas",
+                        "approach": "Añadir seguridad donde realmente ocurren las roturas: componentes compartidos y flujos clave, con pruebas que describen el comportamiento, no el marcado.",
+                        "firstStep": "Listar los últimos diez errores de front end y agruparlos por causa antes de escribir una sola prueba.",
+                        "measure": "Las regresiones de front end por lanzamiento bajan a cero o una."
+                    },
+                    {
+                        "id": "ai-quality",
+                        "title": "Usamos herramientas de IA, pero la calidad ha bajado",
+                        "approach": "Mantener la velocidad y recuperar el criterio: reglas claras sobre qué redacta la IA, qué deciden las personas y qué debe comprobar cada revisión.",
+                        "firstStep": "Revisar con el equipo diez pull requests recientes hechas con ayuda de IA y acordar una lista corta de revisión.",
+                        "measure": "Los errores detectados tras el merge bajan un tercio mientras la velocidad de entrega se mantiene."
+                    },
+                    {
+                        "id": "slow-onboarding",
+                        "title": "Los nuevos desarrolladores tardan meses en ser productivos",
+                        "approach": "Poner por escrito lo que vive en la cabeza de la gente: cómo está organizada la app, dónde va cada cosa y por qué se tomaron decisiones pasadas.",
+                        "firstStep": "Entrevistar a las dos últimas incorporaciones sobre dónde se atascaron y escribir la guía que les habría gustado tener.",
+                        "measure": "Un nuevo desarrollador publica un cambio real en su primera semana."
+                    }
+                ]
+            }
+        ]
+    },
+    "caseStudies": {
+        "heading": "==Trabajos== destacados",
+        "intro": "Tres proyectos de clientes, todos bajo NDA. Los nombres y capturas son privados, pero ==el problema, el enfoque y el resultado== están aquí.",
+        "openLabel": "Leer caso de estudio",
+        "closeLabel": "Cerrar caso de estudio",
+        "labels": {
+            "problem": "El problema",
+            "idea": "Mi idea",
+            "aiDid": "Lo que hizo la IA",
+            "iDid": "Lo que hice yo",
+            "result": "Resultado",
+            "role": "Mi rol",
+            "duration": "Duración",
+            "stack": "Stack",
+            "gallery": "Capturas del proyecto",
+            "nda": "Bajo NDA",
+            "ndaNote": "Este proyecto está bajo un acuerdo de confidencialidad, así que el nombre del cliente, las capturas y las cifras exactas son privados. Con gusto te explico el trabajo en una llamada.",
+            "previous": "Captura anterior",
+            "next": "Captura siguiente"
+        },
+        "items": [
+            {
+                "id": "van-builder",
+                "title": "Fabricante de furgonetas camperizadas",
+                "kind": "Tema a medida, UI y UX, y un sitio más rápido",
+                "year": "",
+                "summary": "Una empresa que construye furgonetas de aventura a medida necesitaba un sitio web tan cuidado como sus furgonetas, y que cargara rápido.",
+                "role": "Desarrollador front end, UI y UX",
+                "duration": "",
+                "stack": [
+                    "Custom theme",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Core Web Vitals"
+                ],
+                "problem": "El sitio anterior no reflejaba la artesanía por la que la empresa es conocida, y era lento. Quienes venían a ver los proyectos tenían que esperar a que cargaran páginas pesadas.",
+                "idea": "Construir un tema a medida en torno a lo que buscan los visitantes: las furgonetas y las aventuras que hacen posibles. Mantener un diseño rico y tratar la velocidad como requisito desde la primera plantilla, no como un arreglo al final.",
+                "aiDid": [],
+                "iDid": [
+                    "Diseñé la interfaz y la experiencia de navegación",
+                    "Construí un tema a medida desde cero",
+                    "Optimicé imágenes, scripts y estructura de página para que carguen rápido",
+                    "Hice que cada diseño funcione en móviles, tabletas y escritorio"
+                ],
+                "result": [
+                    "==Cargas de página más rápidas== en todo el sitio",
+                    "Un diseño a medida a la altura de la calidad de las furgonetas"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-van-builder.svg",
+                        "alt": "Tarjeta de portada del proyecto del fabricante de furgonetas, bajo NDA",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            },
+            {
+                "id": "peptide-store",
+                "title": "Tienda online de péptidos",
+                "kind": "Comercio electrónico headless: front end en Next.js, back end en WordPress",
+                "year": "",
+                "summary": "Una tienda online de péptidos pasó a un escaparate rápido y seguro en Next.js, mientras el equipo seguía gestionándolo todo en WordPress.",
+                "role": "Desarrollador full stack",
+                "duration": "",
+                "stack": [
+                    "Next.js",
+                    "React",
+                    "Headless WordPress",
+                    "PHP",
+                    "Custom plugins"
+                ],
+                "problem": "Toda la tienda funcionaba con una instalación tradicional de WordPress. Las páginas eran lentas, lo que costaba ventas, y el sitio público y el panel vivían en el mismo sistema.",
+                "idea": "Mantener WordPress para lo que hace bien, gestionar productos y contenido, y llevar el escaparate a Next.js. Los clientes obtienen páginas rápidas y seguras; el equipo conserva el panel que ya conoce.",
+                "aiDid": [],
+                "iDid": [
+                    "Reconstruí el escaparate como un sitio headless en Next.js",
+                    "Escribí plugins de WordPress a medida que proporcionan los datos que necesita el nuevo escaparate",
+                    "Configuré tipos de entrada personalizados en WordPress y los conecté al front end headless",
+                    "Mantuve WordPress como back end, para que el trabajo diario del equipo no cambiara"
+                ],
+                "result": [
+                    "Cargas de página ==mucho más rápidas==",
+                    "==Más visitantes se convirtieron en clientes== y los ingresos crecieron",
+                    "Un escaparate más seguro"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-peptide-store.svg",
+                        "alt": "Tarjeta de portada del proyecto de la tienda de péptidos, bajo NDA",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            },
+            {
+                "id": "flight-school",
+                "title": "Escuela de aviación",
+                "kind": "Reconstrucción en Webflow con un CMS a medida",
+                "year": "",
+                "summary": "El sitio de una escuela de aviación pasó a Webflow: carga rápido, es más fácil de usar y el equipo puede actualizarlo sin un desarrollador.",
+                "role": "Desarrollador web, UI y UX",
+                "duration": "",
+                "stack": [
+                    "Webflow",
+                    "Webflow CMS"
+                ],
+                "problem": "El sitio anterior era lento, anticuado y difícil de mantener al día, así que la información para futuros alumnos quedaba desactualizada.",
+                "idea": "Reconstruir el sitio en Webflow con un CMS pensado para el contenido de la escuela, para que las páginas carguen rápido y actualizar sea rellenar un formulario, no pedírselo a un desarrollador.",
+                "aiDid": [],
+                "iDid": [
+                    "Migré el sitio a Webflow",
+                    "Diseñé una interfaz más clara y un recorrido más sencillo por el sitio",
+                    "Estructuré un CMS a medida para el contenido de la escuela",
+                    "Ajusté las páginas para que carguen rápido"
+                ],
+                "result": [
+                    "Páginas que ==cargan más rápido==",
+                    "El equipo actualiza el contenido desde el CMS",
+                    "Un sitio más limpio y fácil de usar"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-flight-school.svg",
+                        "alt": "Tarjeta de portada del proyecto de la escuela de aviación, bajo NDA",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            }
+        ],
+        "allProjects": {
+            "label": "Ver todos los proyectos",
+            "href": "/projects"
+        }
+    },
+    "projects": {
+        "heading": "Todos los ==proyectos==",
+        "intro": "Trabajo para clientes, proyectos personales y experimentos. Para la historia completa de mis principales proyectos, mira los ==trabajos destacados== en la página de inicio.",
+        "backLabel": "Volver a trabajos destacados",
+        "emptyText": "Vienen más proyectos en camino.",
+        "items": [
+            {
+                "id": "fan-day-nation",
+                "title": "Fan Day Nation",
+                "kind": "Tienda Shopify",
+                "year": "",
+                "description": "Personalicé e implementé una tienda Shopify para Fan Day Nation, creando una tienda online adaptable y atractiva que encaja con la identidad deportiva de la marca. Me encargué de personalizar el tema de Shopify, la estructura de páginas y la experiencia de usuario para mostrar bien la marca y sus productos.",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Theme Customization",
+                    "Responsive Design"
+                ],
+                "image": {
+                    "src": "/images/projects/fan-day-nation.webp",
+                    "alt": "Captura del sitio web de Fan Day Nation",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://fandaynation.com/"
+                    }
+                ]
+            },
+            {
+                "id": "niko-stones",
+                "title": "Niko Stones",
+                "kind": "Tienda Shopify",
+                "year": "",
+                "description": "Personalicé e implementé una tienda online para Niko Stones Jewelry, creando un escaparate cuidado y adaptable para su colección de collares, pendientes, pulseras y anillos. Me encargué de la personalización y el desarrollo, centrándome en la presentación de productos, la organización de colecciones y una experiencia de compra fluida.",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "E-commerce",
+                    "Theme Customization",
+                    "Responsive Design",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/niko-stones.webp",
+                    "alt": "Captura del sitio web de Niko Stones",
+                    "width": 1400,
+                    "height": 729
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://nikostones.com/"
+                    }
+                ]
+            },
+            {
+                "id": "evans-performance-advisors-epa",
+                "title": "Evans Performance Advisors (EPA)",
+                "kind": "Sitio web en Wix",
+                "year": "",
+                "description": "Desarrollé un sitio web profesional para EPA con Wix, plasmando la visión y el contenido de la marca en una presencia online cuidada, atractiva y adaptable. Me centré en estructurar el sitio para comunicar con claridad la misión de la organización y mostrar su enfoque en la visibilidad, la confianza y la identidad de los atletas.",
+                "stack": [
+                    "Wix",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/evans-performance-advisors-epa.webp",
+                    "alt": "Captura del sitio web de Evans Performance Advisors (EPA)",
+                    "width": 1400,
+                    "height": 729
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://www.epastandout.com/"
+                    }
+                ]
+            },
+            {
+                "id": "cabangrun",
+                "title": "CabangRun",
+                "kind": "Concepto de front end",
+                "year": "",
+                "description": "CabangRun es un concepto de sitio web front end para un club de running local, pensado para mostrar las carreras pasadas, los próximos eventos, las actividades y los logros del club. El sitio ofrece un espacio central para que corredores y visitantes exploren los eventos, conozcan sus actividades y sigan conectados con la comunidad local.",
+                "stack": [
+                    "React",
+                    "Vite",
+                    "JavaScript",
+                    "HTML",
+                    "CSS",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/cabangrun.webp",
+                    "alt": "Captura del sitio web de CabangRun",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://cabangrunclub.vercel.app/"
+                    }
+                ]
+            },
+            {
+                "id": "walker-company",
+                "title": "Walker Company",
+                "kind": "Concepto de rediseño web",
+                "year": "",
+                "description": "Un concepto de rediseño para el sitio web de Walker Company, diseñado en Figma y construido con HTML, CSS y JavaScript.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma"
+                ],
+                "image": {
+                    "src": "/images/projects/walker-company.webp",
+                    "alt": "Captura del sitio web de Walker Company",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://walker-company.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "once-yours",
+                "title": "Once & Yours",
+                "kind": "Concepto de front end",
+                "year": "",
+                "description": "Once & Yours es una tienda online de bolsos vintage y de segunda mano que combina moda atemporal con una experiencia de compra moderna y premium. Trabajé en un escaparate atractivo y adaptable, con una navegación de productos intuitiva, colecciones organizadas y un diseño limpio de inspiración editorial que resalta el carácter único de cada bolso y facilita que los clientes encuentren su próxima pieza favorita.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/once-yours.webp",
+                    "alt": "Captura del sitio web de Once & Yours",
+                    "width": 1400,
+                    "height": 710
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://once-and-yours.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "high-desert-development",
+                "title": "High Desert Development",
+                "kind": "Concepto de front end",
+                "year": "",
+                "description": "High Desert Development es el sitio web de una constructora residencial que muestra construcción de viviendas a medida, reformas, remodelación de baños y servicios generales de construcción. Trabajé en un sitio profesional y adaptable con una estética arquitectónica moderna, navegación intuitiva y secciones dedicadas a servicios, proyectos destacados, testimonios de clientes y consultas. El objetivo era dar al negocio una presencia online sólida, destacar su oficio y facilitar que los propietarios exploren los servicios e inicien sus proyectos.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/high-desert-development.webp",
+                    "alt": "Captura del sitio web de High Desert Development",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://high-desert-development.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "bomb-taco",
+                "title": "Bomb Taco",
+                "kind": "Sitio WordPress, diseño y desarrollo",
+                "year": "",
+                "description": "Diseñé y desarrollé un sitio web moderno y adaptable para Bomb Taco, con una identidad visual audaz que refleja la personalidad enérgica de la marca. Me encargué del diseño UI/UX y del desarrollo completo, asegurando una experiencia fluida, atractiva y fácil de usar.",
+                "stack": [
+                    "WordPress",
+                    "Elementor",
+                    "ACF",
+                    "JavaScript",
+                    "HTML",
+                    "CSS",
+                    "PHP"
+                ],
+                "image": {
+                    "src": "/images/projects/bomb-taco.webp",
+                    "alt": "Captura del sitio web de Bomb Taco",
+                    "width": 1400,
+                    "height": 730
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://bombasstaco.com/"
+                    }
+                ]
+            },
+            {
+                "id": "sushi-guy",
+                "title": "Sushi Guy",
+                "kind": "Concepto de front end",
+                "year": "",
+                "description": "Sushi Guy es un concepto de sitio web front end para un servicio de chef privado y catering. Ofrece una experiencia de reserva limpia y sencilla en la que los clientes exploran los servicios culinarios, eligen una experiencia, indican los detalles de su evento y avanzan por un flujo de prepago. El proyecto se centra en el diseño, la maquetación, la adaptabilidad y la experiencia de usuario.",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/sushi-guy.webp",
+                    "alt": "Captura del sitio web de Sushi Guy",
+                    "width": 1400,
+                    "height": 645
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://sushi-guy.vercel.app/"
+                    }
+                ]
+            },
+            {
+                "id": "big-island-cleaners",
+                "title": "Big Island Cleaners",
+                "kind": "Sitio web en WordPress",
+                "year": "",
+                "description": "Implementé en WordPress el diseño web proporcionado, convirtiendo el diseño aprobado en un sitio adaptable y funcional. Me encargué del desarrollo en WordPress y de que el sitio reflejara fielmente la maquetación, el contenido y la experiencia previstos.",
+                "stack": [
+                    "WordPress",
+                    "Custom Theme",
+                    "ACF",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/big-island-cleaners.webp",
+                    "alt": "Captura del sitio web de Big Island Cleaners",
+                    "width": 1400,
+                    "height": 727
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://bigislandcleaners.com/"
+                    }
+                ]
+            },
+            {
+                "id": "broken-wrench-repair-llc",
+                "title": "Broken Wrench Repair, LLC",
+                "kind": "Sitio web en WordPress",
+                "year": "",
+                "description": "Desarrollé un sitio web profesional y adaptable para un negocio de servicios de automoción. Me encargué del desarrollo, implementando el diseño y el contenido para crear una experiencia fácil de usar que muestra sus servicios de mantenimiento, limpieza y reparación de vehículos.",
+                "stack": [
+                    "WordPress",
+                    "Elementor",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/broken-wrench-repair-llc.webp",
+                    "alt": "Captura del sitio web de Broken Wrench Repair, LLC",
+                    "width": 1400,
+                    "height": 726
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://brokenwrenchrepair.com/"
+                    }
+                ]
+            },
+            {
+                "id": "remynewyork",
+                "title": "REMYNEWYORK",
+                "kind": "Tienda Shopify",
+                "year": "",
+                "description": "Desarrollé una tienda Shopify para una marca de estilo de vida inspirada en la cultura y la artesanía vietnamitas. Me encargué del desarrollo y la personalización en Shopify, creando un escaparate cuidado y adaptable que refleja la historia de la marca y ofrece una experiencia de compra fluida.",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/remynewyork.webp",
+                    "alt": "Captura del sitio web de REMYNEWYORK",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://remynewyork.com/"
+                    }
+                ]
+            },
+            {
+                "id": "flooring-surgeons",
+                "title": "Flooring Surgeons",
+                "kind": "Mantenimiento y actualizaciones de WordPress",
+                "year": "",
+                "description": "Mantuve y mejoré el sitio WordPress de Flooring Surgeons. Añadí nuevas páginas, secciones y funcionalidades e hice actualizaciones y mejoras continuas para que el sitio siguiera funcionando, fuera fácil de usar y se ajustara a las necesidades cambiantes del negocio.",
+                "stack": [
+                    "WordPress",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/flooring-surgeons.webp",
+                    "alt": "Captura del sitio web de Flooring Surgeons",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://www.flooringsurgeons.co.uk/about-us/"
+                    }
+                ]
+            },
+            {
+                "id": "the-queen-bnb",
+                "title": "The Queen BNB",
+                "kind": "Sitio web en WordPress",
+                "year": "",
+                "description": "Desarrollé un sitio web para The Queen BNB, un encantador negocio de hospedaje centrado en su propiedad histórica y su historia personal. Me encargué del desarrollo, creando una experiencia cálida, atractiva y fácil de usar que destaca la propiedad, su historia y el ambiente acogedor de la marca.",
+                "stack": [
+                    "WordPress",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "PHP"
+                ],
+                "image": {
+                    "src": "/images/projects/the-queen-bnb.webp",
+                    "alt": "Captura del sitio web de The Queen BNB",
+                    "width": 1400,
+                    "height": 727
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://thequeenbnb.com/"
+                    }
+                ]
+            },
+            {
+                "id": "duron-ranch",
+                "title": "Duron Ranch",
+                "kind": "Sitio web en Systeme.io",
+                "year": "",
+                "description": "Construí y desarrollé un blog personal y sitio de contenidos para The Duron Ranch con Systeme.io. Me encargué de la implementación y la personalización, creando una plataforma estructurada y atractiva que muestra la historia de Rene, sus proyectos, su experiencia en bricolaje, reseñas de herramientas y consejos económicos.",
+                "stack": [
+                    "Funnel",
+                    "Systeme.io",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/duron-ranch.webp",
+                    "alt": "Captura del sitio web de Duron Ranch",
+                    "width": 1400,
+                    "height": 726
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://www.duronranch.com/"
+                    }
+                ]
+            },
+            {
+                "id": "portfolio",
+                "title": "Developer portfolio",
+                "kind": "Proyecto personal",
+                "year": "2026",
+                "description": "Este sitio web. Un portafolio de una página con un selector de problemas interactivo y animaciones accesibles que respetan la preferencia de movimiento reducido, además de un editor de contenido integrado que guarda en JSON.",
+                "stack": [
+                    "Next.js",
+                    "TypeScript",
+                    "GSAP",
+                    "CSS Modules"
+                ],
+                "image": {
+                    "src": "/images/project-portfolio.svg",
+                    "alt": "Tarjeta de portada del proyecto del portafolio",
+                    "width": 1600,
+                    "height": 1000
+                },
+                "links": [
+                    {
+                        "label": "Visitar sitio",
+                        "href": "https://jdweavestech.is-pinoy.dev"
+                    }
+                ]
+            }
+        ]
+    },
+    "workflow": {
+        "heading": "Cómo trabajo ==con IA==",
+        "intro": "==La IA redacta. Yo decido.== Cada paso tiene un responsable claro, así la velocidad nunca sustituye al criterio.",
+        "note": "La IA no escribe código peor que yo, y no finjo que sí. Es una gran herramienta para primeros borradores. Saber qué pedirle, y qué descartar, es mi trabajo.",
+        "slipTitle": "Flujo de trabajo",
+        "leadLabel": "Liderado por",
+        "steps": [
+            {
+                "id": "understand",
+                "name": "Entender el problema",
+                "lead": "Yo",
+                "detail": "Hablar con las personas implicadas, encontrar el objetivo real y acordar qué significa «terminado»."
+            },
+            {
+                "id": "options",
+                "name": "Explorar opciones",
+                "lead": "La IA propone, yo elijo",
+                "detail": "La IA sugiere enfoques y compromisos. Yo los elijo, combino o descarto según tu contexto."
+            },
+            {
+                "id": "build",
+                "name": "Construir la primera versión",
+                "lead": "La IA y yo",
+                "detail": "La IA escribe la estructura base y el código repetitivo. Yo defino la arquitectura y escribo las partes que requieren criterio."
+            },
+            {
+                "id": "review",
+                "name": "Revisar cada línea",
+                "lead": "Yo",
+                "detail": "Leer, probar y simplificar. Comprobar casos límite, accesibilidad, seguridad y rendimiento."
+            },
+            {
+                "id": "ship",
+                "name": "Publicar y medir",
+                "lead": "Yo",
+                "detail": "Lanzar en pasos pequeños, vigilar la métrica acordada y ajustar."
+            }
+        ],
+        "resultLabel": "Recibes",
+        "result": "Software que funciona y que puedo explicar línea por línea",
+        "toolsHeading": "Herramientas que uso",
+        "tools": [
+            {
+                "name": "Claude Code",
+                "use": "Agente de programación para estructura base, refactorizaciones y cambios en muchos archivos"
+            },
+            {
+                "name": "OpenAI Codex",
+                "use": "Agente de programación para tareas concretas y una segunda opinión sobre el código"
+            },
+            {
+                "name": "ChatGPT",
+                "use": "Investigación, planificación y primeros borradores"
+            },
+            {
+                "name": "Claude",
+                "use": "Pensar problemas a fondo, redactar y revisar ideas"
+            },
+            {
+                "name": "Gemini",
+                "use": "Investigación y comparaciones rápidas de opciones"
+            }
+        ]
+    },
+    "together": {
+        "heading": "Formas de ==trabajar juntos==",
+        "intro": "Me sumo a tu equipo en remoto o me encargo de un proyecto. En ambos casos, empezamos por el problema.",
+        "pricingNote": "Cada proyecto y puesto es distinto, así que no publico precios fijos. Envíame un mensaje breve sobre lo que necesitas y te responderé con ==un presupuesto claro o mis tarifas en 2 días hábiles.==",
+        "groups": [
+            {
+                "id": "companies",
+                "title": "Para empresas",
+                "intro": "Suma un desarrollador remoto que hace buenas preguntas y entrega.",
+                "offers": [
+                    {
+                        "name": "Tiempo completo",
+                        "detail": "100% remoto",
+                        "description": "Trabajo de producto front end o full stack, con un horario que se solapa con el de tu equipo."
+                    },
+                    {
+                        "name": "Tiempo parcial",
+                        "detail": "De 15 a 25 horas por semana",
+                        "description": "Trabajo remoto continuo junto a tu equipo, con horas semanales fijas y actualizaciones asíncronas."
+                    },
+                    {
+                        "name": "Contrato",
+                        "detail": "De 3 a 6 meses",
+                        "description": "Colaboraciones remotas de 20 a 40 horas por semana, integrado en tu equipo y sus herramientas."
+                    }
+                ],
+                "action": {
+                    "label": "Hablemos de un puesto",
+                    "audience": "company"
+                }
+            },
+            {
+                "id": "clients",
+                "title": "Para clientes",
+                "intro": "Un sitio o aplicación web construido en torno al problema que debe resolver.",
+                "offers": [
+                    {
+                        "name": "Sitio web nuevo",
+                        "detail": "Unas 4 a 8 semanas",
+                        "description": "Programado a medida, o construido en WordPress, Shopify, Webflow o Wix, con un plan claro antes de empezar."
+                    },
+                    {
+                        "name": "Rediseño",
+                        "detail": "Unas 3 a 6 semanas",
+                        "description": "Mantener lo que funciona y arreglar lo que no, medido frente a tu sitio actual."
+                    },
+                    {
+                        "name": "Soporte continuo",
+                        "detail": "Mensual",
+                        "description": "Actualizaciones de temas, plugins y apps, correcciones, revisiones de rendimiento y pequeñas funcionalidades, con un informe mensual."
+                    }
+                ],
+                "action": {
+                    "label": "Iniciar un proyecto",
+                    "audience": "client"
+                }
+            }
+        ]
+    },
+    "experience": {
+        "heading": "Cuatro años, ==tres lecciones==",
+        "intro": "Lo que aprendí por el camino importa más que los cargos. Mi historial completo está en mi currículum.",
+        "timeline": [
+            {
+                "years": "2022",
+                "role": "Desarrollador web en prácticas",
+                "place": "iFormatLogic IT Solutions",
+                "lesson": "==Pregunta antes de construir.== Una pregunta de cinco minutos ahorra un día de retrabajo.",
+                "detail": "Construí y actualicé páginas WordPress y landing pages para proyectos de clientes, y me contrataron a tiempo completo al terminar las prácticas."
+            },
+            {
+                "years": "2022 a 2023",
+                "role": "Desarrollador web junior",
+                "place": "iFormatLogic IT Solutions",
+                "lesson": "==Publicar algo pequeño== gana a pulir algo que nadie ha visto.",
+                "detail": "Construí más de 20 sitios de marketing para pequeñas empresas, la mayoría con temas y plugins de WordPress a medida."
+            },
+            {
+                "years": "2023 a hoy",
+                "role": "Desarrollador web independiente",
+                "place": "Clientes remotos",
+                "lesson": "La IA abarata los primeros borradores. ==Ahora lo caro es el criterio.==",
+                "detail": "Tiendas WooCommerce y Shopify, sitios en Webflow y Wix, y desarrollos headless con Next.js para pequeñas empresas, con herramientas de IA en un flujo revisado."
+            }
+        ],
+        "skillsHeading": "Habilidades",
+        "skills": [
+            {
+                "title": "Idiomas",
+                "items": [
+                    "TypeScript",
+                    "JavaScript",
+                    "PHP",
+                    "HTML",
+                    "CSS",
+                    "SQL"
+                ]
+            },
+            {
+                "title": "Front end",
+                "items": [
+                    "React",
+                    "Next.js",
+                    "CSS Modules",
+                    "GSAP",
+                    "Responsive design"
+                ]
+            },
+            {
+                "title": "Back end y datos",
+                "items": [
+                    "Node.js",
+                    "Laravel",
+                    "REST APIs",
+                    "GraphQL",
+                    "MySQL",
+                    "PostgreSQL"
+                ]
+            },
+            {
+                "title": "Pruebas y entrega",
+                "items": [
+                    "GitHub Actions",
+                    "Git",
+                    "Vercel",
+                    "Core Web Vitals"
+                ]
+            },
+            {
+                "title": "CMS y comercio electrónico",
+                "items": [
+                    "WordPress",
+                    "Custom themes",
+                    "Custom plugins",
+                    "WooCommerce",
+                    "Shopify (Liquid)",
+                    "Webflow",
+                    "Wix",
+                    "Headless CMS"
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "heading": "Hablemos de ==lo que necesitas==",
+        "intro": "Cuéntame quién eres y te haré las preguntas adecuadas.",
+        "chooserLabel": "Soy",
+        "notice": "Los mensajes llegan directamente a mi bandeja de entrada. Suelo responder en un día.",
+        "errorSummary": "Algunos campos necesitan atención:",
+        "successTitle": "Mensaje enviado",
+        "successBody": "Gracias por escribir. Te responderé en un día. También puedes escribirme directamente:",
+        "resetLabel": "Escribir otro mensaje",
+        "directHeading": "O contáctame directamente",
+        "validation": {
+            "required": "Introduce tu {label}.",
+            "select": "Elige una opción para {label}.",
+            "email": "Enter an email address like name@company.com.",
+            "minLength": "Escribe al menos {min} caracteres para que pueda entender el problema."
+        },
+        "audiences": [
+            {
+                "id": "client",
+                "label": "Cliente",
+                "intro": "Tienes un sitio o aplicación web que construir, arreglar o mejorar.",
+                "submitLabel": "Enviar detalles del proyecto",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "Tu nombre",
+                        "requiredMessage": "Introduce tu nombre.",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Alex Morgan"
+                    },
+                    {
+                        "name": "email",
+                        "label": "Correo electrónico",
+                        "requiredMessage": "Introduce tu correo electrónico.",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "alex@company.com"
+                    },
+                    {
+                        "name": "projectType",
+                        "label": "Qué necesitas",
+                        "requiredMessage": "Elige lo que necesitas.",
+                        "type": "select",
+                        "required": true,
+                        "options": [
+                            {
+                                "value": "new-website",
+                                "label": "Un sitio web nuevo"
+                            },
+                            {
+                                "value": "online-store",
+                                "label": "Una tienda online (WooCommerce o Shopify)"
+                            },
+                            {
+                                "value": "redesign",
+                                "label": "Un rediseño"
+                            },
+                            {
+                                "value": "support",
+                                "label": "Soporte continuo"
+                            },
+                            {
+                                "value": "not-sure",
+                                "label": "Aún no lo sé"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "timeline",
+                        "label": "Para cuándo lo necesitas",
+                        "type": "select",
+                        "required": false,
+                        "hint": "Opcional. Me ayuda a planificar y responder con un presupuesto realista.",
+                        "options": [
+                            {
+                                "value": "asap",
+                                "label": "Lo antes posible"
+                            },
+                            {
+                                "value": "1-3-months",
+                                "label": "En los próximos 1 a 3 meses"
+                            },
+                            {
+                                "value": "later",
+                                "label": "Más adelante este año"
+                            },
+                            {
+                                "value": "not-sure",
+                                "label": "Aún no lo sé"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "message",
+                        "label": "Qué problema quieres resolver",
+                        "requiredMessage": "Describe el problema que quieres resolver.",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "Nuestro formulario de reservas pierde a la mayoría de visitantes antes de terminar."
+                    }
+                ]
+            },
+            {
+                "id": "company",
+                "label": "Empresa",
+                "intro": "Estás pensando en sumarme a tu equipo en remoto, a tiempo completo, parcial o por contrato.",
+                "submitLabel": "Enviar detalles del puesto",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "Tu nombre",
+                        "requiredMessage": "Introduce tu nombre.",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Sam Lee"
+                    },
+                    {
+                        "name": "email",
+                        "label": "Correo de trabajo",
+                        "requiredMessage": "Introduce tu correo de trabajo.",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "sam@company.com"
+                    },
+                    {
+                        "name": "company",
+                        "label": "Empresa",
+                        "requiredMessage": "Introduce el nombre de tu empresa.",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "organization",
+                        "placeholder": "Nombre de la empresa"
+                    },
+                    {
+                        "name": "engagement",
+                        "label": "Tipo de puesto",
+                        "requiredMessage": "Elige el tipo de puesto.",
+                        "type": "select",
+                        "required": true,
+                        "options": [
+                            {
+                                "value": "full-time",
+                                "label": "Tiempo completo, remoto"
+                            },
+                            {
+                                "value": "part-time",
+                                "label": "Tiempo parcial, remoto"
+                            },
+                            {
+                                "value": "contract",
+                                "label": "Contrato, remoto"
+                            },
+                            {
+                                "value": "either",
+                                "label": "Abierto a cualquiera"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "message",
+                        "label": "En qué estaría trabajando",
+                        "requiredMessage": "Describe en qué estaría trabajando.",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "El equipo, el producto y el problema que quieres resolver."
+                    }
+                ]
+            },
+            {
+                "id": "recruiter",
+                "label": "Reclutador",
+                "intro": "Tienes un puesto remoto que podría encajar. Mi currículum está enlazado en esta página.",
+                "submitLabel": "Enviar detalles del puesto",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "Tu nombre",
+                        "requiredMessage": "Introduce tu nombre.",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Jordan Park"
+                    },
+                    {
+                        "name": "email",
+                        "label": "Correo electrónico",
+                        "requiredMessage": "Introduce tu correo electrónico.",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "jordan@agency.com"
+                    },
+                    {
+                        "name": "company",
+                        "label": "Agencia o empresa",
+                        "requiredMessage": "Introduce el nombre de tu agencia o empresa.",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "organization",
+                        "placeholder": "Nombre de la agencia"
+                    },
+                    {
+                        "name": "roleTitle",
+                        "label": "Título del puesto",
+                        "requiredMessage": "Introduce el título del puesto.",
+                        "type": "text",
+                        "required": true,
+                        "placeholder": "Desarrollador front end sénior"
+                    },
+                    {
+                        "name": "location",
+                        "label": "Zona horaria u horario",
+                        "type": "text",
+                        "required": false,
+                        "hint": "Opcional. Solo trabajo en remoto, así que esto me ayuda a comprobar el solapamiento.",
+                        "placeholder": "Hora del Este de EE. UU., solapamiento de 9:00 a 13:00"
+                    },
+                    {
+                        "name": "message",
+                        "label": "Algo más que deba saber",
+                        "requiredMessage": "Añade algunos detalles sobre el puesto.",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "Equipo, fases de la entrevista y fecha de inicio."
+                    }
+                ]
+            }
+        ],
+        "formEndpoint": "https://formspree.io/f/xpqvjapp",
+        "sendingLabel": "Enviando...",
+        "sendError": "No se pudo enviar tu mensaje. Inténtalo de nuevo o escríbeme directamente:",
+        "optionalLabel": "opcional",
+        "choosePlaceholder": "Elige una opción"
+    },
+    "footer": {
+        "line": "Jom Dalisaymo, desarrollador web remoto",
+        "backToTop": "Volver arriba",
+        "copyright": "Jommel Dalisaymo",
+        "emailLabel": "Correo"
+    },
+    "assistant": {
+        "launcher": "Pregunta sobre Jom",
+        "title": "Asistente de Jom",
+        "subtitle": "Las respuestas salen solo de este sitio web.",
+        "greeting": "¡Hola! Pregúntame sobre el trabajo de Jom, sus habilidades, su disponibilidad o cómo contratarlo.",
+        "suggestions": [
+            "¿Está Jom disponible para un puesto a tiempo completo?",
+            "¿Ha creado tiendas Shopify?",
+            "¿Cómo usa la IA?"
+        ],
+        "placeholder": "Escribe tu pregunta",
+        "sendLabel": "Enviar",
+        "closeLabel": "Cerrar asistente",
+        "thinking": "Buscando en el sitio...",
+        "noAnswer": "No encontré eso en este sitio. La forma más rápida de obtener una respuesta es preguntarle a Jom directamente:",
+        "error": "Algo salió mal. Inténtalo de nuevo o escribe a Jom directamente:",
+        "contactLabel": "Enviar un mensaje a Jom",
+        "sourcesLabel": "De",
+        "projectsWith": "Proyectos hechos con {tech}: {list}."
+    }
+}

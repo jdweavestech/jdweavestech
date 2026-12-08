@@ -15,14 +15,15 @@ in **`data/content.json`**, and it is edited in a local editor at **`/admin`**.
 **Home page (`/`)**, in order:
 
 1. **Hero**: headline, portrait and the giant name wordmark, after a short preloader.
-2. **At a glance**: role, experience, stack, availability and a resume download.
+2. **At a glance**: role, experience, stack, AI tools, availability and a resume download.
 3. **What I bring to a project**: Speed, Craft and Independence, with animated covers.
 4. **Pick your problem**: visitors choose a problem and get a matching "work ticket".
 5. **Selected work**: the custom van builder, the peptide online store and the flight school.
    All three are under NDA, so they show the work without client names. On desktop the
    preview on the right follows the scroll; each row opens a case study with screenshots.
    A **View all projects** link leads to the Projects page.
-6. **How I work with AI**: a pinned section that prints the workflow step by step.
+6. **How I work with AI**: a pinned section that prints the workflow step by step, then the
+   AI tools I use and what each is for.
 7. **Ways to work together**.
 8. **Experience**: intern, junior developer, then independent, plus grouped skills.
 9. **Contact**: a form that adapts to clients, companies and recruiters.
@@ -32,6 +33,16 @@ with the kind of work, tags and a link to the live site.
 
 **Resume:** `public/resume/jom-dalisaymo-resume.pdf`, linked from the nav, At a glance and
 Contact.
+
+**On every page:**
+
+- **Languages:** English at `/`, Spanish at `/es`, German at `/de`, French at `/fr` and Japanese
+  at `/ja` (and `/es/projects` and so on). The picker sits in the nav, and in the mobile menu.
+- **Ask about Jom:** a chat button in the corner that answers questions from the site's own
+  content. See [Assistant](#assistant).
+- **Cursor:** on a mouse or trackpad, a small blue square follows the pointer and four corner
+  marks frame whatever you can click. It turns off on touch screens, with reduced motion and
+  in the editor.
 
 ---
 
@@ -51,7 +62,7 @@ Other commands:
 npm run build      # production build
 npm run start      # serves the production build on http://localhost:3000
 npm run typecheck  # TypeScript only
-npm test           # tests for the editor's save checks
+npm test           # tests for the editor's save checks and the assistant
 ```
 
 ---
@@ -69,8 +80,12 @@ How it works:
 - **Local only.** The editor and its API (`/api/admin/*`) only exist under `npm run dev`. On the
   live site they return 404, so there is no login to manage and nothing to attack. Vercel's
   file system is read-only anyway, which is why you edit locally and push.
-- **Content** lives in `data/content.json`. `data/content.ts` holds the TypeScript types and
-  passes each section to the components. You can also edit the JSON by hand.
+- **Content** lives in `data/content.json` (English) and `data/locales/es.json`, `de.json`,
+  `fr.json` and `ja.json`. `data/content.ts` holds the TypeScript types and picks the file for
+  each language. You can also edit the JSON by hand.
+- **Languages.** The **Language** menu at the top of the editor switches the file you edit.
+  The files are separate copies, so a change in English does not reach the other languages:
+  make the same change in each one (see [Languages](#languages)).
 - **Safe saves.** Before saving, the editor checks that the structure still matches (no missing
   fields, no text where a list should be). If something is wrong, nothing is written and you
   see what to fix. Every save first copies the previous version to `data/.backups/` (the last
@@ -90,6 +105,8 @@ How it works:
 | Projects page cards | Projects page | `projects.items` |
 | Experience and skills | Experience and skills | `experience.timeline`, `experience.skills` |
 | Contact form text and email service | Contact form | `contact` |
+| AI tools list | How I work with AI | `workflow.tools` |
+| Assistant greeting and suggested questions | Assistant | `assistant` |
 
 ### Recommended image sizes
 
@@ -126,13 +143,55 @@ even when the live form works.
 
 ---
 
+## Languages
+
+Each language is a full copy of the content: `data/content.json` is English, and
+`data/locales/{es,de,fr,ja}.json` are translated from it. The pages, sitemap and `hreflang`
+links are built for every language at build time, and each page sets its own `lang`.
+
+- **When you change text**, change it in every language (the editor's Language menu). A new
+  project or job has to be added to each file too.
+- **Keep these as they are** when translating: ids, links, file paths, email addresses, the
+  `audience` and `type` values, `{placeholders}` such as `{label}` and `{tech}`, and the
+  `==highlight==` marks around words.
+- **To add a language**, add its code to `LOCALES` and its name to `LOCALE_NAMES` in
+  `data/locales.ts`, copy `content.json` to `data/locales/<code>.json`, translate it, and import
+  it in `data/content.ts`.
+
+---
+
+## Assistant
+
+The **Ask about Jom** button opens a small chat. It only answers from the site's content, in the
+visitor’s language, and names the sections it used. If the site doesn't cover a question, it
+says so and offers the contact form instead of guessing.
+
+It has two modes:
+
+- **Free (default).** With no setup it matches the question against the content and replies
+  with the best facts. Nothing leaves your server and it costs nothing. It handles direct
+  questions well ("Is he available?", "Has he built Shopify stores?"), but not open-ended ones.
+- **Claude.** Add an `ANTHROPIC_API_KEY` environment variable in Vercel (**Settings →
+  Environment Variables**) and redeploy, and Claude answers instead, in full sentences, using
+  only the site's content. If the API fails or refuses, the free answer is used. The model is
+  `claude-opus-5-5`; set `ASSISTANT_MODEL` to use another one, such as `claude-haiku-5-5`,
+  which costs less. Each visitor can ask 20 questions every 10 minutes. Set a monthly spend
+  limit in the Anthropic Console so a busy day can't run up a bill.
+
+The code is in `components/Assistant/` (the panel), `app/api/assistant/route.ts` (the endpoint)
+and `lib/assistant/knowledge.ts` (turns the content into facts, and the free mode).
+
+---
+
 ## Project structure
 
 ```
 app/
-    layout.tsx              Fonts, SEO metadata, preloader script, the html shell
-    page.tsx                Home page section order and JSON-LD for search engines
-    projects/page.tsx       The Projects page
+    layout.tsx              Fonts, SEO metadata, preloader script, cursor, the html shell
+    page.tsx                English home page
+    projects/page.tsx       English Projects page
+    [lang]/                 The same two pages in Spanish, German, French and Japanese
+    api/assistant/          The assistant's endpoint
     admin/                  Local content editor (dev only)
     api/admin/              Save and upload routes for the editor (dev only)
     globals.css             Design tokens, colour fields, type scale, base styles
@@ -141,21 +200,27 @@ app/
     apple-icon.png
     robots.ts, sitemap.ts   SEO files (the editor is kept out of search)
 components/
+    pages/                  Home and Projects pages for any language, with JSON-LD
     Preloader/              Intro on the home page only
-    Nav/                    Sticky bar, resume link, mobile menu (links back to / on other pages)
+    Nav/                    Sticky bar, language picker, resume link, mobile menu
+    Assistant/              The Ask about Jom chat panel
     Hero/  Glance/  Contribute/  ProblemPicker/  Workflow/  Together/  Experience/
     CaseStudies/            Selected work list, scroll-following preview, case study modal
     Projects/               Card grid for the Projects page
     Contact/                Adaptive, validated form that sends through Formspree
     Footer/
-    ui/                     Button, Media (next/image), Reveal, Backdrop, highlights
+    ui/                     Button, Media (next/image), Reveal, Backdrop, highlights, Cursor
 data/
-    content.json            ALL text, links and file paths
-    content.ts              Types; passes each section to the components
+    content.json            ALL text, links and file paths (English)
+    locales/                The same content in es, de, fr and ja
+    content.ts              Types; picks the content for each language
+    locales.ts              Language codes and names
 lib/
     gsap.ts                 Registers GSAP plugins once, shared media queries
     events.ts               Lets any button open the contact form with the right audience
     admin/validate.ts       Save checks and upload file names for the editor (+ tests)
+    assistant/knowledge.ts  Content as facts for the assistant, and its free mode (+ tests)
+    i18n.ts                 Page addresses, canonical and hreflang links per language
 public/
     images/                 Section images, NDA covers and projects/ screenshots
     uploads/                Images uploaded through the editor
@@ -243,6 +308,7 @@ updates the live site.
   and every page returns 404. Keep **Settings → Build and Deployment → Framework Preset** on
   **Next.js** as well.
 - No environment variables are needed: the Formspree address is public and lives in the
-  content.
+  content. `ANTHROPIC_API_KEY` (and optionally `ASSISTANT_MODEL`) only switch the assistant
+  to Claude; see [Assistant](#assistant).
 - `site.url` in the content must stay `https://jdweavestech.is-pinoy.dev`. It is used for the
   sitemap, robots file, canonical links and social previews.

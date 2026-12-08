@@ -2,7 +2,7 @@
 
 import { Fragment, useRef, type CSSProperties } from "react";
 import { ArrowDown, ArrowRight, CalendarCheck } from "@phosphor-icons/react";
-import { hero, site } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
 import { gsap, ScrollTrigger, useGSAP, MQ, EASE } from "@/lib/gsap";
@@ -10,7 +10,8 @@ import styles from "./Hero.module.css";
 import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich, segments } from "@/components/ui/Rich";
 
-export function Hero() {
+export function Hero({ c }: { c: Content }) {
+    const { hero, site } = c;
     const scope = useRef<HTMLElement>(null);
     // Each word animates on its own; words inside ==markers== in content.ts turn blue.
     const words = segments(hero.headline).flatMap((seg) =>

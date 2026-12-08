@@ -9,7 +9,16 @@
  * stroke in body text).
  */
 
-import raw from "./content.json";
+import en from "./content.json";
+import es from "./locales/es.json";
+import de from "./locales/de.json";
+import fr from "./locales/fr.json";
+import ja from "./locales/ja.json";
+
+import { DEFAULT_LOCALE, type Locale } from "./locales";
+
+// Language helpers live in ./locales (no content inside, so the browser can use them cheaply).
+export { LOCALES, DEFAULT_LOCALE, LOCALE_NAMES, isLocale, localePrefix, type Locale } from "./locales";
 
 /* ---------- Types ---------- */
 
@@ -139,9 +148,19 @@ export type Site = {
     email: string;
     resume: { href: string; label: string; downloadLabel: string; fileNote: string };
     socials: Link[];
+    /** Read out by screen readers after links that open a new tab. */
+    newTabLabel: string;
 };
 
-export type Nav = { links: NavLink[]; action: NavLink; skipLabel: string; menuLabel: string; closeLabel: string };
+export type Nav = {
+    links: NavLink[];
+    action: NavLink;
+    skipLabel: string;
+    menuLabel: string;
+    closeLabel: string;
+    /** Accessible name of the language picker. */
+    languageLabel: string;
+};
 
 export type Preloader = { problems: string[]; line: string };
 
@@ -194,6 +213,9 @@ export type CaseStudies = {
         gallery: string;
         nda: string;
         ndaNote: string;
+        /** Screen-reader names of the gallery arrows. */
+        previous: string;
+        next: string;
     };
     items: CaseStudy[];
     /** The link under the list to the Projects page. */
@@ -228,6 +250,9 @@ export type Workflow = {
     steps: WorkflowStep[];
     resultLabel: string;
     result: string;
+    /** The AI tools you use, shown under the workflow. */
+    toolsHeading: string;
+    tools: { name: string; use: string }[];
 };
 
 export type Together = { heading: string; intro: string; pricingNote: string; groups: OfferGroup[] };
@@ -251,6 +276,10 @@ export type Contact = {
     successBody: string;
     resetLabel: string;
     directHeading: string;
+    /** Shown after the label of a field that isn't required. */
+    optionalLabel: string;
+    /** First, empty choice in a dropdown. */
+    choosePlaceholder: string;
     validation: { required: string; select: string; email: string; minLength: string };
     audiences: Audience[];
     /** Where the form sends messages (Formspree). Leave empty to open the visitor's email app instead. */
@@ -259,7 +288,26 @@ export type Contact = {
     sendError: string;
 };
 
-export type Footer = { line: string; backToTop: string; copyright: string };
+export type Footer = { line: string; backToTop: string; copyright: string; emailLabel: string };
+
+export type Assistant = {
+    launcher: string;
+    title: string;
+    subtitle: string;
+    greeting: string;
+    suggestions: string[];
+    placeholder: string;
+    sendLabel: string;
+    closeLabel: string;
+    thinking: string;
+    /** Shown when no answer is found in the site's content. */
+    noAnswer: string;
+    error: string;
+    contactLabel: string;
+    sourcesLabel: string;
+    /** Lead-in for a list of projects using one tool. {tech} and {list} are filled in. */
+    projectsWith: string;
+};
 
 export type Content = {
     site: Site;
@@ -276,23 +324,25 @@ export type Content = {
     experience: Experience;
     contact: Contact;
     footer: Footer;
+    assistant: Assistant;
 };
 
-/* ---------- Content, read from content.json ---------- */
+/* ---------- Content, read from the JSON files ---------- */
 
 // JSON gives plain strings where some types expect fixed values (such as an audience id),
-// so each section is asserted to its type here. The editor checks the shape on every save.
-export const site = raw.site as Site;
-export const nav = raw.nav as Nav;
-export const preloader = raw.preloader as Preloader;
-export const hero = raw.hero as Hero;
-export const glance = raw.glance as Glance;
-export const contribute = raw.contribute as Contribute;
-export const problems = raw.problems as Problems;
-export const caseStudies = raw.caseStudies as CaseStudies;
-export const projects = raw.projects as Projects;
-export const workflow = raw.workflow as Workflow;
-export const together = raw.together as Together;
-export const experience = raw.experience as Experience;
-export const contact = raw.contact as Contact;
-export const footer = raw.footer as Footer;
+// so each file is asserted to the Content type here. The editor checks the shape on every save.
+const ALL: Record<Locale, Content> = {
+    en: en as Content,
+    es: es as Content,
+    de: de as Content,
+    fr: fr as Content,
+    ja: ja as Content,
+};
+
+export function getContent(locale: Locale = DEFAULT_LOCALE): Content {
+    return ALL[locale];
+}
+
+/** English content, for files that have no language of their own (robots, sitemap, social image). */
+export const content = ALL.en;
+export const site = content.site;

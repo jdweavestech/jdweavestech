@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { preloader, site } from "@/data/content";
+import type { Content } from "@/data/content";
 import styles from "./Preloader.module.css";
 
 /**
@@ -14,7 +14,8 @@ import styles from "./Preloader.module.css";
  * - pointer-events: none, so it never blocks a click; aria-hidden, so screen readers skip it.
  * - The page renders underneath it straight away, which keeps Largest Contentful Paint fast.
  */
-export function Preloader() {
+export function Preloader({ c }: { c: Content }) {
+    const { preloader, site } = c;
     return (
         <div className={styles.preloader} aria-hidden="true">
             <div className={`${styles.shutter} ${styles.shutterTop}`} />

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CaretDown, CheckCircle, DownloadSimple, EnvelopeSimple, Info, WarningCircle } from "@phosphor-icons/react";
-import { contact, site, type AudienceId, type FormField } from "@/data/content";
+import type { Content, AudienceId, FormField } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { CONTACT_EVENT, type ContactRequest } from "@/lib/events";
@@ -15,7 +15,7 @@ type Errors = Record<string, string>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validateField(field: FormField, raw: string | undefined): string | null {
+function validateField(field: FormField, raw: string | undefined, contact: Content["contact"]): string | null {
     const value = (raw ?? "").trim();
     const label = field.label.toLowerCase();
     if (field.required && !value) {
@@ -29,7 +29,8 @@ function validateField(field: FormField, raw: string | undefined): string | null
     return null;
 }
 
-export function Contact() {
+export function Contact({ c }: { c: Content }) {
+    const { contact, site } = c;
     const [audienceId, setAudienceId] = useState<AudienceId>("client");
     const [values, setValues] = useState<Values>({});
     const [errors, setErrors] = useState<Errors>({});
@@ -64,7 +65,7 @@ export function Contact() {
     function validateAll(current: Values): Errors {
         const next: Errors = {};
         for (const field of audience.fields) {
-            const error = validateField(field, current[field.name]);
+            const error = validateField(field, current[field.name], contact);
             if (error) next[field.name] = error;
         }
         return next;
@@ -179,7 +180,7 @@ export function Contact() {
                                     <a href={s.href} className={styles.directLink} rel="noopener noreferrer" target="_blank">
                                         <ArrowRight size={20} aria-hidden="true" />
                                         {s.label}
-                                        <span className="visually-hidden"> (opens in a new tab)</span>
+                                        <span className="visually-hidden"> {site.newTabLabel}</span>
                                     </a>
                                 </li>
                             ))}
@@ -253,6 +254,8 @@ export function Contact() {
                                     value={values[field.name] ?? ""}
                                     error={errors[field.name]}
                                     onChange={(v) => update(field.name, v)}
+                                    optionalLabel={contact.optionalLabel}
+                                    choosePlaceholder={contact.choosePlaceholder}
                                 />
                             ))}
 
@@ -290,9 +293,11 @@ type FieldProps = {
     value: string;
     error?: string;
     onChange: (value: string) => void;
+    optionalLabel: string;
+    choosePlaceholder: string;
 };
 
-function Field({ id, field, value, error, onChange }: FieldProps) {
+function Field({ id, field, value, error, onChange, optionalLabel, choosePlaceholder }: FieldProps) {
     const hintId = field.hint ? `${id}-hint` : undefined;
     const errorId = error ? `${id}-error` : undefined;
     const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
@@ -309,7 +314,7 @@ function Field({ id, field, value, error, onChange }: FieldProps) {
         <div className={styles.field} data-invalid={error ? "true" : undefined}>
             <label htmlFor={id} className={styles.label}>
                 {field.label}
-                {field.required ? null : <span className={styles.optional}> (optional)</span>}
+                {field.required ? null : <span className={styles.optional}> ({optionalLabel})</span>}
             </label>
             {field.hint ? (
                 <p id={hintId} className={`small ${styles.hint}`}>
@@ -322,7 +327,7 @@ function Field({ id, field, value, error, onChange }: FieldProps) {
             ) : field.type === "select" ? (
                 <div className={styles.selectWrap}>
                     <select {...common} value={value} onChange={(e) => onChange(e.target.value)}>
-                        <option value="">Choose one</option>
+                        <option value="">{choosePlaceholder}</option>
                         {field.options?.map((o) => (
                             <option key={o.value} value={o.value}>
                                 {o.label}

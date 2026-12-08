@@ -1,0 +1,295 @@
+/*
+ * The assistant sits in the bottom-right corner, above the page and below the cursor layer.
+ * It waits for the intro to finish and hides while the mobile menu is open.
+ */
+.root {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    transition: opacity var(--dur-base) ease;
+}
+
+:global(html.has-preloader:not(.preloader-exit)) .root {
+    opacity: 0;
+    pointer-events: none;
+}
+
+:global(body.is-locked) .root {
+    display: none;
+}
+
+/* ---------- Launcher ---------- */
+
+.launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 56px;
+    min-height: 56px;
+    padding: 0 16px;
+    border: 2px solid var(--black-soft);
+    background-color: var(--blue);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color var(--dur-fast) ease;
+}
+
+.launcher:hover {
+    background-color: var(--blue-deep);
+}
+
+/* Phones: icon only; the label stays for screen readers. */
+.launcherLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Panel ---------- */
+
+.panel {
+    position: fixed;
+    top: 80px;
+    right: 8px;
+    bottom: 84px;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--step);
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px 14px 16px;
+    border-bottom: 2px solid var(--step);
+}
+
+.badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.headText {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.subtitle {
+    color: var(--soft);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background-color: transparent;
+    color: var(--soft);
+}
+
+.close:hover {
+    color: var(--ink);
+}
+
+.log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+}
+
+.message {
+    display: grid;
+    gap: 8px;
+    max-width: 88%;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+.fromAssistant {
+    align-self: flex-start;
+    background-color: var(--step);
+}
+
+.fromUser {
+    align-self: flex-end;
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.thinking {
+    color: var(--soft);
+}
+
+.sources {
+    color: var(--soft);
+    font-size: 12px;
+}
+
+.contact {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 2px solid var(--step);
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    transition:
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.suggestion:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+.form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 2px solid var(--step);
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--step);
+    background-color: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+}
+
+.input::placeholder {
+    color: var(--soft);
+}
+
+.input:focus-visible {
+    border-color: var(--accent-text);
+    outline: none;
+}
+
+.send {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.send:disabled {
+    opacity: 0.45;
+}
+
+@media (min-width: 600px) {
+    .panel {
+        top: auto;
+        left: auto;
+        right: 16px;
+        bottom: 88px;
+        width: 400px;
+        height: 560px;
+        max-height: calc(100% - 120px);
+    }
+}
+
+@media (min-width: 768px) {
+    .root {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .panel {
+        right: 24px;
+        bottom: 96px;
+    }
+
+    .launcherLabel {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root,
+    .launcher,
+    .suggestion {
+        transition: none;
+    }
+}

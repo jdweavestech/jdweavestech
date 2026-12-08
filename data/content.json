@@ -23,7 +23,8 @@
                 "label": "GitHub",
                 "href": "https://github.com/jdweavestech"
             }
-        ]
+        ],
+        "newTabLabel": "(opens in a new tab)"
     },
     "nav": {
         "links": [
@@ -54,7 +55,8 @@
         },
         "skipLabel": "Skip to content",
         "menuLabel": "Menu",
-        "closeLabel": "Close menu"
+        "closeLabel": "Close menu",
+        "languageLabel": "Language"
     },
     "preloader": {
         "problems": [
@@ -106,6 +108,10 @@
             {
                 "label": "Also use",
                 "value": "PHP, Laravel, MySQL, GraphQL, GSAP, GitHub Actions, Vercel"
+            },
+            {
+                "label": "AI tools",
+                "value": "Claude Code, OpenAI Codex, ChatGPT, Claude, Gemini"
             },
             {
                 "label": "Availability",
@@ -270,7 +276,9 @@
             "stack": "Stack",
             "gallery": "Project screenshots",
             "nda": "Under NDA",
-            "ndaNote": "This project is under a non-disclosure agreement, so the client's name, screenshots and exact figures stay private. I'm happy to walk you through the work on a call."
+            "ndaNote": "This project is under a non-disclosure agreement, so the client's name, screenshots and exact figures stay private. I'm happy to walk you through the work on a call.",
+            "previous": "Previous screenshot",
+            "next": "Next screenshot"
         },
         "items": [
             {
@@ -861,7 +869,30 @@
             }
         ],
         "resultLabel": "You get",
-        "result": "Working software I can explain line by line"
+        "result": "Working software I can explain line by line",
+        "toolsHeading": "Tools I use",
+        "tools": [
+            {
+                "name": "Claude Code",
+                "use": "Coding agent for scaffolding, refactors and changes across many files"
+            },
+            {
+                "name": "OpenAI Codex",
+                "use": "Coding agent for focused tasks and a second opinion on code"
+            },
+            {
+                "name": "ChatGPT",
+                "use": "Research, planning and first drafts"
+            },
+            {
+                "name": "Claude",
+                "use": "Thinking through problems, writing and reviewing ideas"
+            },
+            {
+                "name": "Gemini",
+                "use": "Research and quick comparisons of options"
+            }
+        ]
     },
     "together": {
         "heading": "Ways to ==work together==",
@@ -1244,11 +1275,34 @@
         ],
         "formEndpoint": "https://formspree.io/f/xpqvjapp",
         "sendingLabel": "Sending...",
-        "sendError": "Your message couldn't be sent. Please try again, or email me directly:"
+        "sendError": "Your message couldn't be sent. Please try again, or email me directly:",
+        "optionalLabel": "optional",
+        "choosePlaceholder": "Choose one"
     },
     "footer": {
         "line": "Jom Dalisaymo, remote web developer",
         "backToTop": "Back to top",
-        "copyright": "Jommel Dalisaymo"
+        "copyright": "Jommel Dalisaymo",
+        "emailLabel": "Email"
+    },
+    "assistant": {
+        "launcher": "Ask about Jom",
+        "title": "Jom's assistant",
+        "subtitle": "Answers come only from this website.",
+        "greeting": "Hi! Ask me about Jom's work, skills, availability or how to hire him.",
+        "suggestions": [
+            "Is Jom available for a full-time role?",
+            "Has he built Shopify stores?",
+            "How does he use AI?"
+        ],
+        "placeholder": "Type your question",
+        "sendLabel": "Send",
+        "closeLabel": "Close assistant",
+        "thinking": "Looking through the site...",
+        "noAnswer": "I couldn't find that on this site. The quickest way to get an answer is to ask Jom directly:",
+        "error": "Something went wrong. Please try again, or email Jom directly:",
+        "contactLabel": "Send Jom a message",
+        "sourcesLabel": "From",
+        "projectsWith": "Projects built with {tech}: {list}."
     }
 }

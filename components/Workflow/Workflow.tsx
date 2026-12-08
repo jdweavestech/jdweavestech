@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { workflow } from "@/data/content";
+import type { Content } from "@/data/content";
 import { gsap, useGSAP, MQ, EASE } from "@/lib/gsap";
 import styles from "./Workflow.module.css";
 import { Backdrop } from "@/components/ui/Backdrop";
@@ -12,7 +12,8 @@ import { Rich } from "@/components/ui/Rich";
  * the workflow slip prints one step at a time as you scroll. Everywhere else the steps simply
  * reveal in order. Everything is readable without JavaScript.
  */
-export function Workflow() {
+export function Workflow({ c }: { c: Content }) {
+    const { workflow } = c;
     const scope = useRef<HTMLElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
 
@@ -105,6 +106,19 @@ export function Workflow() {
                     <p className={`soft ${styles.note}`} data-head>
                         {workflow.note}
                     </p>
+                    {workflow.tools.length ? (
+                        <div className={styles.tools} data-head>
+                            <h3 className={styles.toolsHeading}>{workflow.toolsHeading}</h3>
+                            <dl className={styles.toolList}>
+                                {workflow.tools.map((tool) => (
+                                    <div key={tool.name} className={styles.tool}>
+                                        <dt>{tool.name}</dt>
+                                        <dd>{tool.use}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </div>
+                    ) : null}
                 </div>
 
                 <div className={styles.slipClip} data-slip>

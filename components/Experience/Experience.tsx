@@ -1,11 +1,12 @@
 import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
-import { experience, site } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Experience.module.css";
 import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich } from "@/components/ui/Rich";
 
-export function Experience() {
+export function Experience({ c }: { c: Content }) {
+    const { experience, site } = c;
     return (
         <Reveal as="section" id="experience" className={`field-dark section ${styles.section}`} aria-labelledby="experience-heading">
             <Backdrop variant="plain" />

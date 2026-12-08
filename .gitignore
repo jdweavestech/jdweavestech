@@ -9,3 +9,6 @@ next-env.d.ts
 
 # Content editor backups (local only)
 data/.backups
+
+# Local tool settings
+.claude

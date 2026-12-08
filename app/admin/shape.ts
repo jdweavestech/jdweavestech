@@ -57,6 +57,8 @@ export const EMPTY_LIST_TEMPLATES: Record<string, Json> = {
     iDid: "",
     stack: "",
     result: "",
+    tools: { name: "", use: "" },
+    suggestions: "",
 };
 
 const LABELS: Record<string, string> = {
@@ -77,6 +79,12 @@ const LABELS: Record<string, string> = {
     allProjects: "View all projects link",
     formEndpoint: "Form endpoint (Formspree)",
     ndaNote: "NDA note",
+    tools: "AI tools",
+    toolsHeading: "AI tools heading",
+    languageLabel: "Language picker label",
+    use: "What you use it for",
+    projectsWith: "Projects-with-a-tool sentence",
+    noAnswer: "When there's no answer",
 };
 
 /** "firstStep" -> "First step" */
@@ -97,6 +105,11 @@ const HINTS: Record<string, string> = {
     duration: "Leave empty to hide it.",
     aiDid: "Leave the list empty to hide the \"What AI did\" box.",
     type: "One of: text, email, select, textarea.",
+    tools: "The AI tools you use, shown under the workflow. Only list tools you really use.",
+    suggestions: "Questions offered as buttons before the visitor types. Keep them short.",
+    projectsWith: "Used when a visitor asks about a tool, such as Shopify. Keep {tech} and {list}: they're filled in.",
+    noAnswer: "Shown when the site has no answer. A button to the contact form follows it.",
+    subtitle: "A short line under the title.",
     nda: "Shows an \"Under NDA\" tag and the NDA note. Don't name the client, quote their website or use screenshots they haven't approved.",
 };
 
@@ -132,4 +145,5 @@ export const SECTIONS: { key: string; label: string; note?: string }[] = [
     { key: "experience", label: "Experience and skills" },
     { key: "contact", label: "Contact form" },
     { key: "footer", label: "Footer" },
+    { key: "assistant", label: "Assistant", note: "The \"Ask about\" chat in the corner. It answers from this content only." },
 ];

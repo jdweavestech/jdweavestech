@@ -7,8 +7,7 @@ import { A11y, Keyboard } from "swiper/modules";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "@phosphor-icons/react";
 import "swiper/css";
 import "swiper/css/a11y";
-import type { CaseStudy } from "@/data/content";
-import { caseStudies } from "@/data/content";
+import type { CaseStudy, CaseStudies } from "@/data/content";
 import { Media } from "@/components/ui/Media";
 import { gsap } from "@/lib/gsap";
 import styles from "./CaseModal.module.css";
@@ -16,6 +15,8 @@ import { Rich } from "@/components/ui/Rich";
 
 type Props = {
     study: CaseStudy;
+    labels: CaseStudies["labels"];
+    closeLabel: string;
     onClose: () => void;
 };
 
@@ -25,12 +26,11 @@ type Props = {
  * - Esc closes it (the cancel event), as do the close button and a click on the backdrop
  * - the parent returns focus to the row that opened it
  */
-export function CaseModal({ study, onClose }: Props) {
+export function CaseModal({ study, labels, closeLabel, onClose }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const closing = useRef(false);
-    const labels = caseStudies.labels;
     const titleId = `case-title-${study.id}`;
     const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
     const [slide, setSlide] = useState(0);
@@ -111,7 +111,7 @@ export function CaseModal({ study, onClose }: Props) {
                         type="button"
                         className={styles.close}
                         onClick={requestClose}
-                        aria-label={caseStudies.closeLabel}
+                        aria-label={closeLabel}
                     >
                         <X size={24} weight="bold" aria-hidden="true" />
                     </button>
@@ -148,7 +148,7 @@ export function CaseModal({ study, onClose }: Props) {
                                 <button
                                     type="button"
                                     className={styles.navButton}
-                                    aria-label="Previous screenshot"
+                                    aria-label={labels.previous}
                                     disabled={slide === 0}
                                     onClick={() => swiper?.slidePrev()}
                                 >
@@ -157,7 +157,7 @@ export function CaseModal({ study, onClose }: Props) {
                                 <button
                                     type="button"
                                     className={styles.navButton}
-                                    aria-label="Next screenshot"
+                                    aria-label={labels.next}
                                     disabled={slide === total - 1}
                                     onClick={() => swiper?.slideNext()}
                                 >

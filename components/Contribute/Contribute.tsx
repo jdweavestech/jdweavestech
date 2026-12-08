@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { contribute } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { gsap, useGSAP, MQ, EASE } from "@/lib/gsap";
@@ -9,7 +9,8 @@ import styles from "./Contribute.module.css";
 import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich, plain } from "@/components/ui/Rich";
 
-export function Contribute() {
+export function Contribute({ c }: { c: Content }) {
+    const { contribute } = c;
     const [active, setActive] = useState(0);
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const scope = useRef<HTMLDivElement>(null);

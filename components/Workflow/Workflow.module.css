@@ -18,6 +18,49 @@
     max-width: 44ch;
 }
 
+/* The AI tools: a short ledger of name and what it is used for. */
+.tools {
+    display: grid;
+    gap: 12px;
+}
+
+.toolsHeading {
+    font-size: var(--size-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.toolList {
+    display: grid;
+    border-top: 2px solid var(--step);
+}
+
+.tool {
+    display: grid;
+    gap: 2px;
+    padding-block: 10px;
+    border-bottom: 2px solid var(--step);
+}
+
+.tool dt {
+    font-weight: 600;
+}
+
+.tool dd {
+    color: var(--soft);
+    font-size: var(--size-small);
+}
+
+@media (min-width: 768px) {
+    .tool {
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+    }
+}
+
 /* The workflow slip: bone paper with a torn bottom edge. */
 .slip {
     padding: 24px 20px 56px;

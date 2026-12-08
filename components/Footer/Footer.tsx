@@ -1,8 +1,9 @@
 import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
-import { footer, site } from "@/data/content";
+import type { Content } from "@/data/content";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ c }: { c: Content }) {
+    const { footer, site } = c;
     const year = new Date().getFullYear();
     return (
         <footer className={`field-dark ${styles.footer}`}>
@@ -18,13 +19,13 @@ export function Footer() {
                     <p>{footer.line}</p>
                     <ul className={styles.links}>
                         <li>
-                            <a href={`mailto:${site.email}`}>Email</a>
+                            <a href={`mailto:${site.email}`}>{footer.emailLabel}</a>
                         </li>
                         {site.socials.map((s) => (
                             <li key={s.label}>
                                 <a href={s.href} rel="noopener noreferrer" target="_blank">
                                     {s.label}
-                                    <span className="visually-hidden"> (opens in a new tab)</span>
+                                    <span className="visually-hidden"> {site.newTabLabel}</span>
                                 </a>
                             </li>
                         ))}

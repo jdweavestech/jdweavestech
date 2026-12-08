@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { projects } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Backdrop } from "@/components/ui/Backdrop";
@@ -7,14 +7,15 @@ import { Rich } from "@/components/ui/Rich";
 import styles from "./Projects.module.css";
 
 /** The /projects page: every project as a card. Edit it in /admin under "Projects page". */
-export function Projects() {
+export function Projects({ c, prefix = "" }: { c: Content; prefix?: string }) {
+    const { projects } = c;
     const items = projects.items;
     return (
         <Reveal as="section" id="top" className={`field-light ${styles.section}`} aria-labelledby="projects-heading">
             <Backdrop variant="columns" />
             <div className="container">
                 <div className={styles.head} data-reveal-group>
-                    <a className={styles.back} href="/#work" data-reveal>
+                    <a className={styles.back} href={`${prefix}/#work`} data-reveal>
                         <ArrowLeft size={18} weight="bold" aria-hidden="true" />
                         {projects.backLabel}
                     </a>
@@ -55,7 +56,7 @@ export function Projects() {
                                                 <li key={link.href}>
                                                     <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
                                                         {link.label}
-                                                        <span className="visually-hidden">: {item.title} (opens in a new tab)</span>
+                                                        <span className="visually-hidden">: {item.title} {c.site.newTabLabel}</span>
                                                         <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
                                                     </a>
                                                 </li>

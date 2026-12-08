@@ -1,0 +1,1308 @@
+{
+    "site": {
+        "name": "Jom Dalisaymo",
+        "fullName": "Jommel Dalisaymo",
+        "wordmark": "jom dalisaymo",
+        "role": "Web開発者",
+        "url": "https://jdweavestech.is-pinoy.dev",
+        "title": "Jom Dalisaymo、Web開発者：あなたの課題を聞かせてください",
+        "description": "Jom Dalisaymo（Jommel Dalisaymo）は、React、Next.js、WordPress、WooCommerce、Shopify、Webflow、Wixで4年以上の経験を持つリモートのWeb開発者です。クライアントやチームが何を作る価値があるかを見極め、AIを道具として使いながら、それをしっかり形にします。",
+        "email": "jdalisaymo.10@gmail.com",
+        "resume": {
+            "href": "/resume/jom-dalisaymo-resume.pdf",
+            "label": "履歴書",
+            "downloadLabel": "履歴書をダウンロード（PDF）",
+            "fileNote": "1ページ、2026年12月更新。"
+        },
+        "socials": [
+            {
+                "label": "LinkedIn",
+                "href": "https://www.linkedin.com/in/jommel-dalisaymo-94b21414b/"
+            },
+            {
+                "label": "GitHub",
+                "href": "https://github.com/jdweavestech"
+            }
+        ],
+        "newTabLabel": "（新しいタブで開きます）"
+    },
+    "nav": {
+        "links": [
+            {
+                "label": "プロフィール",
+                "href": "#glance"
+            },
+            {
+                "label": "課題",
+                "href": "#problems"
+            },
+            {
+                "label": "実績",
+                "href": "#work"
+            },
+            {
+                "label": "AIワークフロー",
+                "href": "#workflow"
+            },
+            {
+                "label": "お問い合わせ",
+                "href": "#contact"
+            }
+        ],
+        "action": {
+            "label": "プロジェクトを始める",
+            "href": "#together"
+        },
+        "skipLabel": "本文へスキップ",
+        "menuLabel": "メニュー",
+        "closeLabel": "メニューを閉じる",
+        "languageLabel": "言語"
+    },
+    "preloader": {
+        "problems": [
+            "遅いサイト",
+            "問い合わせがない",
+            "バグの多いリリース"
+        ],
+        "line": "あなたの課題を聞かせてください。"
+    },
+    "hero": {
+        "headline": "コードはAIでも書けます。私は==何を作る価値があるか==を一緒に決めます。",
+        "roleLine": "Jom Dalisaymoです。==4年以上の経験を持つリモートのWeb開発者==として、クライアント、スタートアップ、プロダクトチームのためにWebサイト、オンラインストア、Webアプリを作っています。",
+        "status": "2027年1月から、リモートでのフルタイム、パートタイム、業務委託の仕事が可能です。",
+        "primary": {
+            "label": "プロフィールを見る",
+            "href": "#glance"
+        },
+        "secondary": {
+            "label": "プロジェクトを始める",
+            "href": "#together"
+        },
+        "portrait": {
+            "src": "/images/jom-dalisaymo-portrait.webp",
+            "alt": "デスクで微笑むJom Dalisaymo。後ろのモニターにはコードが映っている",
+            "width": 1254,
+            "height": 1254
+        }
+    },
+    "glance": {
+        "heading": "概要",
+        "intro": "採用担当者向けの要点：何をしているか、何を使うか、そして==いつから始められるか。==",
+        "rows": [
+            {
+                "label": "職種",
+                "value": "Web developer, front-end focused, full-stack capable"
+            },
+            {
+                "label": "経験",
+                "value": "4+ years, since 2022"
+            },
+            {
+                "label": "主な技術",
+                "value": "TypeScript, React, Next.js, Node.js, PostgreSQL"
+            },
+            {
+                "label": "CMSとEC",
+                "value": "WordPress, WooCommerce, Shopify, Webflow, Wix, headless CMS, custom themes and plugins"
+            },
+            {
+                "label": "その他",
+                "value": "PHP, Laravel, MySQL, GraphQL, GSAP, GitHub Actions, Vercel"
+            },
+            {
+                "label": "AIツール",
+                "value": "Claude Code, OpenAI Codex, ChatGPT, Claude, Gemini"
+            },
+            {
+                "label": "稼働開始",
+                "value": "From January 2027, full-time, part-time or contract"
+            },
+            {
+                "label": "働き方",
+                "value": "Remote only, with flexible hours for US, EU and APAC teams"
+            },
+            {
+                "label": "言語",
+                "value": "English (fluent)"
+            }
+        ],
+        "contactLabel": "メールする"
+    },
+    "contribute": {
+        "heading": "プロジェクトに==もたらすもの==",
+        "intro": "コードは誰にでも見える部分です。ここに挙げるのは、そのコードが==書く価値のあるものだったか==を決める部分です。",
+        "items": [
+            {
+                "id": "speed",
+                "tab": "スピード",
+                "title": "作り直さずに、遅いサイトを==速く==します",
+                "body": "遅いサイトは、訪問者が一文字も読まないうちに離脱されます。画像、スクリプト、重いテーマ、あるいは全体の構成など、本当の原因を見つけて直します。",
+                "exampleLabel": "実例",
+                "example": "あるペプチドのオンラインストアは、表示の遅さで売上を逃していました。ストアフロントをNext.jsのヘッドレスなフロントエンドに移し、バックエンドはWordPressのまま残しました。お客様は速いページを、チームは使い慣れた管理画面をそのまま手にしました。表示は大幅に速くなり、購入に至る訪問者も増えました。",
+                "image": {
+                    "src": "/images/bring-speed.svg",
+                    "alt": "図：改善前は長い読み込みバー、改善後ははるかに短い青いバー",
+                    "width": 1000,
+                    "height": 1000
+                }
+            },
+            {
+                "id": "craft",
+                "tab": "クラフト",
+                "title": "==ブランドに合った==インターフェースを作ります",
+                "body": "テンプレートを使うと、どのサイトも同じに見えてしまいます。カスタムテーマを設計・構築し、その会社らしさが伝わり、どの画面でも快適に動くサイトにします。",
+                "exampleLabel": "実例",
+                "example": "カスタムバンの製作会社のサイトは、車両の品質を伝えきれていませんでした。製作事例を中心にインターフェースを設計し、最初のテンプレートから速度を必須条件としてカスタムテーマを構築しました。",
+                "image": {
+                    "src": "/images/bring-craft.svg",
+                    "alt": "図：見出し、メイン画像、カードの列を持つカスタムページレイアウト",
+                    "width": 1000,
+                    "height": 1000
+                }
+            },
+            {
+                "id": "independence",
+                "tab": "自走力",
+                "title": "クライアントが==自分でサイトを運用できる==ようにします",
+                "body": "変更のたびに開発者が必要なサイトは、すぐに古くなります。コンテンツ構造、CMS、カスタムフィールドを整え、私がいなくてもチームで更新できるようにします。",
+                "exampleLabel": "実例",
+                "example": "ある飛行学校のサイトは、情報がいつも古いままでした。学校のコンテンツに合わせたCMSを備えたWebflowでサイトを作り直し、今ではスタッフが自分たちで更新しています。",
+                "image": {
+                    "src": "/images/bring-independence.svg",
+                    "alt": "図：いくつかの入力欄と青い「公開」ボタンがあるCMSフォーム",
+                    "width": 1000,
+                    "height": 1000
+                }
+            }
+        ]
+    },
+    "problems": {
+        "heading": "==あなたの課題==を選んでください",
+        "intro": "いちばん近いものを選んでください。==私ならどう取り組むか==、最初に何をするか、うまくいったとどう判断するかが表示されます。",
+        "groupLabel": "どんな課題をお持ちですか？",
+        "listLabel": "課題",
+        "ticketTitle": "作業チケット",
+        "ticketFor": "課題",
+        "approachLabel": "私のアプローチ",
+        "firstStepLabel": "最初のステップ",
+        "measureLabel": "うまくいったと判断する基準",
+        "action": "この課題を相談する",
+        "groups": [
+            {
+                "id": "business",
+                "label": "ビジネス・Webサイト",
+                "intro": "Webサイトやプロダクトが役割を果たせていない創業者、経営者、マーケティング担当者の方へ。",
+                "problems": [
+                    {
+                        "id": "no-enquiries",
+                        "title": "サイトに人は来るのに、問い合わせがほとんどない",
+                        "approach": "デザインを変える前に、訪問者がどこで離脱しているかを突き止めます。多くの場合、原因はサイト全体ではなく、わかりにくい一つのステップや足りない情報です。",
+                        "firstStep": "アクセス解析、5件のセッション録画、問い合わせ導線を60分でレビューし、手間の少ない順に並べた短い改善リストをお渡しします。",
+                        "measure": "変更を公開してから8週間以内に、問い合わせ率がおよそ2倍になる（例：1%から2%）。"
+                    },
+                    {
+                        "id": "slow-site",
+                        "title": "サイトが遅く、更新もしにくい",
+                        "approach": "速度と更新のしやすさを同時に解決します。速くてもチームが更新できないサイトは古くなり、更新しやすくても遅いサイトは訪問者を失います。",
+                        "firstStep": "アクセス数上位5ページのパフォーマンス監査と、現在チームがどのように変更を公開しているかを見せていただくセッション。",
+                        "measure": "ミドルレンジのスマートフォンで2.5秒以内にページが表示され、チームが開発者なしで公開できる。"
+                    },
+                    {
+                        "id": "tight-mvp",
+                        "title": "最初のバージョンが必要だが、予算が限られている",
+                        "approach": "ユーザーが必ずできなければならない一つの機能に絞ります。それ以外はすべて、書面で合意した「後で」リストに回します。",
+                        "firstStep": "1ページのスコープ：中心となる機能、含めるもの、後回しにするもの、そして最初のリリースの固定見積もり。",
+                        "measure": "キックオフから6週間以内に、実際のユーザー10人が中心となる作業を完了できる。"
+                    },
+                    {
+                        "id": "manual-work",
+                        "title": "スプレッドシートと手作業で回している",
+                        "approach": "プロセス全体ではなく、いちばん負担の大きいステップを自動化します。人が実際に使う小さなツールは、避けられがちな大きなシステムに勝ります。",
+                        "firstStep": "実際に作業している方の横で1回分の作業に立ち会い、コピー、貼り付け、確認のすべてを書き出します。",
+                        "measure": "最初の1か月で、その作業にかかる時間が少なくとも半分になる。"
+                    }
+                ]
+            },
+            {
+                "id": "team",
+                "label": "開発チーム",
+                "intro": "チームのリリースを速くしたい、バグを減らしたいエンジニアリングマネージャーやテックリードの方へ。",
+                "problems": [
+                    {
+                        "id": "slow-shipping",
+                        "title": "機能のリリースに時間がかかりすぎる",
+                        "approach": "人が手を動かしている場所ではなく、作業が待たされている場所を見ます。遅いチームが日数を失うのは、たいていコーディングではなく、曖昧なチケット、レビュー、リリースです。",
+                        "firstStep": "最近の機能を3つ選び、チケットから本番環境までを追いかけ、1日以上の待ち時間をすべて記録します。",
+                        "measure": "「準備完了」から「リリース」までの所要時間の中央値が、四半期のあいだスプリントごとに短くなる。"
+                    },
+                    {
+                        "id": "fragile-frontend",
+                        "title": "小さなフロントエンドの変更で、毎回何かが壊れる",
+                        "approach": "実際に壊れる場所に安全策を足します。共有コンポーネントと主要なユーザーフローに、マークアップではなく振る舞いを記述するテストを加えます。",
+                        "firstStep": "テストを1行も書く前に、直近10件のフロントエンドのバグを洗い出し、原因ごとに分類します。",
+                        "measure": "リリースごとのフロントエンドの不具合が0件か1件になる。"
+                    },
+                    {
+                        "id": "ai-quality",
+                        "title": "AIツールを使っているが、品質が落ちた",
+                        "approach": "スピードは保ちつつ、判断を取り戻します。AIが下書きするもの、人が決めるもの、レビューで必ず確認することを明確なルールにします。",
+                        "firstStep": "最近AIを使って作られたプルリクエスト10件をチームでレビューし、短いレビュー用チェックリストに合意します。",
+                        "measure": "開発スピードを保ったまま、マージ後に見つかるバグが3分の1減る。"
+                    },
+                    {
+                        "id": "slow-onboarding",
+                        "title": "新しい開発者が戦力になるまで何か月もかかる",
+                        "approach": "人の頭の中にしかない知識を書き出します。アプリの構成、何をどこに置くか、過去の判断の理由などです。",
+                        "firstStep": "直近に入社した2人に、どこでつまずいたかを聞き、二人が欲しかったガイドを書きます。",
+                        "measure": "新しい開発者が、最初の1週間で実際の変更をリリースする。"
+                    }
+                ]
+            }
+        ]
+    },
+    "caseStudies": {
+        "heading": "主な==実績==",
+        "intro": "3件のクライアントプロジェクトで、すべてNDA（秘密保持契約）の対象です。名前とスクリーンショットは非公開ですが、==課題、アプローチ、結果==はここにすべて載せています。",
+        "openLabel": "ケーススタディを読む",
+        "closeLabel": "ケーススタディを閉じる",
+        "labels": {
+            "problem": "課題",
+            "idea": "私のアイデア",
+            "aiDid": "AIが行ったこと",
+            "iDid": "私が行ったこと",
+            "result": "結果",
+            "role": "担当",
+            "duration": "期間",
+            "stack": "Stack",
+            "gallery": "プロジェクトのスクリーンショット",
+            "nda": "NDA対象",
+            "ndaNote": "このプロジェクトは秘密保持契約の対象のため、クライアント名、スクリーンショット、正確な数値は公開できません。通話で詳しくご説明します。",
+            "previous": "前のスクリーンショット",
+            "next": "次のスクリーンショット"
+        },
+        "items": [
+            {
+                "id": "van-builder",
+                "title": "カスタムバン製作会社",
+                "kind": "カスタムテーマ、UI・UX、そしてより速いサイト",
+                "year": "",
+                "summary": "オーダーメイドのアドベンチャーバンを作る会社が、車両と同じくらい丁寧に作られ、しかも速く表示されるWebサイトを求めていました。",
+                "role": "フロントエンド開発者、UI・UX",
+                "duration": "",
+                "stack": [
+                    "Custom theme",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Core Web Vitals"
+                ],
+                "problem": "以前のサイトは、この会社が評価されている職人技を伝えきれておらず、表示も遅いものでした。製作事例を見に来た人は、重いページの読み込みを待たされていました。",
+                "idea": "訪問者の目的であるバンと、バンがかなえる冒険を中心にカスタムテーマを作る。デザインの豊かさは保ちつつ、速度は最後に直すものではなく、最初のテンプレートからの必須条件とする。",
+                "aiDid": [],
+                "iDid": [
+                    "ユーザーインターフェースと閲覧体験を設計",
+                    "カスタムテーマをゼロから構築",
+                    "画像、スクリプト、ページ構造を最適化して高速表示を実現",
+                    "すべてのレイアウトをスマートフォン、タブレット、デスクトップに対応"
+                ],
+                "result": [
+                    "サイト全体で==ページ表示が高速化==",
+                    "製作品質にふさわしいオリジナルデザイン"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-van-builder.svg",
+                        "alt": "カスタムバン製作会社プロジェクトのカバーカード（NDA対象）",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            },
+            {
+                "id": "peptide-store",
+                "title": "ペプチドのオンラインストア",
+                "kind": "ヘッドレスEC：Next.jsのフロントエンドとWordPressのバックエンド",
+                "year": "",
+                "summary": "ペプチドのオンラインショップを、速く安全なNext.jsのストアフロントに移行。チームは引き続きWordPressですべてを管理しています。",
+                "role": "フルスタック開発者",
+                "duration": "",
+                "stack": [
+                    "Next.js",
+                    "React",
+                    "Headless WordPress",
+                    "PHP",
+                    "Custom plugins"
+                ],
+                "problem": "ストア全体が従来型のWordPressで動いていました。ページが遅く売上を逃しており、公開サイトと管理画面が同じシステム上にありました。",
+                "idea": "商品とコンテンツの管理というWordPressの得意分野はそのまま活かし、ストアフロントをNext.jsに移す。お客様は速く安全なページを、チームは使い慣れた管理画面をそのまま使える。",
+                "aiDid": [],
+                "iDid": [
+                    "ストアフロントをNext.jsのヘッドレスサイトとして再構築",
+                    "新しいストアフロントに必要なデータを提供するWordPressプラグインを独自開発",
+                    "WordPressにカスタム投稿タイプを設定し、ヘッドレスのフロントエンドと接続",
+                    "バックエンドはWordPressのまま残し、チームの日々の業務を変えずに済むように"
+                ],
+                "result": [
+                    "ページ表示が==大幅に高速化==",
+                    "==購入に至る訪問者が増え==、売上が伸びた",
+                    "より安全なストアフロント"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-peptide-store.svg",
+                        "alt": "ペプチドのオンラインストアプロジェクトのカバーカード（NDA対象）",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            },
+            {
+                "id": "flight-school",
+                "title": "飛行学校",
+                "kind": "カスタムCMSを備えたWebflowでの再構築",
+                "year": "",
+                "summary": "飛行学校のWebサイトをWebflowに移行。表示が速く、使いやすくなり、チームが開発者なしで更新できるようになりました。",
+                "role": "Web開発者、UI・UX",
+                "duration": "",
+                "stack": [
+                    "Webflow",
+                    "Webflow CMS"
+                ],
+                "problem": "以前のサイトは遅く、古く、最新の状態に保つのが難しかったため、入学希望者向けの情報が古いままになっていました。",
+                "idea": "学校のコンテンツに合わせたCMSを備えたWebflowでサイトを作り直し、ページを速く表示させ、更新を開発者への依頼ではなくフォーム入力で済むようにする。",
+                "aiDid": [],
+                "iDid": [
+                    "サイトをWebflowに移行",
+                    "よりわかりやすいインターフェースと、迷わない導線を設計",
+                    "学校のコンテンツに合わせたカスタムCMSを構築",
+                    "高速表示のためにページを調整"
+                ],
+                "result": [
+                    "==表示の速い==ページ",
+                    "チームがCMSでコンテンツを更新",
+                    "すっきりとして使いやすいサイト"
+                ],
+                "images": [
+                    {
+                        "src": "/images/nda-flight-school.svg",
+                        "alt": "飛行学校プロジェクトのカバーカード（NDA対象）",
+                        "width": 1600,
+                        "height": 1000
+                    }
+                ],
+                "links": [],
+                "nda": true
+            }
+        ],
+        "allProjects": {
+            "label": "すべてのプロジェクトを見る",
+            "href": "/projects"
+        }
+    },
+    "projects": {
+        "heading": "すべての==プロジェクト==",
+        "intro": "クライアントワーク、個人制作、実験的なプロジェクト。主なクライアントプロジェクトの詳しい経緯は、トップページの==主な実績==をご覧ください。",
+        "backLabel": "主な実績に戻る",
+        "emptyText": "さらにプロジェクトを追加予定です。",
+        "items": [
+            {
+                "id": "fan-day-nation",
+                "title": "Fan Day Nation",
+                "kind": "Shopifyストア",
+                "year": "",
+                "description": "Fan Day NationのShopify ECサイトをカスタマイズ・実装し、ブランドのスポーツらしいアイデンティティに合った、レスポンシブで魅力的なオンラインストアを作りました。Shopifyテーマのカスタマイズ、ページ構成、全体のユーザー体験を担当し、ブランドと商品を効果的に見せられるようにしました。",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Theme Customization",
+                    "Responsive Design"
+                ],
+                "image": {
+                    "src": "/images/projects/fan-day-nation.webp",
+                    "alt": "Fan Day NationのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://fandaynation.com/"
+                    }
+                ]
+            },
+            {
+                "id": "niko-stones",
+                "title": "Niko Stones",
+                "kind": "Shopifyストア",
+                "year": "",
+                "description": "Niko Stones JewelryのECサイトをカスタマイズ・実装し、ネックレス、イヤリング、ブレスレット、リングのコレクションのための洗練されたレスポンシブなオンラインストアを作りました。サイトのカスタマイズと開発を担当し、商品の見せ方、コレクションの整理、スムーズな購入体験に注力しました。",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "E-commerce",
+                    "Theme Customization",
+                    "Responsive Design",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/niko-stones.webp",
+                    "alt": "Niko StonesのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 729
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://nikostones.com/"
+                    }
+                ]
+            },
+            {
+                "id": "evans-performance-advisors-epa",
+                "title": "Evans Performance Advisors (EPA)",
+                "kind": "Wixサイト",
+                "year": "",
+                "description": "WixでEPAのプロフェッショナルなWebサイトを開発し、ブランドのビジョンとコンテンツを、洗練された魅力的でレスポンシブなオンラインの場に落とし込みました。組織のミッションを明確に伝え、アスリートの認知度、自信、アイデンティティを重視する姿勢が伝わるようサイトを構成しました。",
+                "stack": [
+                    "Wix",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/evans-performance-advisors-epa.webp",
+                    "alt": "Evans Performance Advisors（EPA）のWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 729
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://www.epastandout.com/"
+                    }
+                ]
+            },
+            {
+                "id": "cabangrun",
+                "title": "CabangRun",
+                "kind": "フロントエンドのコンセプト",
+                "year": "",
+                "description": "CabangRunは、地域のランニングクラブのためのフロントエンドWebサイトのコンセプトです。過去のレース、今後のイベント、活動、実績を紹介し、ランナーや訪問者がイベントを探し、活動を知り、地域のランニングコミュニティとつながり続けられる場を提供します。",
+                "stack": [
+                    "React",
+                    "Vite",
+                    "JavaScript",
+                    "HTML",
+                    "CSS",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/cabangrun.webp",
+                    "alt": "CabangRunのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://cabangrunclub.vercel.app/"
+                    }
+                ]
+            },
+            {
+                "id": "walker-company",
+                "title": "Walker Company",
+                "kind": "Webサイトのリデザインのコンセプト",
+                "year": "",
+                "description": "Walker CompanyのWebサイトのリデザインコンセプト。Figmaでデザインし、HTML、CSS、JavaScriptで構築しました。",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma"
+                ],
+                "image": {
+                    "src": "/images/projects/walker-company.webp",
+                    "alt": "Walker CompanyのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://walker-company.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "once-yours",
+                "title": "Once & Yours",
+                "kind": "フロントエンドのコンセプト",
+                "year": "",
+                "description": "Once & Yoursは、ヴィンテージや中古のハンドバッグを扱うECサイトで、時代を超えたファッションとモダンで上質な買い物体験を組み合わせています。直感的な商品閲覧、整理されたコレクション、そして各バッグの個性を引き立てるすっきりとしたエディトリアル風のデザインを備えた、魅力的でレスポンシブなストアフロントを作り、お客様が次のお気に入りを見つけやすくしました。",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/once-yours.webp",
+                    "alt": "Once & YoursのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 710
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://once-and-yours.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "high-desert-development",
+                "title": "High Desert Development",
+                "kind": "フロントエンドのコンセプト",
+                "year": "",
+                "description": "High Desert Developmentは、注文住宅の建築、住宅リフォーム、浴室の改装、一般建築工事を紹介する住宅建設会社のWebサイトです。モダンな建築美、直感的なナビゲーション、そしてサービス、施工事例、お客様の声、お問い合わせの専用セクションを備えた、プロフェッショナルでレスポンシブなサイトを作りました。目的は、確かなオンラインでの存在感を築き、職人技を伝え、住宅オーナーがサービスを調べて工事を始めやすくすることでした。",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "Figma",
+                    "GSAP"
+                ],
+                "image": {
+                    "src": "/images/projects/high-desert-development.webp",
+                    "alt": "High Desert DevelopmentのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 712
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://high-desert-development.netlify.app/"
+                    }
+                ]
+            },
+            {
+                "id": "bomb-taco",
+                "title": "Bomb Taco",
+                "kind": "WordPressサイトのデザインと構築",
+                "year": "",
+                "description": "Bomb Tacoのモダンでレスポンシブなサイトをデザイン・開発し、ブランドのエネルギッシュな個性を表す大胆なビジュアルアイデンティティを打ち出しました。UI/UXデザインとサイト開発の全体を担当し、スムーズで魅力的、使いやすい体験に仕上げました。",
+                "stack": [
+                    "WordPress",
+                    "Elementor",
+                    "ACF",
+                    "JavaScript",
+                    "HTML",
+                    "CSS",
+                    "PHP"
+                ],
+                "image": {
+                    "src": "/images/projects/bomb-taco.webp",
+                    "alt": "Bomb TacoのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 730
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://bombasstaco.com/"
+                    }
+                ]
+            },
+            {
+                "id": "sushi-guy",
+                "title": "Sushi Guy",
+                "kind": "フロントエンドのコンセプト",
+                "year": "",
+                "description": "Sushi Guyは、出張シェフとケータリングサービスのためのフロントエンドWebサイトのコンセプトです。お客様が料理サービスを探し、体験を選び、イベントの詳細を入力して事前決済に進める、すっきりとして使いやすい予約体験を備えています。デザイン、レイアウト、レスポンシブ対応、全体のユーザー体験に注力したプロジェクトです。",
+                "stack": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/sushi-guy.webp",
+                    "alt": "Sushi GuyのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 645
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://sushi-guy.vercel.app/"
+                    }
+                ]
+            },
+            {
+                "id": "big-island-cleaners",
+                "title": "Big Island Cleaners",
+                "kind": "WordPressサイト",
+                "year": "",
+                "description": "提供されたWebデザインをWordPressで実装し、承認済みのデザインをレスポンシブで機能的なサイトに仕上げました。WordPressの開発を担当し、意図したレイアウト、コンテンツ、ユーザー体験が正確に反映されるようにしました。",
+                "stack": [
+                    "WordPress",
+                    "Custom Theme",
+                    "ACF",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/big-island-cleaners.webp",
+                    "alt": "Big Island CleanersのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 727
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://bigislandcleaners.com/"
+                    }
+                ]
+            },
+            {
+                "id": "broken-wrench-repair-llc",
+                "title": "Broken Wrench Repair, LLC",
+                "kind": "WordPressサイト",
+                "year": "",
+                "description": "自動車整備会社のプロフェッショナルでレスポンシブなWebサイトを開発しました。デザインとコンテンツを実装し、整備、清掃、修理のサービスを紹介する使いやすいサイトに仕上げました。",
+                "stack": [
+                    "WordPress",
+                    "Elementor",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/broken-wrench-repair-llc.webp",
+                    "alt": "Broken Wrench Repair, LLCのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 726
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://brokenwrenchrepair.com/"
+                    }
+                ]
+            },
+            {
+                "id": "remynewyork",
+                "title": "REMYNEWYORK",
+                "kind": "Shopifyストア",
+                "year": "",
+                "description": "ベトナムの文化と職人技に着想を得たライフスタイルブランドのShopify ECサイトを開発しました。Shopifyの開発とカスタマイズを担当し、ブランドのストーリーを伝えつつスムーズな買い物ができる、洗練されたレスポンシブなストアフロントを作りました。",
+                "stack": [
+                    "Shopify",
+                    "Liquid",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/remynewyork.webp",
+                    "alt": "REMYNEWYORKのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://remynewyork.com/"
+                    }
+                ]
+            },
+            {
+                "id": "flooring-surgeons",
+                "title": "Flooring Surgeons",
+                "kind": "WordPressの保守と更新",
+                "year": "",
+                "description": "Flooring SurgeonsのWordPressサイトの保守と機能拡張を行いました。新しいページ、セクション、機能を追加し、継続的な更新と改善によって、サイトが正しく動き、使いやすく、事業の変化に合ったものであり続けるようにしました。",
+                "stack": [
+                    "WordPress",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/flooring-surgeons.webp",
+                    "alt": "Flooring SurgeonsのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 728
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://www.flooringsurgeons.co.uk/about-us/"
+                    }
+                ]
+            },
+            {
+                "id": "the-queen-bnb",
+                "title": "The Queen BNB",
+                "kind": "WordPressサイト",
+                "year": "",
+                "description": "歴史ある建物とその物語を大切にする魅力的な宿、The Queen BNBのWebサイトを開発しました。建物とその歴史、そして温かく迎えるブランドの雰囲気が伝わる、あたたかく魅力的で使いやすいサイトに仕上げました。",
+                "stack": [
+                    "WordPress",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "PHP"
+                ],
+                "image": {
+                    "src": "/images/projects/the-queen-bnb.webp",
+                    "alt": "The Queen BNBのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 727
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://thequeenbnb.com/"
+                    }
+                ]
+            },
+            {
+                "id": "duron-ranch",
+                "title": "Duron Ranch",
+                "kind": "Systeme.ioサイト",
+                "year": "",
+                "description": "Systeme.ioでThe Duron Ranchの個人ブログ兼コンテンツサイトを構築しました。実装とカスタマイズを担当し、Reneのストーリー、プロジェクト、DIYの経験、工具レビュー、節約のコツを紹介する、整理された魅力的なプラットフォームを作りました。",
+                "stack": [
+                    "Funnel",
+                    "Systeme.io",
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
+                ],
+                "image": {
+                    "src": "/images/projects/duron-ranch.webp",
+                    "alt": "Duron RanchのWebサイトのスクリーンショット",
+                    "width": 1400,
+                    "height": 726
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://www.duronranch.com/"
+                    }
+                ]
+            },
+            {
+                "id": "portfolio",
+                "title": "Developer portfolio",
+                "kind": "個人プロジェクト",
+                "year": "2026",
+                "description": "このWebサイトです。インタラクティブな課題選択と、「視差効果を減らす」設定に配慮したアクセシブルなアニメーションを備えた1ページのポートフォリオで、JSONに保存する内蔵のコンテンツエディターも備えています。",
+                "stack": [
+                    "Next.js",
+                    "TypeScript",
+                    "GSAP",
+                    "CSS Modules"
+                ],
+                "image": {
+                    "src": "/images/project-portfolio.svg",
+                    "alt": "ポートフォリオプロジェクトのカバーカード",
+                    "width": 1600,
+                    "height": 1000
+                },
+                "links": [
+                    {
+                        "label": "サイトを見る",
+                        "href": "https://jdweavestech.is-pinoy.dev"
+                    }
+                ]
+            }
+        ]
+    },
+    "workflow": {
+        "heading": "==AIとの==働き方",
+        "intro": "==AIが下書きし、私が決める。==各ステップの責任者が明確なので、スピードが判断を置き換えることはありません。",
+        "note": "AIがコードを書く力は私に劣りませんし、そうでないふりもしません。AIは優れた下書きの道具です。何を頼み、何を捨てるかを知ることが私の仕事です。",
+        "slipTitle": "ワークフロー",
+        "leadLabel": "担当",
+        "steps": [
+            {
+                "id": "understand",
+                "name": "課題を理解する",
+                "lead": "私",
+                "detail": "関係者と話し、本当の目的を見つけ、「完了」の意味を合意します。"
+            },
+            {
+                "id": "options",
+                "name": "選択肢を探る",
+                "lead": "AIが案を出し、私が選ぶ",
+                "detail": "AIがアプローチとトレードオフを提案し、私はあなたの状況に合わせて選んだり、組み合わせたり、却下したりします。"
+            },
+            {
+                "id": "build",
+                "name": "最初のバージョンを作る",
+                "lead": "AIと私",
+                "detail": "AIが土台と繰り返しの多いコードを書き、私は構造を決め、判断が必要な部分を書きます。"
+            },
+            {
+                "id": "review",
+                "name": "すべての行をレビューする",
+                "lead": "私",
+                "detail": "読み、テストし、シンプルにします。エッジケース、アクセシビリティ、セキュリティ、パフォーマンスを確認します。"
+            },
+            {
+                "id": "ship",
+                "name": "リリースして測定する",
+                "lead": "私",
+                "detail": "小さな単位でリリースし、合意した指標を見ながら調整します。"
+            }
+        ],
+        "resultLabel": "得られるもの",
+        "result": "一行ずつ説明できる、動くソフトウェア",
+        "toolsHeading": "使っているツール",
+        "tools": [
+            {
+                "name": "Claude Code",
+                "use": "土台作り、リファクタリング、多数のファイルにまたがる変更のためのコーディングエージェント"
+            },
+            {
+                "name": "OpenAI Codex",
+                "use": "特定のタスクとコードのセカンドオピニオンのためのコーディングエージェント"
+            },
+            {
+                "name": "ChatGPT",
+                "use": "調査、計画、最初の下書き"
+            },
+            {
+                "name": "Claude",
+                "use": "課題の整理、文章作成、アイデアの検討"
+            },
+            {
+                "name": "Gemini",
+                "use": "調査と選択肢のすばやい比較"
+            }
+        ]
+    },
+    "together": {
+        "heading": "==一緒に働く==方法",
+        "intro": "リモートでチームに加わることも、プロジェクトを引き受けることもできます。どちらの場合も、まず課題から始めます。",
+        "pricingNote": "プロジェクトや役割はそれぞれ違うため、固定料金は公開していません。必要なことを短いメッセージでお送りいただければ、==2営業日以内に明確な見積もりか料金をお返事します。==",
+        "groups": [
+            {
+                "id": "companies",
+                "title": "企業の方へ",
+                "intro": "よい質問をして、きちんと成果を出すリモート開発者をチームに。",
+                "offers": [
+                    {
+                        "name": "フルタイム",
+                        "detail": "完全リモート",
+                        "description": "フロントエンドまたはフルスタックのプロダクト開発。チームと重なる時間帯で働きます。"
+                    },
+                    {
+                        "name": "パートタイム",
+                        "detail": "週15〜25時間",
+                        "description": "週の固定時間と非同期での進捗共有で、チームと継続的にリモートで働きます。"
+                    },
+                    {
+                        "name": "業務委託",
+                        "detail": "3〜6か月",
+                        "description": "週20〜40時間のリモート契約で、チームとそのツールに入り込んで働きます。"
+                    }
+                ],
+                "action": {
+                    "label": "ポジションについて相談する",
+                    "audience": "company"
+                }
+            },
+            {
+                "id": "clients",
+                "title": "クライアントの方へ",
+                "intro": "解決すべき課題を中心に作るWebサイトやWebアプリ。",
+                "offers": [
+                    {
+                        "name": "新規Webサイト",
+                        "detail": "約4〜8週間",
+                        "description": "フルスクラッチ、またはWordPress、Shopify、Webflow、Wixで構築。作り始める前に明確な計画を立てます。"
+                    },
+                    {
+                        "name": "リデザイン",
+                        "detail": "約3〜6週間",
+                        "description": "うまくいっている部分は残し、そうでない部分を直します。効果は現在のサイトと比べて測ります。"
+                    },
+                    {
+                        "name": "継続サポート",
+                        "detail": "月額",
+                        "description": "テーマ、プラグイン、アプリの更新、不具合修正、パフォーマンスチェック、小さな機能追加。毎月レポートをお送りします。"
+                    }
+                ],
+                "action": {
+                    "label": "プロジェクトを始める",
+                    "audience": "client"
+                }
+            }
+        ]
+    },
+    "experience": {
+        "heading": "4年間、==3つの教訓==",
+        "intro": "肩書きよりも、その過程で学んだことのほうが大切です。詳しい経歴は履歴書にあります。",
+        "timeline": [
+            {
+                "years": "2022",
+                "role": "Web開発インターン",
+                "place": "iFormatLogic IT Solutions",
+                "lesson": "==作る前に聞く。==5分の質問が、1日分のやり直しを防ぎます。",
+                "detail": "クライアントプロジェクトのWordPressページやランディングページを構築・更新し、インターン終了時に正社員として採用されました。"
+            },
+            {
+                "years": "2022〜2023",
+                "role": "ジュニアWeb開発者",
+                "place": "iFormatLogic IT Solutions",
+                "lesson": "誰も見ていないものを磨くより、==小さくても出すほうがいい。==",
+                "detail": "中小企業向けに20以上のマーケティングサイトを構築。その多くはカスタムのWordPressテーマとプラグインで作りました。"
+            },
+            {
+                "years": "2023〜現在",
+                "role": "フリーランスのWeb開発者",
+                "place": "リモートのクライアント",
+                "lesson": "AIで下書きは安くなった。==今、高くつくのは判断力だ。==",
+                "detail": "中小企業向けのWooCommerceとShopifyのストア、WebflowとWixのサイト、Next.jsによるヘッドレス構築。AIツールはレビューを前提としたワークフローで使っています。"
+            }
+        ],
+        "skillsHeading": "スキル",
+        "skills": [
+            {
+                "title": "言語",
+                "items": [
+                    "TypeScript",
+                    "JavaScript",
+                    "PHP",
+                    "HTML",
+                    "CSS",
+                    "SQL"
+                ]
+            },
+            {
+                "title": "フロントエンド",
+                "items": [
+                    "React",
+                    "Next.js",
+                    "CSS Modules",
+                    "GSAP",
+                    "Responsive design"
+                ]
+            },
+            {
+                "title": "バックエンドとデータ",
+                "items": [
+                    "Node.js",
+                    "Laravel",
+                    "REST APIs",
+                    "GraphQL",
+                    "MySQL",
+                    "PostgreSQL"
+                ]
+            },
+            {
+                "title": "テストとデリバリー",
+                "items": [
+                    "GitHub Actions",
+                    "Git",
+                    "Vercel",
+                    "Core Web Vitals"
+                ]
+            },
+            {
+                "title": "CMSとEC",
+                "items": [
+                    "WordPress",
+                    "Custom themes",
+                    "Custom plugins",
+                    "WooCommerce",
+                    "Shopify (Liquid)",
+                    "Webflow",
+                    "Wix",
+                    "Headless CMS"
+                ]
+            }
+        ]
+    },
+    "contact": {
+        "heading": "==必要なこと==を聞かせてください",
+        "intro": "どなたなのか教えていただければ、適切な質問をします。",
+        "chooserLabel": "私は",
+        "notice": "メッセージは直接私の受信箱に届きます。通常1日以内にお返事します。",
+        "errorSummary": "確認が必要な項目があります：",
+        "successTitle": "送信しました",
+        "successBody": "ご連絡ありがとうございます。1日以内にお返事します。直接メールでもご連絡いただけます：",
+        "resetLabel": "別のメッセージを書く",
+        "directHeading": "または直接ご連絡ください",
+        "validation": {
+            "required": "{label}を入力してください。",
+            "select": "{label}を選択してください。",
+            "email": "Enter an email address like name@company.com.",
+            "minLength": "課題を理解できるよう、{min}文字以上で入力してください。"
+        },
+        "audiences": [
+            {
+                "id": "client",
+                "label": "クライアント",
+                "intro": "作りたい、直したい、改善したいWebサイトやWebアプリがある方。",
+                "submitLabel": "プロジェクトの詳細を送る",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "お名前",
+                        "requiredMessage": "お名前を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Alex Morgan"
+                    },
+                    {
+                        "name": "email",
+                        "label": "メールアドレス",
+                        "requiredMessage": "メールアドレスを入力してください。",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "alex@company.com"
+                    },
+                    {
+                        "name": "projectType",
+                        "label": "必要なもの",
+                        "requiredMessage": "必要なものを選択してください。",
+                        "type": "select",
+                        "required": true,
+                        "options": [
+                            {
+                                "value": "new-website",
+                                "label": "新しいWebサイト"
+                            },
+                            {
+                                "value": "online-store",
+                                "label": "オンラインストア（WooCommerceまたはShopify）"
+                            },
+                            {
+                                "value": "redesign",
+                                "label": "リデザイン"
+                            },
+                            {
+                                "value": "support",
+                                "label": "継続サポート"
+                            },
+                            {
+                                "value": "not-sure",
+                                "label": "まだ決まっていない"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "timeline",
+                        "label": "希望時期",
+                        "type": "select",
+                        "required": false,
+                        "hint": "任意。計画を立て、現実的な見積もりをお返しするのに役立ちます。",
+                        "options": [
+                            {
+                                "value": "asap",
+                                "label": "できるだけ早く"
+                            },
+                            {
+                                "value": "1-3-months",
+                                "label": "1〜3か月以内"
+                            },
+                            {
+                                "value": "later",
+                                "label": "今年の後半"
+                            },
+                            {
+                                "value": "not-sure",
+                                "label": "まだ決まっていない"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "message",
+                        "label": "解決したい課題",
+                        "requiredMessage": "解決したい課題を入力してください。",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "予約フォームで、ほとんどの訪問者が途中で離脱してしまう。"
+                    }
+                ]
+            },
+            {
+                "id": "company",
+                "label": "企業",
+                "intro": "リモートで、フルタイム、パートタイム、または業務委託として私をチームに迎えることを検討している方。",
+                "submitLabel": "ポジションの詳細を送る",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "お名前",
+                        "requiredMessage": "お名前を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Sam Lee"
+                    },
+                    {
+                        "name": "email",
+                        "label": "会社のメールアドレス",
+                        "requiredMessage": "会社のメールアドレスを入力してください。",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "sam@company.com"
+                    },
+                    {
+                        "name": "company",
+                        "label": "企業",
+                        "requiredMessage": "会社名を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "organization",
+                        "placeholder": "会社名"
+                    },
+                    {
+                        "name": "engagement",
+                        "label": "雇用形態",
+                        "requiredMessage": "雇用形態を選択してください。",
+                        "type": "select",
+                        "required": true,
+                        "options": [
+                            {
+                                "value": "full-time",
+                                "label": "フルタイム（リモート）"
+                            },
+                            {
+                                "value": "part-time",
+                                "label": "パートタイム（リモート）"
+                            },
+                            {
+                                "value": "contract",
+                                "label": "業務委託（リモート）"
+                            },
+                            {
+                                "value": "either",
+                                "label": "どちらでも可"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "message",
+                        "label": "担当する業務",
+                        "requiredMessage": "担当する業務を入力してください。",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "チーム、プロダクト、そして解決したい課題。"
+                    }
+                ]
+            },
+            {
+                "id": "recruiter",
+                "label": "採用担当者",
+                "intro": "合いそうなリモートのポジションがある方。履歴書はこのページにリンクしています。",
+                "submitLabel": "ポジションの詳細を送る",
+                "fields": [
+                    {
+                        "name": "name",
+                        "label": "お名前",
+                        "requiredMessage": "お名前を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "name",
+                        "placeholder": "Jordan Park"
+                    },
+                    {
+                        "name": "email",
+                        "label": "メールアドレス",
+                        "requiredMessage": "メールアドレスを入力してください。",
+                        "type": "email",
+                        "required": true,
+                        "autoComplete": "email",
+                        "placeholder": "jordan@agency.com"
+                    },
+                    {
+                        "name": "company",
+                        "label": "エージェンシーまたは会社",
+                        "requiredMessage": "エージェンシー名または会社名を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "autoComplete": "organization",
+                        "placeholder": "エージェンシー名"
+                    },
+                    {
+                        "name": "roleTitle",
+                        "label": "職種名",
+                        "requiredMessage": "職種名を入力してください。",
+                        "type": "text",
+                        "required": true,
+                        "placeholder": "シニアフロントエンド開発者"
+                    },
+                    {
+                        "name": "location",
+                        "label": "タイムゾーンまたは勤務時間",
+                        "type": "text",
+                        "required": false,
+                        "hint": "任意。リモートのみで働いているため、重なる時間帯の確認に役立ちます。",
+                        "placeholder": "米国東部時間、9時〜13時に重なる"
+                    },
+                    {
+                        "name": "message",
+                        "label": "その他お伝えいただきたいこと",
+                        "requiredMessage": "ポジションについて詳しく教えてください。",
+                        "type": "textarea",
+                        "required": true,
+                        "minLength": 20,
+                        "placeholder": "チーム、選考ステップ、開始日。"
+                    }
+                ]
+            }
+        ],
+        "formEndpoint": "https://formspree.io/f/xpqvjapp",
+        "sendingLabel": "送信中...",
+        "sendError": "メッセージを送信できませんでした。もう一度お試しいただくか、直接メールでご連絡ください：",
+        "optionalLabel": "任意",
+        "choosePlaceholder": "選択してください"
+    },
+    "footer": {
+        "line": "Jom Dalisaymo、リモートのWeb開発者",
+        "backToTop": "ページの先頭へ",
+        "copyright": "Jommel Dalisaymo",
+        "emailLabel": "メール"
+    },
+    "assistant": {
+        "launcher": "Jomについて質問",
+        "title": "Jomのアシスタント",
+        "subtitle": "回答はこのWebサイトの情報だけをもとにしています。",
+        "greeting": "こんにちは！Jomの実績、スキル、稼働状況、採用方法について質問してください。",
+        "suggestions": [
+            "Jomはフルタイムで働けますか？",
+            "Shopifyストアを作ったことはありますか？",
+            "AIをどのように使っていますか？"
+        ],
+        "placeholder": "質問を入力してください",
+        "sendLabel": "送信",
+        "closeLabel": "アシスタントを閉じる",
+        "thinking": "サイトを確認しています...",
+        "noAnswer": "このサイトでは見つかりませんでした。いちばん早く答えを得るには、Jomに直接聞いてください：",
+        "error": "問題が発生しました。もう一度お試しいただくか、Jomに直接メールしてください：",
+        "contactLabel": "Jomにメッセージを送る",
+        "sourcesLabel": "出典",
+        "projectsWith": "{tech}で作ったプロジェクト：{list}。"
+    }
+}

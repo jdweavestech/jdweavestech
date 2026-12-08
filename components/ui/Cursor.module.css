@@ -1,0 +1,103 @@
+/*
+ * The cursor layer sits above everything and never takes clicks. It stays hidden until the
+ * script confirms a mouse (html.has-cursor) and the mouse is over the page (html.cursor-visible).
+ */
+.layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+    --cursor-color: var(--blue);
+}
+
+:global(html.has-cursor.cursor-visible) .layer {
+    opacity: 1;
+}
+
+/* Over a text field the normal text cursor takes over. */
+:global(html.cursor-text) .layer {
+    opacity: 0;
+}
+
+/* The square: centred on the mouse position. */
+.dot {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--cursor-color);
+    /* Not "transform": the script moves the square with it. */
+    transition:
+        scale var(--dur-base) var(--ease-out),
+        background-color var(--dur-fast) ease;
+}
+
+/* The frame: four corner marks. Its position and size are animated by the script. */
+.frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    color: var(--cursor-color);
+    transition:
+        color var(--dur-fast) ease,
+        scale var(--dur-fast) var(--ease-out);
+}
+
+.frame[data-pressed="true"] {
+    scale: 0.94;
+}
+
+.corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: currentColor;
+    border-style: solid;
+    border-width: 0;
+    transition:
+        width var(--dur-base) var(--ease-out),
+        height var(--dur-base) var(--ease-out);
+}
+
+.frame[data-state="frame"] .corner {
+    width: 12px;
+    height: 12px;
+}
+
+.corner[data-corner="tl"] {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner[data-corner="tr"] {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.corner[data-corner="bl"] {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner[data-corner="br"] {
+    right: 0;
+    bottom: 0;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+}
+
+/* While framing, the square shrinks so the frame leads. */
+:global(html.has-cursor) .frame[data-state="frame"] ~ .dot {
+    scale: 0.5;
+}

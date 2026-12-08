@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
-import { site, hero } from "@/data/content";
+import { content } from "@/data/content";
+
+const { site, hero } = content;
 import { plain } from "@/components/ui/Rich";
 
 export const alt = site.title;

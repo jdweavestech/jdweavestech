@@ -1,18 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Sans } from "next/font/google";
 import { site } from "@/data/content";
-import { Preloader } from "@/components/Preloader/Preloader";
+import { Cursor } from "@/components/ui/Cursor";
 import "./globals.css";
 
 const PRE_PAINT_SCRIPT = `(function () {
     var d = document.documentElement;
     d.classList.add("js");
+    // The page's language comes from its address (/es, /de, /fr, /ja), English otherwise.
+    var seg = location.pathname.split("/")[1];
+    if (/^(es|de|fr|ja)$/.test(seg)) d.lang = seg;
     try {
         var c = navigator.connection || {};
         var slowOrSaving = c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
-        // Only a plain visit to the home page gets the intro. Other pages (projects, the editor)
-        // and links to a section such as /#work skip it.
-        var notHome = location.pathname !== "/" || location.hash !== "";
+        // Only a plain visit to a home page (/ or /es and so on) gets the intro. Other pages
+        // (projects, the editor) and links to a section such as /#work skip it.
+        var parts = location.pathname.split("/").filter(Boolean);
+        var isHome = parts.length === 0 || (parts.length === 1 && /^(es|de|fr|ja)$/.test(parts[0]));
+        var notHome = !isHome || location.hash !== "";
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || slowOrSaving || notHome) {
             d.classList.add("no-preloader");
             return;
@@ -60,21 +65,9 @@ const plex = IBM_Plex_Sans({
 
 export const metadata: Metadata = {
     metadataBase: new URL(site.url),
+    // Each page sets its own title, description and language links (see lib/i18n.ts).
     title: site.title,
     description: site.description,
-    alternates: { canonical: "/" },
-    openGraph: {
-        type: "website",
-        url: "/",
-        title: site.title,
-        description: site.description,
-        siteName: site.name,
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: site.title,
-        description: site.description,
-    },
     robots: { index: true, follow: true },
 };
 
@@ -97,8 +90,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
             </head>
             <body>
-                <Preloader />
                 {children}
+                <Cursor />
             </body>
         </html>
     );

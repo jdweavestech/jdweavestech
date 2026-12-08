@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
-import { problems } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { requestContact } from "@/lib/events";
@@ -16,7 +16,8 @@ import { Rich } from "@/components/ui/Rich";
  * the first step and the success measure. Built on native radio buttons, so arrow keys,
  * screen readers and no-JS fallbacks behave as expected.
  */
-export function ProblemPicker() {
+export function ProblemPicker({ c }: { c: Content }) {
+    const { problems } = c;
     const [groupId, setGroupId] = useState(problems.groups[0].id);
     const group = problems.groups.find((g) => g.id === groupId) ?? problems.groups[0];
     const [problemId, setProblemId] = useState(group.problems[0].id);

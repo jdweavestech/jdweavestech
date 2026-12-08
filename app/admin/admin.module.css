@@ -526,3 +526,9 @@ textarea.input {
         font-size: 32px;
     }
 }
+
+/* Language switch in the top bar: each language is its own content file. */
+.languageSelect select {
+    width: auto;
+    min-height: 40px;
+}

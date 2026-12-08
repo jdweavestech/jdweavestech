@@ -1,26 +1,9 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav/Nav";
-import { Projects } from "@/components/Projects/Projects";
-import { Footer } from "@/components/Footer/Footer";
-import { HighlightObserver } from "@/components/ui/HighlightObserver";
-import { projects, site } from "@/data/content";
-import { plain } from "@/components/ui/Rich";
+import { ProjectsPage } from "@/components/pages/ProjectsPage";
+import { pageMetadata } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-    title: `${plain(projects.heading)} | ${site.name}`,
-    description: plain(projects.intro),
-    alternates: { canonical: "/projects" },
-};
+export const metadata: Metadata = pageMetadata("/projects", "en");
 
-export default function ProjectsPage() {
-    return (
-        <>
-            <Nav base="/" />
-            <main id="main" tabIndex={-1}>
-                <Projects />
-            </main>
-            <Footer />
-            <HighlightObserver />
-        </>
-    );
+export default function Projects() {
+    return <ProjectsPage locale="en" />;
 }

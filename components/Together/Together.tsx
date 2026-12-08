@@ -1,4 +1,4 @@
-import { together } from "@/data/content";
+import type { Content } from "@/data/content";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Together.module.css";
@@ -6,7 +6,8 @@ import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich } from "@/components/ui/Rich";
 
 /** Offers set like a menu. No prices: visitors are invited to send a message for a quote. */
-export function Together() {
+export function Together({ c }: { c: Content }) {
+    const { together } = c;
     return (
         <Reveal as="section" id="together" className={`field-light section ${styles.section}`} aria-labelledby="together-heading">
             <Backdrop variant="dots" />

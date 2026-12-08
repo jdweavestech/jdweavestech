@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
-import { caseStudies } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
 import { gsap, useGSAP, MQ, ScrollTrigger } from "@/lib/gsap";
@@ -14,7 +14,9 @@ import { Rich, plain } from "@/components/ui/Rich";
 // The modal (and Swiper with it) only loads when someone opens a case study.
 const CaseModal = dynamic(() => import("./CaseModal").then((m) => m.CaseModal), { ssr: false });
 
-export function CaseStudies() {
+/** `prefix` is the language part of the address ("" or "/es"), for the link to the Projects page. */
+export function CaseStudies({ c, prefix = "" }: { c: Content; prefix?: string }) {
+    const { caseStudies } = c;
     const [preview, setPreview] = useState(0);
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -124,7 +126,7 @@ export function CaseStudies() {
                     </ul>
 
                     {caseStudies.allProjects.label ? (
-                        <a className={styles.allProjects} href={caseStudies.allProjects.href} data-reveal>
+                        <a className={styles.allProjects} href={prefix + caseStudies.allProjects.href} data-reveal>
                             {caseStudies.allProjects.label}
                             <ArrowRight size={20} weight="bold" aria-hidden="true" />
                         </a>
@@ -143,7 +145,7 @@ export function CaseStudies() {
                 </div>
             </div>
 
-            {opened ? <CaseModal study={opened} onClose={close} /> : null}
+            {opened ? <CaseModal study={opened} labels={caseStudies.labels} closeLabel={caseStudies.closeLabel} onClose={close} /> : null}
         </Reveal>
     );
 }

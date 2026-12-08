@@ -1,5 +1,5 @@
 import { DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
-import { glance, site } from "@/data/content";
+import type { Content } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Glance.module.css";
@@ -7,7 +7,8 @@ import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich } from "@/components/ui/Rich";
 
 /** Recruiter-first summary: a spec sheet that can be read in ten seconds. */
-export function Glance() {
+export function Glance({ c }: { c: Content }) {
+    const { glance, site } = c;
     return (
         <Reveal as="section" id="glance" className={`field-dark section ${styles.glance}`} aria-labelledby="glance-heading">
             <Backdrop variant="columns" />

@@ -4,11 +4,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowCounterClockwise, ArrowSquareOut, CheckCircle, FloppyDisk, WarningCircle } from "@phosphor-icons/react";
 import { ObjectFields, Field } from "./Field";
 import { SECTIONS, isObject, setIn, type Json, type JsonObject, type Path } from "./shape";
+import { DEFAULT_LOCALE, LOCALES, LOCALE_NAMES, localePrefix, type Locale } from "@/data/locales";
 import styles from "./admin.module.css";
 
 type Status = { kind: "idle" } | { kind: "saving" } | { kind: "saved"; at: string } | { kind: "error"; messages: string[] };
 
-export function Editor({ initial }: { initial: JsonObject }) {
+export function Editor({ initial, locale }: { initial: JsonObject; locale: Locale }) {
     const [content, setContent] = useState<JsonObject>(initial);
     const [savedText, setSavedText] = useState(() => JSON.stringify(initial));
     const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -23,7 +24,7 @@ export function Editor({ initial }: { initial: JsonObject }) {
     const save = useCallback(async () => {
         setStatus({ kind: "saving" });
         try {
-            const res = await fetch("/api/admin/content", {
+            const res = await fetch(`/api/admin/content?lang=${locale}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(content),
@@ -38,7 +39,13 @@ export function Editor({ initial }: { initial: JsonObject }) {
         } catch {
             setStatus({ kind: "error", messages: ["Couldn't reach the dev server. Is `npm run dev` still running?"] });
         }
-    }, [content]);
+    }, [content, locale]);
+
+    // Each language is its own file; switching loads that file.
+    function switchLanguage(next: string) {
+        if (dirty && !window.confirm("You have unsaved changes. Switch language and lose them?")) return;
+        window.location.href = next === DEFAULT_LOCALE ? "/admin" : `/admin?lang=${next}`;
+    }
 
     function discard() {
         if (!window.confirm("Discard all unsaved changes?")) return;
@@ -90,7 +97,17 @@ export function Editor({ initial }: { initial: JsonObject }) {
                     </p>
                 </div>
                 <div className={styles.barActions}>
-                    <a className={`${styles.button} ${styles.ghost}`} href="/" target="_blank" rel="noreferrer">
+                    <label className={styles.languageSelect}>
+                        <span className="visually-hidden">Language</span>
+                        <select className={styles.input} value={locale} onChange={(e) => switchLanguage(e.target.value)}>
+                            {LOCALES.map((l) => (
+                                <option key={l} value={l}>
+                                    {LOCALE_NAMES[l]}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                    <a className={`${styles.button} ${styles.ghost}`} href={localePrefix(locale) || "/"} target="_blank" rel="noreferrer">
                         <ArrowSquareOut size={18} aria-hidden="true" />
                         <span className={styles.hideSmall}>View site</span>
                     </a>

@@ -101,6 +101,15 @@
     gap: 8px;
 }
 
+/* The language button sits in the bar from tablet width; phones get a row in the menu. */
+.language {
+    display: none;
+}
+
+.panelLanguage {
+    margin-top: -16px;
+}
+
 .resume {
     display: inline-flex;
     align-items: center;
@@ -299,6 +308,14 @@
 @media (min-width: 768px) {
     .panelLink {
         font-size: 64px;
+    }
+
+    .language {
+        display: block;
+    }
+
+    .panelLanguage {
+        display: none;
     }
 }
 
