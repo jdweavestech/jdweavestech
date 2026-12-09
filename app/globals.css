@@ -1,4 +1,23 @@
 /*
+ * Stand-in for Big Shoulders while it loads: bold Arial (or a metric twin: Liberation Sans or
+ * Arimo on Linux, Roboto on Android) scaled to the same text width and line metrics. Without it,
+ * phones without Arial Narrow wrapped the hero headline onto more lines, and the page jumped when
+ * the real font arrived (a layout shift of 0.17). Measured against Big Shoulders 800: Arial Bold
+ * is 18% wider (size-adjust 84.4%); ascent 0.99 and descent 0.21 em, divided by that scale.
+ */
+@font-face {
+    font-family: "Big Shoulders Fallback";
+    font-style: normal;
+    font-weight: 800;
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"),
+        local("Arimo Bold"), local("Arimo-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+    size-adjust: 84.4%;
+    ascent-override: 117.3%;
+    descent-override: 24.9%;
+    line-gap-override: 0%;
+}
+
+/*
  * Design tokens and base styles.
  * Units: px only.
  *
@@ -17,7 +36,7 @@
     --blue-deep: #1640d9;
     --blue-light: #5585ff;
 
-    --font-display: var(--font-big-shoulders), "Arial Narrow", Arial, sans-serif;
+    --font-display: var(--font-big-shoulders), "Big Shoulders Fallback", "Arial Narrow", Arial, sans-serif;
     --font-text: var(--font-plex), Arial, Helvetica, sans-serif;
 
     /* Five type sizes for the whole page (phone values; larger screens below) */

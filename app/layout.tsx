@@ -50,9 +50,11 @@ const bigShoulders = Big_Shoulders({
     weight: ["800"],
     variable: "--font-big-shoulders",
     display: "swap",
-    // Google has no metric overrides for this face; fall back to a narrow system font instead.
+    // Google has no metric overrides for this face, so next/font can't make a matching fallback.
+    // "Big Shoulders Fallback" (globals.css) is bold Arial scaled to the same width, so headings
+    // wrap the same before and after the font loads and nothing below them shifts.
     adjustFontFallback: false,
-    fallback: ["Arial Narrow", "Arial", "sans-serif"],
+    fallback: ["Big Shoulders Fallback", "Arial Narrow", "Arial", "sans-serif"],
 });
 
 // Text: IBM Plex Sans, a technical but warm text face. Two static weights.

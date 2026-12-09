@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, CalendarCheck } from "@phosphor-icons/react";
 import type { Content } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
-import { gsap, ScrollTrigger, useGSAP, MQ, EASE } from "@/lib/gsap";
+import { gsap, useGSAP, MQ, EASE } from "@/lib/gsap";
 import styles from "./Hero.module.css";
 import { Backdrop } from "@/components/ui/Backdrop";
 import { Rich, segments } from "@/components/ui/Rich";
@@ -25,12 +25,9 @@ export function Hero({ c }: { c: Content }) {
         () => {
             const mm = gsap.matchMedia();
 
-            // Web fonts change heading heights. Once they have loaded, re-measure every scroll
-            // trigger on the page so reveals and the pinned section start at the right place.
-            let cancelled = false;
-            document.fonts?.ready.then(() => {
-                if (!cancelled) ScrollTrigger.refresh();
-            });
+            // No extra ScrollTrigger.refresh() when web fonts load: both fonts have size-matched
+            // fallbacks (see layout.tsx), so headings keep their height and the positions measured
+            // at start stay right. ScrollTrigger still re-measures on load and on resize.
 
             mm.add(MQ.motion, () => {
                 // The headline and copy rise in with CSS from the very first paint (fast LCP, no
@@ -77,7 +74,6 @@ export function Hero({ c }: { c: Content }) {
             });
 
             return () => {
-                cancelled = true;
                 mm.revert();
             };
         },
