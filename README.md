@@ -163,8 +163,11 @@ links are built for every language at build time, and each page sets its own `la
 ## Assistant
 
 The **Ask about Jom** button opens a small chat. It only answers from the site's content, in the
-visitor’s language, and names the sections it used. If the site doesn't cover a question, it
-says so and offers the contact form instead of guessing.
+visitor’s language, and puts buttons under each answer that jump to the matching section (or
+to the Projects page, or download the resume). If the site doesn't cover a question, it says so
+and offers the contact form instead of guessing. The button names are under **Assistant →
+Sections** in the editor. A floating back-to-top button sits above the chat button once the
+visitor scrolls down.
 
 It has two modes:
 

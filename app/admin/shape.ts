@@ -109,6 +109,9 @@ const HINTS: Record<string, string> = {
     suggestions: "Questions offered as buttons before the visitor types. Keep them short.",
     projectsWith: "Used when a visitor asks about a tool, such as Shopify. Keep {tech} and {list}: they're filled in.",
     noAnswer: "Shown when the site has no answer. A button to the contact form follows it.",
+    sections: "Short names for the links under an answer that jump to a section. Keep them short.",
+    linksLabel: "Shown before the links under an answer, such as \"Jump to\".",
+    backToTop: "The floating button above the assistant that scrolls back to the top.",
     subtitle: "A short line under the title.",
     nda: "Shows an \"Under NDA\" tag and the NDA note. Don't name the client, quote their website or use screenshots they haven't approved.",
 };

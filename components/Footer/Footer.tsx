@@ -1,4 +1,3 @@
-import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import type { Content } from "@/data/content";
 import styles from "./Footer.module.css";
 
@@ -35,14 +34,8 @@ export function Footer({ c }: { c: Content }) {
                             </a>
                         </li>
                     </ul>
-                    <p className={styles.end}>
-                        <span className="soft">
-                            &copy; {year} {footer.copyright}
-                        </span>
-                        <a href="#top" className={styles.top}>
-                            {footer.backToTop}
-                            <ArrowUp size={16} weight="bold" aria-hidden="true" />
-                        </a>
+                    <p className={`soft ${styles.end}`}>
+                        &copy; {year} {footer.copyright}
                     </p>
                 </div>
             </div>

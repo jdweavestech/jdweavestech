@@ -1281,7 +1281,6 @@
     },
     "footer": {
         "line": "Jom Dalisaymo、リモートのWeb開発者",
-        "backToTop": "ページの先頭へ",
         "copyright": "Jommel Dalisaymo",
         "emailLabel": "メール"
     },
@@ -1302,7 +1301,19 @@
         "noAnswer": "このサイトでは見つかりませんでした。いちばん早く答えを得るには、Jomに直接聞いてください：",
         "error": "問題が発生しました。もう一度お試しいただくか、Jomに直接メールしてください：",
         "contactLabel": "Jomにメッセージを送る",
-        "sourcesLabel": "出典",
-        "projectsWith": "{tech}で作ったプロジェクト：{list}。"
+        "linksLabel": "移動先",
+        "projectsWith": "{tech}で作ったプロジェクト：{list}。",
+        "sections": {
+            "glance": "プロフィール",
+            "contribute": "Jomが提供できること",
+            "problems": "課題を選ぶ",
+            "work": "主な実績",
+            "workflow": "AIワークフロー",
+            "together": "一緒に働く方法",
+            "experience": "経験とスキル",
+            "contact": "お問い合わせフォーム",
+            "projects": "すべてのプロジェクト"
+        },
+        "backToTop": "ページの先頭へ"
     }
 }

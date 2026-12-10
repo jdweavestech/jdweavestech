@@ -1281,7 +1281,6 @@
     },
     "footer": {
         "line": "Jom Dalisaymo, Remote-Webentwickler",
-        "backToTop": "Nach oben",
         "copyright": "Jommel Dalisaymo",
         "emailLabel": "E-Mail"
     },
@@ -1302,7 +1301,19 @@
         "noAnswer": "Dazu habe ich auf dieser Website nichts gefunden. Am schnellsten bekommst du eine Antwort, wenn du Jom direkt fragst:",
         "error": "Etwas ist schiefgelaufen. Bitte versuch es erneut oder schreib Jom direkt:",
         "contactLabel": "Jom eine Nachricht senden",
-        "sourcesLabel": "Von",
-        "projectsWith": "Mit {tech} gebaute Projekte: {list}."
+        "linksLabel": "Springen zu",
+        "projectsWith": "Mit {tech} gebaute Projekte: {list}.",
+        "sections": {
+            "glance": "Profil",
+            "contribute": "Was Jom mitbringt",
+            "problems": "Wähle dein Problem",
+            "work": "Ausgewählte Arbeiten",
+            "workflow": "KI-Workflow",
+            "together": "Zusammenarbeit",
+            "experience": "Erfahrung und Skills",
+            "contact": "Kontaktformular",
+            "projects": "Alle Projekte"
+        },
+        "backToTop": "Nach oben"
     }
 }

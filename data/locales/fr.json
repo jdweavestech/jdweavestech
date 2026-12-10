@@ -1281,7 +1281,6 @@
     },
     "footer": {
         "line": "Jom Dalisaymo, développeur web à distance",
-        "backToTop": "Retour en haut",
         "copyright": "Jommel Dalisaymo",
         "emailLabel": "E-mail"
     },
@@ -1302,7 +1301,19 @@
         "noAnswer": "Je n’ai pas trouvé cela sur ce site. Le plus rapide pour obtenir une réponse est de demander directement à Jom :",
         "error": "Un problème est survenu. Réessayez, ou écrivez directement à Jom :",
         "contactLabel": "Envoyer un message à Jom",
-        "sourcesLabel": "De",
-        "projectsWith": "Projets réalisés avec {tech} : {list}."
+        "linksLabel": "Aller à",
+        "projectsWith": "Projets réalisés avec {tech} : {list}.",
+        "sections": {
+            "glance": "Profil",
+            "contribute": "Ce que Jom apporte",
+            "problems": "Choisissez votre problème",
+            "work": "Travaux choisis",
+            "workflow": "Workflow IA",
+            "together": "Travailler ensemble",
+            "experience": "Expérience et compétences",
+            "contact": "Formulaire de contact",
+            "projects": "Tous les projets"
+        },
+        "backToTop": "Retour en haut"
     }
 }

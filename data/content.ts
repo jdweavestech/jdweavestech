@@ -288,7 +288,7 @@ export type Contact = {
     sendError: string;
 };
 
-export type Footer = { line: string; backToTop: string; copyright: string; emailLabel: string };
+export type Footer = { line: string; copyright: string; emailLabel: string };
 
 export type Assistant = {
     launcher: string;
@@ -304,9 +304,14 @@ export type Assistant = {
     noAnswer: string;
     error: string;
     contactLabel: string;
-    sourcesLabel: string;
+    /** Lead-in for the links under an answer, such as "Jump to". */
+    linksLabel: string;
     /** Lead-in for a list of projects using one tool. {tech} and {list} are filled in. */
     projectsWith: string;
+    /** Short names for the links under an answer, one per section of the home page plus the Projects page. */
+    sections: Record<"glance" | "contribute" | "problems" | "work" | "workflow" | "together" | "experience" | "contact" | "projects", string>;
+    /** The floating button above the assistant that scrolls back to the top. */
+    backToTop: string;
 };
 
 export type Content = {

@@ -12,9 +12,16 @@
     align-items: flex-end;
     gap: 12px;
     transition: opacity var(--dur-base) ease;
+    /* The corner area around the buttons stays clickable for the page below. */
+    pointer-events: none;
 }
 
-:global(html.has-preloader:not(.preloader-exit)) .root {
+.root > * {
+    pointer-events: auto;
+}
+
+:global(html.has-preloader:not(.preloader-exit)) .root,
+:global(html.has-preloader:not(.preloader-exit)) .root > * {
     opacity: 0;
     pointer-events: none;
 }
@@ -53,6 +60,46 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+}
+
+/* ---------- Back to top ---------- */
+
+/* Sits above the launcher and shows once the visitor has scrolled down the page. */
+.toTop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--black-soft);
+    background-color: var(--white-paper);
+    color: var(--black-soft);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity var(--dur-base) ease,
+        transform var(--dur-base) ease,
+        visibility 0s linear var(--dur-base),
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.toTop[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity var(--dur-base) ease,
+        transform var(--dur-base) ease,
+        visibility 0s,
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.toTop:hover {
+    background-color: var(--black-soft);
+    color: #ffffff;
 }
 
 /* ---------- Panel ---------- */
@@ -166,9 +213,47 @@
     color: var(--soft);
 }
 
-.sources {
+/* Links under an answer, to the sections it came from. */
+.links {
+    display: grid;
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.linksLabel {
     color: var(--soft);
     font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.linkList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.message .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 2px solid var(--soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease;
+}
+
+.message .link:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
 }
 
 .contact {
@@ -289,7 +374,10 @@
 @media (prefers-reduced-motion: reduce) {
     .root,
     .launcher,
-    .suggestion {
+    .toTop,
+    .toTop[data-visible],
+    .suggestion,
+    .message .link {
         transition: none;
     }
 }

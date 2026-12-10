@@ -28,8 +28,7 @@
     gap: 4px 24px;
 }
 
-.links a,
-.top {
+.links a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -39,8 +38,7 @@
     text-decoration-thickness: 2px;
 }
 
-.links a:hover,
-.top:hover {
+.links a:hover {
     color: var(--soft);
 }
 

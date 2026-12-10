@@ -1281,7 +1281,6 @@
     },
     "footer": {
         "line": "Jom Dalisaymo, remote web developer",
-        "backToTop": "Back to top",
         "copyright": "Jommel Dalisaymo",
         "emailLabel": "Email"
     },
@@ -1302,7 +1301,19 @@
         "noAnswer": "I couldn't find that on this site. The quickest way to get an answer is to ask Jom directly:",
         "error": "Something went wrong. Please try again, or email Jom directly:",
         "contactLabel": "Send Jom a message",
-        "sourcesLabel": "From",
-        "projectsWith": "Projects built with {tech}: {list}."
+        "linksLabel": "Jump to",
+        "projectsWith": "Projects built with {tech}: {list}.",
+        "sections": {
+            "glance": "Profile",
+            "contribute": "What Jom brings",
+            "problems": "Pick your problem",
+            "work": "Selected work",
+            "workflow": "AI workflow",
+            "together": "Ways to work together",
+            "experience": "Experience and skills",
+            "contact": "Contact form",
+            "projects": "All projects"
+        },
+        "backToTop": "Back to top"
     }
 }

@@ -1281,7 +1281,6 @@
     },
     "footer": {
         "line": "Jom Dalisaymo, desarrollador web remoto",
-        "backToTop": "Volver arriba",
         "copyright": "Jommel Dalisaymo",
         "emailLabel": "Correo"
     },
@@ -1302,7 +1301,19 @@
         "noAnswer": "No encontré eso en este sitio. La forma más rápida de obtener una respuesta es preguntarle a Jom directamente:",
         "error": "Algo salió mal. Inténtalo de nuevo o escribe a Jom directamente:",
         "contactLabel": "Enviar un mensaje a Jom",
-        "sourcesLabel": "De",
-        "projectsWith": "Proyectos hechos con {tech}: {list}."
+        "linksLabel": "Ir a",
+        "projectsWith": "Proyectos hechos con {tech}: {list}.",
+        "sections": {
+            "glance": "Perfil",
+            "contribute": "Lo que aporta Jom",
+            "problems": "Elige tu problema",
+            "work": "Trabajos destacados",
+            "workflow": "Flujo de trabajo con IA",
+            "together": "Formas de trabajar juntos",
+            "experience": "Experiencia y habilidades",
+            "contact": "Formulario de contacto",
+            "projects": "Todos los proyectos"
+        },
+        "backToTop": "Volver arriba"
     }
 }

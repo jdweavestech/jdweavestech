@@ -1,8 +1,9 @@
 "use client";
 
-import { Fragment, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ChatCircleText, PaperPlaneRight, X } from "@phosphor-icons/react";
+import { Fragment, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { ArrowRight, ArrowUp, ChatCircleText, DownloadSimple, PaperPlaneRight, X } from "@phosphor-icons/react";
 import type { Content } from "@/data/content";
+import type { AnswerLink } from "@/lib/assistant/knowledge";
 import { localePrefix, type Locale } from "@/data/locales";
 import { requestContact } from "@/lib/events";
 import styles from "./Assistant.module.css";
@@ -11,12 +12,35 @@ type Message = {
     id: number;
     role: "user" | "assistant";
     text: string;
-    sources?: string[];
+    /** Sections or pages the answer points to. */
+    links?: AnswerLink[];
     /** The site had no answer: offer the contact form. */
     unknown?: boolean;
 };
 
-type Reply = { text: string; sources?: string[]; unknown?: boolean; mode?: "ai" | "local" };
+type Reply = { text: string; links?: AnswerLink[]; unknown?: boolean; mode?: "ai" | "local" };
+
+/** Scrolled further than this (in screen heights), the back-to-top button shows. */
+const TOP_AFTER = 0.8;
+
+function reducedMotion(): boolean {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Scrolls to a section on this page and moves focus to its heading, so keyboard and screen
+ * reader users land there too. Returns false when the section isn't on this page.
+ */
+function scrollToSection(id: string): boolean {
+    const target = document.getElementById(id);
+    if (!target) return false;
+    target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    const heading = document.getElementById(`${id}-heading`) ?? target;
+    if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    history.replaceState(null, "", `#${id}`);
+    return true;
+}
 
 /** Turns email addresses and web addresses in an answer into links. */
 function Linked({ text }: { text: string }) {
@@ -55,6 +79,7 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
     const [messages, setMessages] = useState<Message[]>([]);
     const [draft, setDraft] = useState("");
     const [busy, setBusy] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const nextId = useRef(1);
     const panelId = useId();
     const titleId = useId();
@@ -74,6 +99,16 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
         document.addEventListener("keydown", onKey);
         return () => document.removeEventListener("keydown", onKey);
     }, [open]);
+
+    // The back-to-top button shows once the visitor is well down the page.
+    useEffect(() => {
+        function onScroll() {
+            setScrolled(window.scrollY > window.innerHeight * TOP_AFTER);
+        }
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
     // Keep the newest message in view.
     useEffect(() => {
@@ -101,7 +136,7 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
             });
             if (!res.ok) throw new Error(`Assistant replied ${res.status}`);
             const reply = (await res.json()) as Reply;
-            add({ role: "assistant", text: reply.text, sources: reply.sources, unknown: reply.unknown });
+            add({ role: "assistant", text: reply.text, links: reply.links, unknown: reply.unknown });
         } catch {
             add({ role: "assistant", text: `${assistant.error} ${site.email}`, unknown: true });
         } finally {
@@ -113,6 +148,36 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
     function onSubmit(e: FormEvent) {
         e.preventDefault();
         void ask(draft);
+    }
+
+    /** A link under an answer: scroll on this page when the section is here, otherwise go there. */
+    function followLink(e: MouseEvent<HTMLAnchorElement>, link: AnswerLink) {
+        if (link.download || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        const url = new URL(link.href, window.location.href);
+        const samePage = url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "");
+        if (!samePage || !url.hash) return;
+        const id = url.hash.slice(1);
+        if (id === "contact") {
+            e.preventDefault();
+            closeIfCovering();
+            requestContact({});
+            return;
+        }
+        if (document.getElementById(id)) {
+            e.preventDefault();
+            closeIfCovering();
+            scrollToSection(id);
+        }
+    }
+
+    /** On phones the panel covers the page, so it closes to show the section. */
+    function closeIfCovering() {
+        if (window.matchMedia("(max-width: 599px)").matches) setOpen(false);
+    }
+
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+        document.getElementById("main")?.focus({ preventScroll: true });
     }
 
     function goToContact() {
@@ -175,10 +240,29 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
                                     <Linked text={para} />
                                 </p>
                             ))}
-                            {m.sources?.length ? (
-                                <p className={styles.sources}>
-                                    {assistant.sourcesLabel}: {m.sources.join(", ")}
-                                </p>
+                            {m.links?.length ? (
+                                <div className={styles.links}>
+                                    <p className={styles.linksLabel}>{assistant.linksLabel}</p>
+                                    <ul className={styles.linkList}>
+                                        {m.links.map((link) => (
+                                            <li key={link.href}>
+                                                <a
+                                                    className={styles.link}
+                                                    href={link.href}
+                                                    download={link.download || undefined}
+                                                    onClick={(e) => followLink(e, link)}
+                                                >
+                                                    {link.label}
+                                                    {link.download ? (
+                                                        <DownloadSimple size={14} weight="bold" aria-hidden="true" />
+                                                    ) : (
+                                                        <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                                                    )}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             ) : null}
                             {m.unknown ? (
                                 <button type="button" className={styles.contact} onClick={goToContact}>
@@ -215,6 +299,17 @@ export function Assistant({ c, locale }: { c: Content; locale: Locale }) {
                     </button>
                 </form>
             </div>
+
+            <button
+                type="button"
+                className={styles.toTop}
+                data-visible={scrolled && !open ? "true" : undefined}
+                aria-label={assistant.backToTop}
+                title={assistant.backToTop}
+                onClick={backToTop}
+            >
+                <ArrowUp size={22} weight="bold" aria-hidden="true" />
+            </button>
 
             <button
                 ref={launcherRef}
